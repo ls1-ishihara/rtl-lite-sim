@@ -1,0 +1,76 @@
+# rtl_lite_sim 設計ドキュメント
+
+## 目的
+AIエージェントがRTL（合成可能なSystemVerilogサブセット）の挙動を解析できるようにするための、
+軽量・自作RTLシミュレータ。テストベンチ役はSystemVerilogではなく、AIエージェント/Python側が
+Simulator APIを直接呼び出す形で担う（`$fopen`/`task`等の非合成記述はDUT側でサポートしない）。
+
+## 確定した方針（2026-09-11時点）
+
+| 項目 | 決定内容 |
+|---|---|
+| シミュレーションモデル | サイクルベース（クロック同期）。任意タイミングの `#delay` は非対応 |
+| 対象HDLサブセット | 合成可能な記述のみ。`module`, `input/output`, `logic/wire`, `assign`,
+  `always_comb`, `always_ff`, `if/case`, 四則・論理・ビット演算、連結・複製、三項演算子 |
+| 非対応（初期） | `task`, `function`, `$fopen` 等のシミュレーション専用構文, `generate`, インターフェース |
+| 信号値の表現 | **0/1の2値のみ**。X/Z（不定・ハイインピーダンス）は扱わない（将来拡張時に再検討） |
+| クロックドメイン | 初期は**単一クロック**のみ対応。複数クロックドメインは将来拡張 |
+| テストベンチ | SystemVerilogではなく、Python側のSimulator APIから信号を駆動・観測する |
+| パーサー実装 | [lark](https://github.com/lark-parser/lark) を採用（LALRモード）。文法ファイルを分離し、
+  Transformerで機械的にASTへ変換できるため、サブセットの段階的拡張がしやすい |
+| 実装言語 | Python |
+
+## アーキテクチャ
+
+```
+HDLソース(.sv) --Lexer/Parser(lark)--> Tree --Transformer--> AST
+  --Elaboration--> 信号グラフ(IR) --評価器(トポロジカルソート)--> 波形バッファ
+  --エクスポータ--> JSON / 簡易テキスト波形
+```
+
+- **Parser**: `src/rtlsim/grammar.lark` に文法を定義し、`src/rtlsim/parser.py` の
+  `HdlTransformer` でAST（`src/rtlsim/ast_nodes.py` のdataclass群）へ変換する。
+- **Elaboration**: 単一モジュールの信号表・ドライバ表を構築する（フェーズ1は階層設計非対応）。
+- **評価器**: 組み合わせ回路はトポロジカルソートで評価順を決定し不動点まで評価。
+  順序回路（`always_ff`）はクロックエッジで次状態をコミットする（フェーズ2で対応）。
+- **Simulator API**: `src/rtlsim/api.py` の `Simulator` クラスが
+  `load(source)` / `set(signal, value)` / `eval()` / `tick(n)` / `get(signal)` を提供し、
+  AIエージェントやPythonテストベンチから直接操作できるようにする。
+- **波形出力**: サイクルごとの信号変化点のみを記録し、JSON形式でエクスポートする
+  （例: `{"cycle": 3, "changes": {"data_valid": 1, "count": 5}}`）。
+
+## 開発フェーズ
+
+1. **フェーズ0**: スコープ・データ表現・API形式の確定（完了）
+2. **フェーズ1**: 単一モジュール・`assign`のみの組み合わせ回路が解釈・評価できる（今回実装）
+3. **フェーズ2**: `always_ff` によるレジスタ・同期リセットなど順序回路対応
+4. **フェーズ3**: モジュール階層（インスタンス化・パラメータ）対応
+5. **フェーズ4**: 波形JSONエクスポート・AIエージェント向けAPIの整備
+6. **フェーズ5**: 検証 — Icarus Verilog等の既存シミュレータとの結果突き合わせ
+7. **フェーズ6（将来）**: 複数クロックドメイン、X/Z伝播などの拡張
+
+## ディレクトリ構成
+
+```
+rtl_lite_sim/
+  docs/
+    design.md          本ドキュメント
+  src/
+    rtlsim/
+      grammar.lark      対象HDLサブセットの文法定義
+      ast_nodes.py       ASTのdataclass定義
+      parser.py          lark Transformerによるパース処理
+      evaluator.py        組み合わせ回路の評価器（トポロジカルソート）
+      api.py               Simulator API（AIエージェント/テストベンチからの入口）
+  examples/
+    mux2.sv             フェーズ1の動作確認用サンプルRTL
+  tests/
+    test_phase1_comb.py フェーズ1の自動テスト
+  requirements.txt
+  README.md
+```
+
+## 未決事項・今後の検討ポイント
+- ビット幅の型伝播ルール（SystemVerilog準拠 vs 簡略ルール）
+- 未対応構文に遭遇した場合の挙動（エラー停止 or 警告して無視）
+- 波形JSONのスキーマの最終形（フェーズ4で確定）

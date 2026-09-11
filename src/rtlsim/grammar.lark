@@ -1,0 +1,88 @@
+// rtl_lite_sim フェーズ1文法: 単一モジュール・assignのみの組み合わせ回路
+start: module
+
+module: "module" NAME "(" [port_list] ")" ";" item* "endmodule"
+
+port_list: port ("," port)*
+port: direction [range] NAME
+direction: "input" -> input_dir
+         | "output" -> output_dir
+
+range: "[" INT ":" INT "]"
+
+?item: net_decl
+     | assign_stmt
+
+net_decl: ("wire" | "logic") [range] name_list ";"
+name_list: NAME ("," NAME)*
+
+assign_stmt: "assign" NAME "=" expr ";"
+
+?expr: ternary
+
+?ternary: logic_or ("?" expr ":" ternary)?
+
+?logic_or: logic_and (OP_OR logic_and)*
+?logic_and: bit_or (OP_AND bit_or)*
+?bit_or: bit_xor (OP_BOR bit_xor)*
+?bit_xor: bit_and (OP_BXOR bit_and)*
+?bit_and: equality (OP_BAND equality)*
+?equality: relational ((OP_EQ | OP_NEQ) relational)*
+?relational: shift ((OP_LT | OP_LE | OP_GT | OP_GE) shift)*
+?shift: additive ((OP_SHL | OP_SHR) additive)*
+?additive: multiplicative ((OP_PLUS | OP_MINUS) multiplicative)*
+?multiplicative: unary ((OP_MUL | OP_DIV | OP_MOD) unary)*
+
+?unary: OP_BNOT unary -> bit_not
+      | OP_LNOT unary -> logic_not
+      | OP_MINUS unary -> negate
+      | postfix
+
+?postfix: primary
+        | postfix "[" expr "]" -> bit_select
+        | postfix "[" INT ":" INT "]" -> part_select
+
+?primary: NUMBER -> number
+        | NAME -> signal_ref
+        | "(" expr ")"
+        | concat
+        | replication
+
+concat: "{" expr ("," expr)* "}"
+replication: "{" expr "{" expr ("," expr)* "}" "}"
+
+OP_OR: "||"
+OP_AND: "&&"
+OP_BOR: "|"
+OP_BXOR: "^"
+OP_BAND: "&"
+OP_EQ: "=="
+OP_NEQ: "!="
+OP_LE: "<="
+OP_GE: ">="
+OP_LT: "<"
+OP_GT: ">"
+OP_SHL: "<<"
+OP_SHR: ">>"
+OP_PLUS: "+"
+OP_MINUS: "-"
+OP_MUL: "*"
+OP_DIV: "/"
+OP_MOD: "%"
+OP_BNOT: "~"
+OP_LNOT: "!"
+
+SIZED_NUM: /[0-9]+'[bBhHdDoO][0-9a-fA-F_xXzZ]+/
+DEC_NUM: /[0-9]+/
+NUMBER: SIZED_NUM | DEC_NUM
+
+NAME: /[A-Za-z_][A-Za-z0-9_]*/
+INT: /[0-9]+/
+
+COMMENT_LINE: /\/\/[^\n]*/
+COMMENT_BLOCK: /\/\*(.|\n)*?\*\//
+
+%import common.WS
+%ignore WS
+%ignore COMMENT_LINE
+%ignore COMMENT_BLOCK

@@ -1,0 +1,210 @@
+"""rtl_lite_sim フェーズ1: 組み合わせ回路(assignのみ)の評価器。"""
+from __future__ import annotations
+
+from .ast_nodes import (
+    Assign,
+    BinOp,
+    BitSelect,
+    Concat,
+    Expr,
+    Number,
+    PartSelect,
+    Replication,
+    SignalRef,
+    Ternary,
+    UnaryOp,
+)
+
+
+class CombinationalLoopError(Exception):
+    """assign文が循環依存している場合に送出する。"""
+
+
+def _mask(value: int, width: int) -> int:
+    return value & ((1 << width) - 1)
+
+
+def collect_signal_refs(expr: Expr) -> set[str]:
+    """式が参照する信号名を再帰的に収集する。"""
+    if isinstance(expr, SignalRef):
+        return {expr.name}
+    if isinstance(expr, Number):
+        return set()
+    if isinstance(expr, BinOp):
+        return collect_signal_refs(expr.left) | collect_signal_refs(expr.right)
+    if isinstance(expr, UnaryOp):
+        return collect_signal_refs(expr.operand)
+    if isinstance(expr, Ternary):
+        return (
+            collect_signal_refs(expr.cond)
+            | collect_signal_refs(expr.then_expr)
+            | collect_signal_refs(expr.else_expr)
+        )
+    if isinstance(expr, Concat):
+        refs: set[str] = set()
+        for part in expr.parts:
+            refs |= collect_signal_refs(part)
+        return refs
+    if isinstance(expr, Replication):
+        refs = collect_signal_refs(expr.count)
+        for part in expr.parts:
+            refs |= collect_signal_refs(part)
+        return refs
+    if isinstance(expr, BitSelect):
+        return collect_signal_refs(expr.base) | collect_signal_refs(expr.index)
+    if isinstance(expr, PartSelect):
+        return collect_signal_refs(expr.base)
+    raise TypeError(f"unknown expression node: {expr!r}")
+
+
+def expr_width(expr: Expr, widths: dict[str, int]) -> int:
+    """concat/replicationの評価に必要なビット幅を推論する（フェーズ1の簡易ルール）。"""
+    if isinstance(expr, Number):
+        if expr.width is None:
+            raise ValueError("concat/replication内ではサイズ付き数値のみ使用できます")
+        return expr.width
+    if isinstance(expr, SignalRef):
+        return widths[expr.name]
+    if isinstance(expr, PartSelect):
+        return expr.msb - expr.lsb + 1
+    if isinstance(expr, BitSelect):
+        return 1
+    if isinstance(expr, Concat):
+        return sum(expr_width(part, widths) for part in expr.parts)
+    if isinstance(expr, Replication):
+        if not isinstance(expr.count, Number):
+            raise ValueError("replicationの繰り返し数はリテラルである必要があります")
+        return expr.count.value * sum(expr_width(part, widths) for part in expr.parts)
+    raise ValueError(f"ビット幅を推論できない式です: {expr!r}")
+
+
+def eval_expr(expr: Expr, env: dict[str, int], widths: dict[str, int]) -> int:
+    if isinstance(expr, Number):
+        return expr.value if expr.width is None else _mask(expr.value, expr.width)
+    if isinstance(expr, SignalRef):
+        return env[expr.name]
+    if isinstance(expr, BinOp):
+        left = eval_expr(expr.left, env, widths)
+        right = eval_expr(expr.right, env, widths)
+        return _eval_binop(expr.op, left, right)
+    if isinstance(expr, UnaryOp):
+        value = eval_expr(expr.operand, env, widths)
+        if expr.op == "~":
+            return ~value
+        if expr.op == "!":
+            return 0 if value != 0 else 1
+        if expr.op == "-":
+            return -value
+        raise ValueError(f"unknown unary operator: {expr.op}")
+    if isinstance(expr, Ternary):
+        cond = eval_expr(expr.cond, env, widths)
+        branch = expr.then_expr if cond != 0 else expr.else_expr
+        return eval_expr(branch, env, widths)
+    if isinstance(expr, Concat):
+        result = 0
+        for part in expr.parts:
+            width = expr_width(part, widths)
+            value = _mask(eval_expr(part, env, widths), width)
+            result = (result << width) | value
+        return result
+    if isinstance(expr, Replication):
+        count = expr.count.value
+        chunk_width = sum(expr_width(part, widths) for part in expr.parts)
+        chunk = 0
+        for part in expr.parts:
+            width = expr_width(part, widths)
+            value = _mask(eval_expr(part, env, widths), width)
+            chunk = (chunk << width) | value
+        result = 0
+        for _ in range(count):
+            result = (result << chunk_width) | chunk
+        return result
+    if isinstance(expr, BitSelect):
+        base = eval_expr(expr.base, env, widths)
+        index = eval_expr(expr.index, env, widths)
+        return (base >> index) & 1
+    if isinstance(expr, PartSelect):
+        base = eval_expr(expr.base, env, widths)
+        width = expr.msb - expr.lsb + 1
+        return _mask(base >> expr.lsb, width)
+    raise TypeError(f"unknown expression node: {expr!r}")
+
+
+def _eval_binop(op: str, left: int, right: int) -> int:
+    if op == "+":
+        return left + right
+    if op == "-":
+        return left - right
+    if op == "*":
+        return left * right
+    if op == "/":
+        return 0 if right == 0 else left // right
+    if op == "%":
+        return 0 if right == 0 else left % right
+    if op == "&":
+        return left & right
+    if op == "|":
+        return left | right
+    if op == "^":
+        return left ^ right
+    if op == "<<":
+        return left << right
+    if op == ">>":
+        return left >> right
+    if op == "&&":
+        return 1 if (left != 0 and right != 0) else 0
+    if op == "||":
+        return 1 if (left != 0 or right != 0) else 0
+    if op == "==":
+        return 1 if left == right else 0
+    if op == "!=":
+        return 1 if left != right else 0
+    if op == "<":
+        return 1 if left < right else 0
+    if op == "<=":
+        return 1 if left <= right else 0
+    if op == ">":
+        return 1 if left > right else 0
+    if op == ">=":
+        return 1 if left >= right else 0
+    raise ValueError(f"unknown binary operator: {op}")
+
+
+def topo_sort(assigns: dict[str, Assign]) -> list[str]:
+    """assignのターゲット間の依存関係をトポロジカルソートする。循環は例外にする。"""
+    graph = {
+        target: collect_signal_refs(assign.expr) & assigns.keys()
+        for target, assign in assigns.items()
+    }
+    order: list[str] = []
+    state: dict[str, int] = {}  # 0=未訪問, 1=訪問中, 2=完了
+
+    def visit(name: str, path: list[str]) -> None:
+        status = state.get(name, 0)
+        if status == 2:
+            return
+        if status == 1:
+            cycle = " -> ".join(path[path.index(name):] + [name])
+            raise CombinationalLoopError(f"組み合わせループを検出しました: {cycle}")
+        state[name] = 1
+        for dep in graph[name]:
+            visit(dep, path + [name])
+        state[name] = 2
+        order.append(name)
+
+    for name in assigns:
+        visit(name, [])
+    return order
+
+
+def evaluate_combinational(
+    assigns: dict[str, Assign],
+    order: list[str],
+    widths: dict[str, int],
+    inputs: dict[str, int],
+) -> dict[str, int]:
+    env: dict[str, int] = dict(inputs)
+    for target in order:
+        value = eval_expr(assigns[target].expr, env, widths)
+        env[target] = _mask(value, widths[target])
+    return env
