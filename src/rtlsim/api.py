@@ -1,6 +1,8 @@
 """rtl_lite_sim: AIエージェント/テストベンチから使うSimulator API。"""
 from __future__ import annotations
 
+import json
+
 from .ast_nodes import AlwaysFF, Assign, Module
 from .elaborate import flatten
 from .evaluator import (
@@ -26,6 +28,9 @@ class Simulator:
         self._always_blocks: list[AlwaysFF] = []
         self._regs: dict[str, int] = {}
         self._reg_widths: dict[str, int] = {}
+        self._cycle: int = 0
+        self._waveform: list[dict] = []
+        self._last_snapshot: dict[str, int] = {}
 
     def load(self, source: str, top: str | None = None) -> None:
         modules = parse_source(source)
@@ -72,6 +77,9 @@ class Simulator:
         self._outputs = evaluate_combinational(
             self._assign_map, self._order, self._widths, {**self._inputs, **self._regs}
         )
+        self._cycle = 0
+        self._last_snapshot = self._full_state()
+        self._waveform = [{"cycle": 0, "changes": dict(self._last_snapshot)}]
 
     def set(self, name: str, value: int) -> None:
         if name not in self._inputs:
@@ -86,7 +94,9 @@ class Simulator:
         return dict(self._outputs)
 
     def tick(self, n: int = 1) -> dict[str, int]:
-        """クロックエッジをn回進める（単一クロックドメイン前提）。always_ffを実行しレジスタを更新する。"""
+        """クロックエッジをn回進める（単一クロックドメイン前提）。always_ffを実行しレジスタを更新し、
+        1クロックごとに波形ログに変化差分を記録する。
+        """
         for _ in range(n):
             full_env = evaluate_combinational(
                 self._assign_map, self._order, self._widths, {**self._inputs, **self._regs}
@@ -96,7 +106,12 @@ class Simulator:
                 exec_stmts(block.body, full_env, self._widths, pending)
             for name, value in pending.items():
                 self._regs[name] = value & ((1 << self._reg_widths[name]) - 1)
-        return self.eval()
+            self._cycle += 1
+            self._outputs = evaluate_combinational(
+                self._assign_map, self._order, self._widths, {**self._inputs, **self._regs}
+            )
+            self._record_waveform()
+        return dict(self._outputs)
 
     def get(self, name: str) -> int:
         if name in self._inputs:
@@ -109,3 +124,54 @@ class Simulator:
 
     def width_of(self, name: str) -> int:
         return self._widths[name]
+
+    # ---- AIエージェント向けAPI(フェーズ4) ----
+
+    def _full_state(self) -> dict[str, int]:
+        return {**self._inputs, **self._regs, **self._outputs}
+
+    def _record_waveform(self) -> None:
+        current = self._full_state()
+        changes = {
+            name: value
+            for name, value in current.items()
+            if self._last_snapshot.get(name) != value
+        }
+        if changes:
+            self._waveform.append({"cycle": self._cycle, "changes": changes})
+        self._last_snapshot = current
+
+    def waveform(self) -> list[dict]:
+        """サイクルごとの信号変化差分のリストを返す（[{"cycle": int, "changes": {信号名: 値}}]）。"""
+        return [dict(entry, changes=dict(entry["changes"])) for entry in self._waveform]
+
+    def export_waveform_json(self, *, indent: int | None = None) -> str:
+        """波形ログをJSON文字列として返す。AIエージェントの解析入力用。"""
+        return json.dumps(self._waveform, ensure_ascii=False, indent=indent)
+
+    def signal_info(self) -> dict[str, dict]:
+        """全信号の種別(input/output/net/register)とビット幅を返す。テストベンチ自動生成の事前調査用。"""
+        info: dict[str, dict] = {}
+        for port in self.module.ports:
+            kind = "register" if port.name in self._reg_widths else port.direction
+            info[port.name] = {"kind": kind, "width": port.width}
+        for name, width in self._widths.items():
+            if name in info:
+                continue
+            kind = "register" if name in self._reg_widths else "net"
+            info[name] = {"kind": kind, "width": width}
+        return info
+
+    def expect(self, name: str, value: int, message: str | None = None) -> dict:
+        """信号の現在値を期待値と比較し、構造化された判定結果を返す。"""
+        actual = self.get(name)
+        result = {
+            "cycle": self._cycle,
+            "signal": name,
+            "expected": value,
+            "actual": actual,
+            "passed": actual == value,
+        }
+        if message is not None:
+            result["message"] = message
+        return result

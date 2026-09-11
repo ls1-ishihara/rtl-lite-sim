@@ -45,7 +45,7 @@ HDLソース(.sv) --Lexer/Parser(lark)--> Tree --Transformer--> AST
 2. **フェーズ1**: 単一モジュール・`assign`のみの組み合わせ回路が解釈・評価できる（完了）
 3. **フェーズ2**: `always_ff` によるレジスタ・同期リセットなど順序回路対応（完了）
 4. **フェーズ3**: モジュール階層（インスタンス化・パラメータ）対応（完了）
-5. **フェーズ4**: 波形JSON出力とAIエージェント向けAPIの整備
+5. **フェーズ4**: 波形JSON出力とAIエージェント向けAPIの整備（完了）
 6. **フェーズ5**: 検証 — Icarus Verilog等の既存シミュレータとの結果突き合わせ
 7. **フェーズ6（将来）**: 複数クロックドメイン、X/Z伝播などの拡張
 
@@ -71,6 +71,17 @@ HDLソース(.sv) --Lexer/Parser(lark)--> Tree --Transformer--> AST
   （`top`という名前のモジュールがあれば省略可、単一モジュールなら自動選択）。
 - 既知の制限: ビット幅自体のパラメータ化（`input [WIDTH-1:0] x`等）は非対応。パラメータは
   定数式としてのみ使用可能。位置引数によるポート接続、モジュール自身の再帰インスタンス化は非対応。
+
+### フェーズ4で確定した実装ルール
+- 波形ログ: `Simulator.tick()`を呼ぶたびに、1クロック分の変化差分（前サイクルから
+  値が変化した信号のみ）を`{"cycle": n, "changes": {信号名: 値}}`形式で記録する。
+  `load()`直後の初期状態はcycle 0として記録される。`set()`/`eval()`（クロックを進めない組合せ回路の再評価）
+  は波形ログには記録しない（粒度はクロックサイクル単位）。
+- `Simulator.waveform()` / `export_waveform_json()`: 波形ログをPythonリスト or JSON文字列で取得できる。
+- `Simulator.signal_info()`: 全信号の種別（input/output/net/register）とビット幅を返す。
+  AIエージェントがテストベンチを自動生成する前の事前調査に使う。
+- `Simulator.expect(name, value, message=None)`: 期待値との比較結果を
+  `{"cycle", "signal", "expected", "actual", "passed"}`の構造化dictで返す。
 
 ## ディレクトリ構成
 
