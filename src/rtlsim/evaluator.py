@@ -5,12 +5,16 @@ from .ast_nodes import (
     Assign,
     BinOp,
     BitSelect,
+    CaseStmt,
     Concat,
     Expr,
+    IfStmt,
+    NonblockingAssign,
     Number,
     PartSelect,
     Replication,
     SignalRef,
+    Stmt,
     Ternary,
     UnaryOp,
 )
@@ -18,6 +22,10 @@ from .ast_nodes import (
 
 class CombinationalLoopError(Exception):
     """assign文が循環依存している場合に送出する。"""
+
+
+class MultipleDriversError(Exception):
+    """同一信号がassignとalways_ffの両方、または複数のalways_ffから駆動されている場合に送出する。"""
 
 
 def _mask(value: int, width: int) -> int:
@@ -208,3 +216,57 @@ def evaluate_combinational(
         value = eval_expr(assigns[target].expr, env, widths)
         env[target] = _mask(value, widths[target])
     return env
+
+
+def collect_assign_targets(stmts: list[Stmt]) -> set[str]:
+    """always_ffブロック内でノンブロッキング代入される信号名を再帰的に収集する。"""
+    targets: set[str] = set()
+    for stmt in stmts:
+        if isinstance(stmt, NonblockingAssign):
+            targets.add(stmt.target)
+        elif isinstance(stmt, IfStmt):
+            targets |= collect_assign_targets(stmt.then_stmts)
+            targets |= collect_assign_targets(stmt.else_stmts)
+        elif isinstance(stmt, CaseStmt):
+            for item in stmt.items:
+                targets |= collect_assign_targets(item.stmts)
+        else:
+            raise TypeError(f"unknown statement node: {stmt!r}")
+    return targets
+
+
+def exec_stmts(
+    stmts: list[Stmt],
+    env: dict[str, int],
+    widths: dict[str, int],
+    pending: dict[str, int],
+) -> None:
+    """always_ff本体を順に実行し、ノンブロッキング代入の結果をpendingに集約する。
+
+    ノンブロッキング代入のRHSは常にクロックエッジ直前の`env`を参照し、pendingへの
+    書き込みはenvには反映しない（非ブロッキング代入の意味論）。
+    """
+    for stmt in stmts:
+        if isinstance(stmt, NonblockingAssign):
+            value = eval_expr(stmt.expr, env, widths)
+            pending[stmt.target] = _mask(value, widths[stmt.target])
+        elif isinstance(stmt, IfStmt):
+            cond = eval_expr(stmt.cond, env, widths)
+            branch = stmt.then_stmts if cond != 0 else stmt.else_stmts
+            exec_stmts(branch, env, widths, pending)
+        elif isinstance(stmt, CaseStmt):
+            selector = eval_expr(stmt.selector, env, widths)
+            default_item = None
+            matched = False
+            for item in stmt.items:
+                if item.values is None:
+                    default_item = item
+                    continue
+                if any(eval_expr(v, env, widths) == selector for v in item.values):
+                    exec_stmts(item.stmts, env, widths, pending)
+                    matched = True
+                    break
+            if not matched and default_item is not None:
+                exec_stmts(default_item.stmts, env, widths, pending)
+        else:
+            raise TypeError(f"unknown statement node: {stmt!r}")

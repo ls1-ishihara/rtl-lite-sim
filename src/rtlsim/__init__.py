@@ -1,5 +1,5 @@
-"""rtl_lite_sim フェーズ1: 組み合わせ回路のみを対象とする軽量RTLシミュレータ。"""
+"""rtl_lite_sim: 合成可能なSystemVerilogサブセットを対象とする軽量RTLシミュレータ。"""
 from .api import Simulator
-from .evaluator import CombinationalLoopError
+from .evaluator import CombinationalLoopError, MultipleDriversError
 
-__all__ = ["Simulator", "CombinationalLoopError"]
+__all__ = ["Simulator", "CombinationalLoopError", "MultipleDriversError"]

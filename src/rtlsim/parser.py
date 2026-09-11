@@ -7,11 +7,16 @@ from lark import Lark, Transformer
 
 from .ast_nodes import (
     Assign,
+    AlwaysFF,
     BinOp,
     BitSelect,
+    CaseItem,
+    CaseStmt,
     Concat,
+    IfStmt,
     Module,
     NetDecl,
+    NonblockingAssign,
     Number,
     PartSelect,
     Port,
@@ -123,17 +128,60 @@ class HdlTransformer(Transformer):
         target_tok, expr = children
         return Assign(target=str(target_tok), expr=expr)
 
+    # ---- always_ff/手続き文 ----
+    def posedge(self, children):
+        return "posedge"
+
+    def negedge(self, children):
+        return "negedge"
+
+    def stmt_block(self, children):
+        return list(children)
+
+    def nonblocking_assign(self, children):
+        target_tok = children[0]
+        expr = children[-1]
+        return NonblockingAssign(target=str(target_tok), expr=expr)
+
+    def if_stmt(self, children):
+        cond, then_stmts, else_stmts = children
+        return IfStmt(cond=cond, then_stmts=then_stmts, else_stmts=else_stmts or [])
+
+    def case_labels(self, children):
+        return list(children) if children else None
+
+    def case_item(self, children):
+        labels, stmts = children
+        return CaseItem(values=labels, stmts=stmts)
+
+    def case_stmt(self, children):
+        selector, *items = children
+        return CaseStmt(selector=selector, items=items)
+
+    def always_ff_block(self, children):
+        edge, clk_tok, body = children
+        return AlwaysFF(clock_signal=str(clk_tok), clock_edge=edge, body=body)
+
     def module(self, children):
         name_tok, port_list_val, *items = children
         ports: list[Port] = port_list_val if port_list_val is not None else []
         nets: list[NetDecl] = []
         assigns: list[Assign] = []
+        always_blocks: list[AlwaysFF] = []
         for child in items:
             if isinstance(child, NetDecl):
                 nets.append(child)
             elif isinstance(child, Assign):
                 assigns.append(child)
-        return Module(name=str(name_tok), ports=ports, nets=nets, assigns=assigns)
+            elif isinstance(child, AlwaysFF):
+                always_blocks.append(child)
+        return Module(
+            name=str(name_tok),
+            ports=ports,
+            nets=nets,
+            assigns=assigns,
+            always_blocks=always_blocks,
+        )
 
     def start(self, children):
         return children[0]

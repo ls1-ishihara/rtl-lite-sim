@@ -12,11 +12,32 @@ range: "[" INT ":" INT "]"
 
 ?item: net_decl
      | assign_stmt
+     | always_ff_block
 
-net_decl: ("wire" | "logic") [range] name_list ";"
+net_decl: ("wire" | "logic" | "reg") [range] name_list ";"
 name_list: NAME ("," NAME)*
 
 assign_stmt: "assign" NAME "=" expr ";"
+
+always_ff_block: "always_ff" "@" "(" edge NAME ")" stmt_block
+edge: "posedge" -> posedge
+    | "negedge" -> negedge
+
+stmt_block: "begin" stmt* "end"
+          | stmt
+
+?stmt: nonblocking_assign
+     | if_stmt
+     | case_stmt
+
+nonblocking_assign: NAME "<=" expr ";"
+
+if_stmt: "if" "(" expr ")" stmt_block ["else" stmt_block]
+
+case_stmt: "case" "(" expr ")" case_item+ "endcase"
+case_item: case_labels ":" stmt_block
+case_labels: expr ("," expr)*
+           | "default"
 
 ?expr: ternary
 

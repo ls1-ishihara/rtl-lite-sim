@@ -95,9 +95,47 @@ class Assign:
     expr: Expr
 
 
+# ---- 手続き文(always_ff内)ノード ----
+
+@dataclass
+class NonblockingAssign:
+    target: str
+    expr: Expr
+
+
+@dataclass
+class IfStmt:
+    cond: Expr
+    then_stmts: list["Stmt"]
+    else_stmts: list["Stmt"]
+
+
+@dataclass
+class CaseItem:
+    values: list[Expr] | None  # Noneはdefault節
+    stmts: list["Stmt"]
+
+
+@dataclass
+class CaseStmt:
+    selector: Expr
+    items: list[CaseItem]
+
+
+Stmt = NonblockingAssign | IfStmt | CaseStmt
+
+
+@dataclass
+class AlwaysFF:
+    clock_signal: str
+    clock_edge: str  # "posedge" | "negedge"
+    body: list[Stmt]
+
+
 @dataclass
 class Module:
     name: str
     ports: list[Port] = field(default_factory=list)
     nets: list[NetDecl] = field(default_factory=list)
     assigns: list[Assign] = field(default_factory=list)
+    always_blocks: list[AlwaysFF] = field(default_factory=list)
