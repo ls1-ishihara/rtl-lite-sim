@@ -14,10 +14,12 @@ from .ast_nodes import (
     CaseStmt,
     Concat,
     IfStmt,
+    Instance,
     Module,
     NetDecl,
     NonblockingAssign,
     Number,
+    ParamDecl,
     PartSelect,
     Port,
     Replication,
@@ -162,12 +164,48 @@ class HdlTransformer(Transformer):
         edge, clk_tok, body = children
         return AlwaysFF(clock_signal=str(clk_tok), clock_edge=edge, body=body)
 
+    # ---- パラメータ/インスタンス ----
+    def parameter_decl(self, children):
+        name_tok, value_tok = children
+        return ParamDecl(name=str(name_tok), value=int(value_tok))
+
+    def conn_name(self, children):
+        return str(children[0])
+
+    def conn_const(self, children):
+        return int(children[0])
+
+    def conn(self, children):
+        name_tok, value = children
+        return (str(name_tok), value)
+
+    def conn_list(self, children):
+        return dict(children)
+
+    def param_override(self, children):
+        name_tok, value_tok = children
+        return (str(name_tok), int(value_tok))
+
+    def param_override_list(self, children):
+        return dict(children)
+
+    def instance_stmt(self, children):
+        module_name_tok, param_overrides, instance_name_tok, connections = children
+        return Instance(
+            module_name=str(module_name_tok),
+            instance_name=str(instance_name_tok),
+            param_overrides=param_overrides or {},
+            connections=connections or {},
+        )
+
     def module(self, children):
         name_tok, port_list_val, *items = children
         ports: list[Port] = port_list_val if port_list_val is not None else []
         nets: list[NetDecl] = []
         assigns: list[Assign] = []
         always_blocks: list[AlwaysFF] = []
+        parameters: dict[str, int] = {}
+        instances: list[Instance] = []
         for child in items:
             if isinstance(child, NetDecl):
                 nets.append(child)
@@ -175,21 +213,34 @@ class HdlTransformer(Transformer):
                 assigns.append(child)
             elif isinstance(child, AlwaysFF):
                 always_blocks.append(child)
+            elif isinstance(child, ParamDecl):
+                parameters[child.name] = child.value
+            elif isinstance(child, Instance):
+                instances.append(child)
         return Module(
             name=str(name_tok),
             ports=ports,
             nets=nets,
             assigns=assigns,
             always_blocks=always_blocks,
+            parameters=parameters,
+            instances=instances,
         )
 
     def start(self, children):
-        return children[0]
+        return {module.name: module for module in children}
 
 
 _parser = Lark(_GRAMMAR_PATH.read_text(encoding="utf-8"), parser="lalr")
 
 
-def parse_module(source: str) -> Module:
+def parse_source(source: str) -> dict[str, Module]:
+    """ソース内の全モジュール定義をパースし、モジュール名->Moduleの辞書を返す。"""
     tree = _parser.parse(source)
     return HdlTransformer().transform(tree)
+
+
+def parse_module(source: str) -> Module:
+    """単一モジュールのソース用の互換用ヘルパー。複数モジュールがあれば最初の1つを返す。"""
+    modules = parse_source(source)
+    return next(iter(modules.values()))

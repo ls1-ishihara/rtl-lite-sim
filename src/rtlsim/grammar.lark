@@ -1,5 +1,5 @@
-// rtl_lite_sim フェーズ1文法: 単一モジュール・assignのみの組み合わせ回路
-start: module
+// rtl_lite_sim フェーズ3文法: 単一モジュール・組み合わせ+順序回路+モジュール階層
+start: module+
 
 module: "module" NAME "(" [port_list] ")" ";" item* "endmodule"
 
@@ -13,11 +13,25 @@ range: "[" INT ":" INT "]"
 ?item: net_decl
      | assign_stmt
      | always_ff_block
+     | parameter_decl
+     | instance_stmt
 
 net_decl: ("wire" | "logic" | "reg") [range] name_list ";"
 name_list: NAME ("," NAME)*
 
 assign_stmt: "assign" NAME "=" expr ";"
+
+parameter_decl: "parameter" NAME "=" INT ";"
+
+instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" [conn_list] ")" ";"
+
+param_override_list: param_override ("," param_override)*
+param_override: "." NAME "(" INT ")"
+
+conn_list: conn ("," conn)*
+conn: "." NAME "(" conn_value ")"
+?conn_value: NAME -> conn_name
+           | INT -> conn_const
 
 always_ff_block: "always_ff" "@" "(" edge NAME ")" stmt_block
 edge: "posedge" -> posedge

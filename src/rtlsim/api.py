@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .ast_nodes import AlwaysFF, Assign, Module
+from .elaborate import flatten
 from .evaluator import (
     MultipleDriversError,
     collect_assign_targets,
@@ -9,11 +10,11 @@ from .evaluator import (
     exec_stmts,
     topo_sort,
 )
-from .parser import parse_module
+from .parser import parse_source
 
 
 class Simulator:
-    """単一モジュールを評価するシミュレータ（フェーズ1: 組み合わせ回路、フェーズ2: レジスタ追加）。"""
+    """モジュール階層を含むRTLを評価するシミュレータ(組み合わせ回路+レジスタ+階層)。"""
 
     def __init__(self) -> None:
         self.module: Module | None = None
@@ -26,8 +27,20 @@ class Simulator:
         self._regs: dict[str, int] = {}
         self._reg_widths: dict[str, int] = {}
 
-    def load(self, source: str) -> None:
-        module = parse_module(source)
+    def load(self, source: str, top: str | None = None) -> None:
+        modules = parse_source(source)
+        if top is None:
+            if "top" in modules:
+                top = "top"
+            elif len(modules) == 1:
+                top = next(iter(modules))
+            else:
+                raise ValueError(
+                    "モジュールが複数定義されています。Simulator.load(source, top='モジュール名') "
+                    "でトップモジュールを指定してください"
+                )
+        module = flatten(modules, top)
+
         widths: dict[str, int] = {port.name: port.width for port in module.ports}
         for net in module.nets:
             for name in net.names:

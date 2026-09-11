@@ -133,9 +133,25 @@ class AlwaysFF:
 
 
 @dataclass
+class ParamDecl:
+    name: str
+    value: int
+
+
+@dataclass
+class Instance:
+    module_name: str
+    instance_name: str
+    param_overrides: dict[str, int] = field(default_factory=dict)
+    connections: dict[str, str | int] = field(default_factory=dict)  # port名 -> 接続先(識別子 or 定数)
+
+
+@dataclass
 class Module:
     name: str
     ports: list[Port] = field(default_factory=list)
     nets: list[NetDecl] = field(default_factory=list)
     assigns: list[Assign] = field(default_factory=list)
     always_blocks: list[AlwaysFF] = field(default_factory=list)
+    parameters: dict[str, int] = field(default_factory=dict)
+    instances: list[Instance] = field(default_factory=list)
