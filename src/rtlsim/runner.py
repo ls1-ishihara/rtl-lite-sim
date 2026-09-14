@@ -67,3 +67,28 @@ def run_scenario_file(rtl_path: str | Path, scenario_path: str | Path, top: str 
     rtl_source = Path(rtl_path).read_text(encoding="utf-8")
     scenario_data = json.loads(Path(scenario_path).read_text(encoding="utf-8"))
     return run_scenario(rtl_source, scenario_data, top=top)
+
+
+@dataclass
+class ManifestEntry:
+    rtl: str
+    scenario: str
+    top: str | None
+    result: RunResult
+
+
+def run_manifest(manifest_path: str | Path, base_dir: str | Path | None = None) -> list[ManifestEntry]:
+    """テストセット定義(manifest.json)の各RTL+シナリオ組をまとめて実行する。
+
+    manifest.json内の`rtl`/`scenario`パスは`base_dir`（省略時はmanifestファイルの
+    親ディレクトリのさらに親、すなわちリポジトリルート）からの相対パスとして解決する。
+    """
+    manifest_path = Path(manifest_path)
+    base = Path(base_dir) if base_dir is not None else manifest_path.parent.parent
+    entries = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    results: list[ManifestEntry] = []
+    for entry in entries:
+        result = run_scenario_file(base / entry["rtl"], base / entry["scenario"], top=entry.get("top"))
+        results.append(ManifestEntry(rtl=entry["rtl"], scenario=entry["scenario"], top=entry.get("top"), result=result))
+    return results

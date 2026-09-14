@@ -75,7 +75,7 @@ case_labels: expr ("," expr)*
 
 ?postfix: primary
         | postfix "[" expr "]" -> bit_select
-        | postfix "[" INT ":" INT "]" -> part_select
+        | postfix "[" expr ":" expr "]" -> part_select
 
 ?primary: NUMBER -> number
         | NAME -> signal_ref

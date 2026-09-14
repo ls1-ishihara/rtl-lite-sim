@@ -1,0 +1,18 @@
+{
+  "top": "top_dual_counter",
+  "description": "同一モジュールを2つインスタンス化し、片方だけ個別リセットしてeq信号を確認する",
+  "steps": [
+    { "set": { "rst_a": 1, "rst_b": 1 } },
+    { "tick": 1 },
+    { "expect": { "signal": "eq", "value": 1, "message": "両方リセット直後は一致" } },
+
+    { "set": { "rst_a": 0, "rst_b": 0 } },
+    { "tick": 3 },
+    { "expect": { "signal": "eq", "value": 1, "message": "同時にカウントしていれば一致し続ける" } },
+
+    { "set": { "rst_a": 1 } },
+    { "tick": 1 },
+    { "set": { "rst_a": 0 } },
+    { "expect": { "signal": "eq", "value": 0, "message": "片方だけリセットしたので不一致" } }
+  ]
+}

@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from .runner import run_scenario_file
+from .runner import run_manifest, run_scenario_file
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -23,6 +23,12 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--vcd", default=None, help="VCD形式の出力先ファイルパス(GTKWave等で表示可能)")
     run_parser.add_argument("--ascii", default=None, help="ASCII波形テキストの出力先ファイルパス")
     run_parser.add_argument("--indent", type=int, default=2, help="波形JSON出力のインデント幅")
+
+    suite_parser = subparsers.add_parser("suite", help="manifest.jsonに列挙されたRTL+シナリオを一括実行する")
+    suite_parser.add_argument("manifest", help="manifest.jsonのパス")
+    suite_parser.add_argument(
+        "--base-dir", default=None, help="manifest内の相対パスの基準ディレクトリ(省略時はmanifestの親の親)"
+    )
 
     return parser
 
@@ -61,6 +67,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ASCII waveform written to {args.ascii}")
 
         return 0 if result.passed else 1
+
+    if args.command == "suite":
+        entries = run_manifest(args.manifest, base_dir=args.base_dir)
+        all_passed = True
+        for entry in entries:
+            mark = "OK" if entry.result.passed else "NG"
+            print(f"[{mark}] {entry.rtl} + {entry.scenario}")
+            if not entry.result.passed:
+                all_passed = False
+                for check in entry.result.checks:
+                    if not check["passed"]:
+                        _print_check(check)
+        print("PASSED" if all_passed else "FAILED")
+        return 0 if all_passed else 1
 
     return 2  # argparse(required=True)によりここには到達しない
 

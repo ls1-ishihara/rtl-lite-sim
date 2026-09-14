@@ -1,0 +1,11 @@
+[
+  { "rtl": "examples/mux2.sv", "scenario": "scenarios/mux2_basic.json" },
+  { "rtl": "examples/counter.sv", "scenario": "scenarios/counter_basic.json" },
+  { "rtl": "examples/counter.sv", "scenario": "scenarios/counter_table.json" },
+  { "rtl": "examples/top_and3.sv", "scenario": "scenarios/top_and3_basic.json" },
+  { "rtl": "examples/top_scaler.sv", "scenario": "scenarios/top_scaler_basic.json" },
+  { "rtl": "examples/shift_register.sv", "scenario": "scenarios/shift_register_basic.json" },
+  { "rtl": "examples/alu.sv", "scenario": "scenarios/alu_ops.json" },
+  { "rtl": "examples/bit_reverse.sv", "scenario": "scenarios/bit_reverse_basic.json" },
+  { "rtl": "examples/top_dual_counter.sv", "scenario": "scenarios/top_dual_counter_eq.json" }
+]

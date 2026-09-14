@@ -87,8 +87,10 @@ class HdlTransformer(Transformer):
         return BitSelect(base=base, index=index)
 
     def part_select(self, children):
-        base, msb_tok, lsb_tok = children
-        return PartSelect(base=base, msb=int(msb_tok), lsb=int(lsb_tok))
+        base, msb_expr, lsb_expr = children
+        if not isinstance(msb_expr, Number) or not isinstance(lsb_expr, Number):
+            raise ValueError("part-select([msb:lsb])は定数リテラルのみサポートします")
+        return PartSelect(base=base, msb=msb_expr.value, lsb=lsb_expr.value)
 
     # ---- 宣言 ----
     def input_dir(self, children):

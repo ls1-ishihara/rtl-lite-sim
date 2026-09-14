@@ -1,0 +1,11 @@
+{
+  "top": "mux2",
+  "description": "selによる2to1セレクタの基本動作確認",
+  "steps": [
+    { "set": { "sel": 1, "a": "4'b1010", "b": "4'b0101" } },
+    { "expect": { "signal": "y", "value": "4'b1010" } },
+
+    { "set": { "sel": 0 } },
+    { "expect": { "signal": "y", "value": "4'b0101" } }
+  ]
+}

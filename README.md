@@ -37,6 +37,26 @@ python -m venv .venv
 [docs/design.md](docs/design.md)の「フェーズ5で確定した刺激シナリオスキーマ」を参照。
 サンプルは [scenarios/](scenarios) 以下。
 
+## サンプルRTLテストセット（動作確認・使用感の確認用）
+
+`scenarios/manifest.json`に、`examples/`配下の全サンプルRTLとシナリオの対応を登録している。
+一括実行するには:
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim suite scenarios/manifest.json
+```
+
+| サンプル | 内容 |
+|---|---|
+| `mux2.sv` | 2to1セレクタ（三項演算子） |
+| `counter.sv` | always_ff + if/elseによる同期リセット付きカウンタ |
+| `top_and3.sv` | 同一モジュールを2段インスタンス化した組み合わせ回路の階層 |
+| `top_scaler.sv` | パラメータ上書きの確認 |
+| `shift_register.sv` | 連結(`{}`)とpart-select(`data[6:0]`)を使ったシフトレジスタ |
+| `alu.sv` | `case`文による演算選択付きレジスタALU |
+| `bit_reverse.sv` | 多数のbit-selectと連結を使った組み合わせ回路 |
+| `top_dual_counter.sv` | 1ファイル内の複数モジュール定義＋同一モジュールを2インスタンス化した階層設計 |
+
 ## Python APIとしての使い方
 
 ```python
@@ -83,6 +103,7 @@ print(result.passed, result.checks)
 .venv\Scripts\python.exe tests\test_phase6_runner.py
 .venv\Scripts\python.exe tests\test_phase7_cli.py
 .venv\Scripts\python.exe tests\test_phase8_waveform_export.py
+.venv\Scripts\python.exe tests\test_examples_suite.py
 ```
 
 

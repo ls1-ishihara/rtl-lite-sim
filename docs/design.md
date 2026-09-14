@@ -144,6 +144,32 @@ AIエージェント/人間が「RTL＋付随情報」だけでシミュレー�
   確認したい場合に使う。
 - CLIに`--vcd <出力先>` / `--ascii <出力先>`を追加し、`run`サブコマンド一発で波形確認手段を得られるようにした。
 
+### サンプルRTLテストセット（2026-09-14）
+使用感確認のため、`examples/`に複数種類のサンプルRTLを拡充し、対応するシナリオと
+`scenarios/manifest.json`（RTL+シナリオの対応表）でテストセットとして管理する。
+
+- `shift_register.sv`: always_ff+if/else+連結+part-select(`data[6:0]`)の組合せ
+- `alu.sv`: always_ff+case(複数ラベル)+算術/ビット演算の組合せ
+- `bit_reverse.sv`: 純粋な組合せ回路で連結+bit-selectを大量に使用
+- `top_dual_counter.sv`: 1ファイル内の複数モジュール定義+同一モジュールの2インスタンス化+レジスタを
+  含む階層設計
+- `mux2.sv`/`top_and3.sv`/`top_scaler.sv`（既存）にもシナリオを新規作成し全例をカバー
+
+`run_manifest(manifest_path, base_dir=None)`（`src/rtlsim/runner.py`）でmanifestの全エントリを
+一括実行できる。CLIでは`python -m rtlsim suite scenarios/manifest.json`で同等のことができる。
+`tests/test_examples_suite.py`がこのmanifestを読み込み全例の合否と、`examples/`下の全`.sv`が
+ manifestに登録済みか（登録漏れ防止）を回帰テストとして検証する。
+
+### この検証で発見した文法上の不具合と修正
+- `postfix "[" INT ":" INT "]" -> part_select` と `postfix "[" expr "]" -> bit_select` が
+  同じ`[`直後の数値トークン位置で衢突し（`INT`と`NUMBER`の十進リテラル部分が同一正規表現だったため）、
+  `data[6:0]`のような式中のpart-selectがパースエラーになっていた（既存テストはbit-selectのみ使用しており
+  未検知だった）。
+- 修正: part_selectのmsb/lsbも`expr`としてパースし、`[`直後のトークン型による分岐をなくした
+  （`postfix "[" expr [":" expr] "]"`相当へ変更）。Transformer側で`msb`/`lsb`が`Number`ノードでなければ
+  エラーとしているため、**part-selectのビット範囲は定数リテラルのみ**（変数を使った可変パートセレクトは非対応）という
+  制限が新たに確定した。
+
 ## ディレクトリ構成
 
 ```

@@ -1,0 +1,21 @@
+{
+  "top": "shift_register",
+  "description": "同期リセット後、serial_inをMSB側からシフトインする",
+  "steps": [
+    { "set": { "rst": 1, "shift_enable": 0, "serial_in": 0 } },
+    { "tick": 1 },
+    { "expect": { "signal": "data", "value": 0 } },
+
+    { "set": { "rst": 0, "shift_enable": 1, "serial_in": 1 } },
+    { "tick": 1 },
+    { "expect": { "signal": "data", "value": "8'b00000001" } },
+
+    { "set": { "serial_in": 0 } },
+    { "tick": 1 },
+    { "expect": { "signal": "data", "value": "8'b00000010" } },
+
+    { "set": { "serial_in": 1 } },
+    { "tick": 1 },
+    { "expect": { "signal": "data", "value": "8'b00000101" } }
+  ]
+}
