@@ -27,6 +27,7 @@ from .ast_nodes import (
     Ternary,
     UnaryOp,
 )
+from .literals import parse_number_literal
 
 _GRAMMAR_PATH = Path(__file__).parent / "grammar.lark"
 
@@ -69,17 +70,7 @@ class HdlTransformer(Transformer):
         return UnaryOp(op="-", operand=children[1])
 
     def number(self, children):
-        text = str(children[0])
-        if "'" in text:
-            size_str, rest = text.split("'", 1)
-            base_char = rest[0].lower()
-            digits = rest[1:].replace("_", "")
-            base_map = {"b": 2, "h": 16, "d": 10, "o": 8}
-            value = int(digits, base_map[base_char])
-            width = int(size_str)
-        else:
-            value = int(text)
-            width = None
+        value, width = parse_number_literal(str(children[0]))
         return Number(value=value, width=width)
 
     def signal_ref(self, children):
