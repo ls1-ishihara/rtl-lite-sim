@@ -15,8 +15,11 @@ AIエージェントがRTL挙動を解析できるようにするための、軽
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -e .
 ```
+
+`-e .`でパッケージをeditableインストールすることで、`PYTHONPATH`を手動で設定しなくても
+`python -m rtlsim`や`from rtlsim import ...`がどのディレクトリからでも動作する。
 
 ## CLIでの使い方（RTL＋シナリオ→波形確認）
 
