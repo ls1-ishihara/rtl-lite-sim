@@ -1,0 +1,59 @@
+"""rtl_lite_sim CLI: RTLソースとシナリオJSONを与えて一発でシミュレーションを実行する。"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .runner import run_scenario_file
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="rtlsim", description="RTL+シナリオを実行し、チェック結果と波形を出力する"
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    run_parser = subparsers.add_parser("run", help="RTLとシナリオを実行する")
+    run_parser.add_argument("rtl", help="RTLソースファイル(.sv)のパス")
+    run_parser.add_argument("scenario", help="シナリオJSONファイルのパス")
+    run_parser.add_argument("--top", default=None, help="トップモジュール名(省略時は自動決定)")
+    run_parser.add_argument("--out", default=None, help="波形JSONの出力先ファイルパス(省略時は出力しない)")
+    run_parser.add_argument("--indent", type=int, default=2, help="波形JSON出力のインデント幅")
+
+    return parser
+
+
+def _print_check(check: dict) -> None:
+    mark = "OK" if check["passed"] else "NG"
+    message = f" ({check['message']})" if check.get("message") else ""
+    print(
+        f"[{mark}] step={check['step']} cycle={check['cycle']} {check['signal']}: "
+        f"expected={check['expected']} actual={check['actual']}{message}"
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _build_parser().parse_args(argv)
+
+    if args.command == "run":
+        result = run_scenario_file(args.rtl, args.scenario, top=args.top)
+        for check in result.checks:
+            _print_check(check)
+        print("PASSED" if result.passed else "FAILED")
+
+        if args.out:
+            Path(args.out).write_text(
+                json.dumps(result.waveform, ensure_ascii=False, indent=args.indent),
+                encoding="utf-8",
+            )
+            print(f"waveform written to {args.out}")
+
+        return 0 if result.passed else 1
+
+    return 2  # argparse(required=True)によりここには到達しない
+
+
+if __name__ == "__main__":
+    sys.exit(main())
