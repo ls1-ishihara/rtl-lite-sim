@@ -84,8 +84,34 @@ def test_cli_subprocess_smoke():
     assert "PASSED" in proc.stdout
 
 
+def test_cli_vcd_and_ascii_output():
+    vcd_path = pathlib.Path("_tmp_phase7_waveform.vcd")
+    ascii_path = pathlib.Path("_tmp_phase7_waveform.txt")
+    argv = [
+        "run",
+        str(EXAMPLE_DIR / "counter.sv"),
+        str(SCENARIO_DIR / "counter_basic.json"),
+        "--vcd",
+        str(vcd_path),
+        "--ascii",
+        str(ascii_path),
+    ]
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        exit_code = main(argv)
+    try:
+        assert exit_code == 0
+        assert vcd_path.exists() and "$timescale" in vcd_path.read_text(encoding="utf-8")
+        assert ascii_path.exists() and "cycle" in ascii_path.read_text(encoding="utf-8")
+    finally:
+        for p in (vcd_path, ascii_path):
+            if p.exists():
+                p.unlink()
+
+
 if __name__ == "__main__":
     test_cli_run_passes_and_prints_summary()
     test_cli_run_reports_failure_exit_code()
     test_cli_subprocess_smoke()
+    test_cli_vcd_and_ascii_output()
     print("All phase7 tests passed.")

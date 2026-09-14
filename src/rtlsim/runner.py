@@ -14,6 +14,7 @@ class RunResult:
     passed: bool
     checks: list[dict] = field(default_factory=list)
     waveform: list[dict] = field(default_factory=list)
+    simulator: Simulator | None = None
 
     def to_dict(self) -> dict:
         return {"passed": self.passed, "checks": self.checks, "waveform": self.waveform}
@@ -58,7 +59,7 @@ def run_scenario(rtl_source: str, scenario: Scenario | dict, top: str | None = N
         _run_step(sim, step, index, checks)
 
     passed = all(check["passed"] for check in checks) if checks else True
-    return RunResult(passed=passed, checks=checks, waveform=sim.waveform())
+    return RunResult(passed=passed, checks=checks, waveform=sim.waveform(), simulator=sim)
 
 
 def run_scenario_file(rtl_path: str | Path, scenario_path: str | Path, top: str | None = None) -> RunResult:

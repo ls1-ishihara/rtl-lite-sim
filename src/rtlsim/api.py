@@ -13,6 +13,7 @@ from .evaluator import (
     topo_sort,
 )
 from .parser import parse_source
+from .waveform_export import to_ascii_waveform, to_vcd
 
 
 class Simulator:
@@ -175,3 +176,11 @@ class Simulator:
         if message is not None:
             result["message"] = message
         return result
+
+    def export_vcd(self, *, timescale: str = "1ns") -> str:
+        """波形ログをVCD(Value Change Dump)形式の文字列として返す。GTKWave等で可視化できる。"""
+        return to_vcd(self._widths, self._waveform, timescale=timescale)
+
+    def ascii_waveform(self, signals: list[str] | None = None) -> str:
+        """波形ログを追加ツール不要で確認できるテキスト表形式へ変換する。"""
+        return to_ascii_waveform(self._widths, self._waveform, signals=signals)

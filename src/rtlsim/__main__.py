@@ -20,6 +20,8 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("scenario", help="シナリオJSONファイルのパス")
     run_parser.add_argument("--top", default=None, help="トップモジュール名(省略時は自動決定)")
     run_parser.add_argument("--out", default=None, help="波形JSONの出力先ファイルパス(省略時は出力しない)")
+    run_parser.add_argument("--vcd", default=None, help="VCD形式の出力先ファイルパス(GTKWave等で表示可能)")
+    run_parser.add_argument("--ascii", default=None, help="ASCII波形テキストの出力先ファイルパス")
     run_parser.add_argument("--indent", type=int, default=2, help="波形JSON出力のインデント幅")
 
     return parser
@@ -49,6 +51,14 @@ def main(argv: list[str] | None = None) -> int:
                 encoding="utf-8",
             )
             print(f"waveform written to {args.out}")
+
+        if args.vcd:
+            Path(args.vcd).write_text(result.simulator.export_vcd(), encoding="utf-8")
+            print(f"VCD written to {args.vcd}")
+
+        if args.ascii:
+            Path(args.ascii).write_text(result.simulator.ascii_waveform(), encoding="utf-8")
+            print(f"ASCII waveform written to {args.ascii}")
 
         return 0 if result.passed else 1
 

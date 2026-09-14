@@ -3,6 +3,7 @@ from .api import Simulator
 from .evaluator import CombinationalLoopError, MultipleDriversError
 from .runner import RunResult, run_scenario, run_scenario_file
 from .scenario import Scenario, ScenarioError, parse_scenario
+from .waveform_export import to_ascii_waveform, to_vcd
 
 __all__ = [
     "Simulator",
@@ -14,4 +15,6 @@ __all__ = [
     "RunResult",
     "run_scenario",
     "run_scenario_file",
+    "to_vcd",
+    "to_ascii_waveform",
 ]

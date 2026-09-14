@@ -3,14 +3,13 @@
 AIエージェントがRTL挙動を解析できるようにするための、軽量・自作RTLシミュレータ。
 設計方針・決定事項は [docs/design.md](docs/design.md) を参照。
 
-## 現状（フェーズ4まで完了）
+## 現状（フェーズ8まで完了）
 
 - 組み合わせ回路（`assign`）、順序回路（`always_ff`・レジスタ・同期リセット・`if`/`case`）、
   モジュール階層（インスタンス化・パラメータ）に対応
 - 信号値: 0/1の2値のみ（X/Z非対応）
-- テストベンチ役: Python側の `Simulator` API から信号を駆動・観測する
-- 波形ログ（サイクルごとの変化差分）をJSON/Pythonリストで取得可能
-- `signal_info()` / `expect()` でAIエージェントによる自動テストベンチ生成・判定を支援
+- 刺激シナリオ（JSON）と`Simulator` APIによるテストベンチ駆動
+- CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形）
 
 ## セットアップ
 
@@ -19,7 +18,23 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## 使い方
+## CLIでの使い方（RTL＋シナリオ→波形確認）
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim run examples/counter.sv scenarios/counter_basic.json `
+    --out waveform.json --vcd waveform.vcd --ascii waveform.txt
+```
+
+- 標準出力にチェック結果（`[OK]`/`[NG]`）と`PASSED`/`FAILED`を表示（失敗時は終了コード1）
+- `--out`: 波形をJSON形式で出力
+- `--vcd`: GTKWave等の波形ビューアで開けるVCD形式で出力
+- `--ascii`: 追加ツール不要のテキスト波形表を出力
+
+刺激シナリオのスキーマ（`set`/`tick`/`expect`/`expect_all`/`table`）は
+[docs/design.md](docs/design.md)の「フェーズ5で確定した刺激シナリオスキーマ」を参照。
+サンプルは [scenarios/](scenarios) 以下。
+
+## Python APIとしての使い方
 
 ```python
 from rtlsim import Simulator
@@ -35,12 +50,23 @@ print(sim.get("count"))            # -> 3
 print(sim.export_waveform_json())  # 波形ログ(JSON)
 print(sim.signal_info())           # 信号一覧(種別・ビット幅)
 print(sim.expect("count", 3))      # 期待値チェック結果
+print(sim.export_vcd())            # VCD形式の波形
+print(sim.ascii_waveform())        # テキスト形式の波形
 ```
 
 階層設計の例（`top` を明示指定）:
 
 ```python
 sim.load(open("examples/top_and3.sv", encoding="utf-8").read(), top="top_and3")
+```
+
+シナリオランナーを直接使う場合:
+
+```python
+from rtlsim import run_scenario_file
+
+result = run_scenario_file("examples/counter.sv", "scenarios/counter_basic.json")
+print(result.passed, result.checks)
 ```
 
 ## テスト実行
@@ -50,5 +76,10 @@ sim.load(open("examples/top_and3.sv", encoding="utf-8").read(), top="top_and3")
 .venv\Scripts\python.exe tests\test_phase2_seq.py
 .venv\Scripts\python.exe tests\test_phase3_hierarchy.py
 .venv\Scripts\python.exe tests\test_phase4_waveform.py
+.venv\Scripts\python.exe tests\test_phase5_scenario.py
+.venv\Scripts\python.exe tests\test_phase6_runner.py
+.venv\Scripts\python.exe tests\test_phase7_cli.py
+.venv\Scripts\python.exe tests\test_phase8_waveform_export.py
 ```
+
 
