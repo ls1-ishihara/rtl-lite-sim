@@ -117,6 +117,18 @@ AIエージェント/人間が「RTL＋付随情報」だけでシミュレー�
   付加したもの）をすべて蓄積し、失敗があっても実行を中断せず最後まで進める
   （失敗箇所の特定と波形全体の確認を両立するため）。全体の合否は全チェックのAND。
 
+### フェーズ6で確定した実装ルール
+- `src/rtlsim/runner.py`の`run_scenario(rtl_source, scenario, top=None)` /
+  `run_scenario_file(rtl_path, scenario_path, top=None)`を提供する。
+- 処理順序: シナリオの`top`があれば優先し、なければ引数`top`、それも無ければ
+  `Simulator.load`の自動決定規則に委ねる。
+- 各ステップは`Simulator`の対応するメソッドへそのまま委譲する（`SetStep`→`set`、
+  `TickStep`→`tick`、`ExpectStep`/`ExpectAllStep`→直前に`eval()`してから`expect`、
+  `TableStep`→行ごとに`set`→`tick(1)`を展開）。
+- 戻り値`RunResult`は`passed`（全チェックのAND、チェックが1つも無ければ`True`）、
+  `checks`（各`expect`系ステップの結果にステップ番号`step`を付加したもののリスト）、
+  `waveform`（`Simulator.waveform()`）を持つ。チェック失敗があっても実行は中断しない。
+
 ## ディレクトリ構成
 
 ```

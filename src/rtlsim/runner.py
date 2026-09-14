@@ -1,0 +1,68 @@
+"""rtl_lite_sim フェーズ6: RTLソース+シナリオを受け取り、Simulatorを自動操作するランナー。"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .api import Simulator
+from .scenario import ExpectAllStep, ExpectStep, Scenario, SetStep, TableStep, TickStep, parse_scenario
+
+
+@dataclass
+class RunResult:
+    passed: bool
+    checks: list[dict] = field(default_factory=list)
+    waveform: list[dict] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return {"passed": self.passed, "checks": self.checks, "waveform": self.waveform}
+
+
+def _run_step(sim: Simulator, step, index: int, checks: list[dict]) -> None:
+    if isinstance(step, SetStep):
+        for name, value in step.values.items():
+            sim.set(name, value)
+    elif isinstance(step, TickStep):
+        sim.tick(step.count)
+    elif isinstance(step, ExpectStep):
+        sim.eval()
+        result = sim.expect(step.item.signal, step.item.value, step.item.message)
+        result["step"] = index
+        checks.append(result)
+    elif isinstance(step, ExpectAllStep):
+        sim.eval()
+        for item in step.items:
+            result = sim.expect(item.signal, item.value, item.message)
+            result["step"] = index
+            checks.append(result)
+    elif isinstance(step, TableStep):
+        for row in step.rows:
+            for name, value in zip(step.columns, row):
+                sim.set(name, value)
+            sim.tick(1)
+    else:
+        raise TypeError(f"unknown step node: {step!r}")
+
+
+def run_scenario(rtl_source: str, scenario: Scenario | dict, top: str | None = None) -> RunResult:
+    """RTLソースとシナリオを受け取り、Simulatorを駆動して結果(合否・波形)を返す。"""
+    if isinstance(scenario, dict):
+        scenario = parse_scenario(scenario)
+
+    sim = Simulator()
+    sim.load(rtl_source, top=scenario.top or top)
+
+    checks: list[dict] = []
+    for index, step in enumerate(scenario.steps):
+        _run_step(sim, step, index, checks)
+
+    passed = all(check["passed"] for check in checks) if checks else True
+    return RunResult(passed=passed, checks=checks, waveform=sim.waveform())
+
+
+def run_scenario_file(rtl_path: str | Path, scenario_path: str | Path, top: str | None = None) -> RunResult:
+    """ファイルパスからRTL・シナリオを読み込んで`run_scenario`を実行する。"""
+    rtl_source = Path(rtl_path).read_text(encoding="utf-8")
+    scenario_data = json.loads(Path(scenario_path).read_text(encoding="utf-8"))
+    return run_scenario(rtl_source, scenario_data, top=top)
