@@ -37,6 +37,11 @@ class ReductionOp:
 
 
 @dataclass
+class SignedCast:
+    operand: "Expr"
+
+
+@dataclass
 class Ternary:
     cond: "Expr"
     then_expr: "Expr"
@@ -67,7 +72,7 @@ class PartSelect:
     lsb: int
 
 
-Expr = Number | SignalRef | BinOp | UnaryOp | ReductionOp | Ternary | Concat | Replication | BitSelect | PartSelect
+Expr = Number | SignalRef | BinOp | UnaryOp | ReductionOp | SignedCast | Ternary | Concat | Replication | BitSelect | PartSelect
 
 
 @dataclass
@@ -80,6 +85,14 @@ class RangeExpr:
 class LValue:
     name: str
     indexes: list[Expr] = field(default_factory=list)
+
+
+@dataclass
+class ConcatLValue:
+    parts: list["Lhs"]
+
+
+Lhs = LValue | ConcatLValue
 
 
 # ---- 宣言ノード ----
@@ -134,13 +147,13 @@ class Assign:
 
 @dataclass
 class NonblockingAssign:
-    target: LValue
+    target: Lhs
     expr: Expr
 
 
 @dataclass
 class BlockingAssign:
-    target: LValue
+    target: Lhs
     expr: Expr
 
 

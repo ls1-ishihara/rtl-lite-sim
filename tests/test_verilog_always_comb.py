@@ -121,6 +121,27 @@ def test_memory_part_select_lvalue_assignment():
     assert sim.get("y") == 0x0000AB00
 
 
+def test_concat_lvalue_nonblocking_assignment():
+    source = """
+    module concat_lhs (
+        input clk,
+        input [7:0] value,
+        output [7:0] y
+    );
+        reg [7:0] q;
+        always @(posedge clk) begin
+            {q[7:4], q[3:0]} <= value;
+        end
+        assign y = q;
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source)
+    sim.set("value", 0xA5)
+    sim.tick()
+    assert sim.get("y") == 0xA5
+
+
 def test_reduction_operators():
     source = """
     module reductions (
@@ -146,6 +167,24 @@ def test_reduction_operators():
     assert result["all_bits"] == 1
 
 
+def test_signed_cast_sign_extends_into_part_assignment():
+    source = """
+    module signed_part (
+        input [5:0] imm,
+        output [11:0] out
+    );
+        always @* begin
+            out = 0;
+            out[11:0] = $signed(imm);
+        end
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source)
+    sim.set("imm", 0b100001)
+    assert sim.eval()["out"] == 0b111111100001
+
+
 def test_picorv32_parse_progresses_past_generate_to_always_star():
     source = (pathlib.Path(__file__).resolve().parents[2] / "third_party" / "picorv32" / "picorv32.v").read_text(
         encoding="utf-8", errors="ignore"
@@ -164,6 +203,8 @@ if __name__ == "__main__":
     test_for_loop_executes_in_always_star()
     test_scalar_part_select_lvalue_assignment()
     test_memory_part_select_lvalue_assignment()
+    test_concat_lvalue_nonblocking_assignment()
     test_reduction_operators()
+    test_signed_cast_sign_extends_into_part_assignment()
     test_picorv32_parse_progresses_past_generate_to_always_star()
     print("All Verilog always-comb tests passed.")

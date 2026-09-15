@@ -73,7 +73,9 @@ stmt_block: "begin" stmt* "end"
      | if_stmt
      | case_stmt
 
-lvalue: NAME lvalue_index*
+?lvalue: simple_lvalue
+        | "{" lvalue ("," lvalue)* "}" -> concat_lvalue
+simple_lvalue: NAME lvalue_index*
 lvalue_index: "[" expr "]" -> lvalue_bit_index
             | "[" expr ":" expr "]" -> lvalue_part_index
 
@@ -119,6 +121,7 @@ case_labels: expr ("," expr)*
 
 ?primary: NUMBER -> number
         | NAME -> signal_ref
+        | SIGNED "(" expr ")" -> signed_cast
         | "(" expr ")"
         | concat
         | replication
@@ -167,6 +170,7 @@ TASK.10: "task"
 ENDTASK.10: "endtask"
 GENERATE.10: "generate"
 ENDGENERATE.10: "endgenerate"
+SIGNED.10: "$signed"
 
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//

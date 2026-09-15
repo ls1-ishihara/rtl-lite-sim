@@ -18,6 +18,7 @@ from .ast_nodes import (
     CaseItem,
     CaseStmt,
     Concat,
+    ConcatLValue,
     Expr,
     ForStmt,
     IfStmt,
@@ -31,6 +32,7 @@ from .ast_nodes import (
     ReductionOp,
     Replication,
     SignalRef,
+    SignedCast,
     Stmt,
     Ternary,
     UnaryOp,
@@ -57,6 +59,8 @@ def _rename_expr(expr: Expr, rename, symbols: set[str]) -> Expr:
         return UnaryOp(op=expr.op, operand=_rename_expr(expr.operand, rename, symbols))
     if isinstance(expr, ReductionOp):
         return ReductionOp(op=expr.op, operand=_rename_expr(expr.operand, rename, symbols))
+    if isinstance(expr, SignedCast):
+        return SignedCast(operand=_rename_expr(expr.operand, rename, symbols))
     if isinstance(expr, Ternary):
         return Ternary(
             cond=_rename_expr(expr.cond, rename, symbols),
@@ -127,6 +131,8 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
 
 
 def _rename_lvalue(target: LValue, rename, symbols: set[str]) -> LValue:
+    if isinstance(target, ConcatLValue):
+        return ConcatLValue(parts=[_rename_lvalue(part, rename, symbols) for part in target.parts])
     name = rename(target.name) if target.name in symbols else target.name
     indexes = []
     for index in target.indexes:

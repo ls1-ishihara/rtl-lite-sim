@@ -15,6 +15,7 @@ from .ast_nodes import (
     CaseItem,
     CaseStmt,
     Concat,
+    ConcatLValue,
     ForStmt,
     IfStmt,
     Instance,
@@ -31,6 +32,7 @@ from .ast_nodes import (
     ReductionOp,
     Replication,
     SignalRef,
+    SignedCast,
     Ternary,
     UnaryOp,
 )
@@ -110,6 +112,8 @@ def _const_eval(expr, constants: dict[str, int]) -> int:
             return 1 if value != 0 else 0
         if expr.op == "^":
             return value.bit_count() & 1
+    if isinstance(expr, SignedCast):
+        return _const_eval(expr.operand, constants)
     if isinstance(expr, Ternary):
         return _const_eval(expr.then_expr if _const_eval(expr.cond, constants) != 0 else expr.else_expr, constants)
     if isinstance(expr, Concat):
@@ -169,6 +173,9 @@ class HdlTransformer(Transformer):
 
     def signal_ref(self, children):
         return SignalRef(name=str(children[0]))
+
+    def signed_cast(self, children):
+        return SignedCast(operand=children[1])
 
     def concat(self, children):
         return Concat(parts=list(children))
@@ -281,8 +288,11 @@ class HdlTransformer(Transformer):
     def stmt_block(self, children):
         return list(children)
 
-    def lvalue(self, children):
+    def simple_lvalue(self, children):
         return LValue(name=str(children[0]), indexes=list(children[1:]))
+
+    def concat_lvalue(self, children):
+        return ConcatLValue(parts=list(children))
 
     def lvalue_bit_index(self, children):
         return children[0]

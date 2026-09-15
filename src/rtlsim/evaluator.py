@@ -8,6 +8,7 @@ from .ast_nodes import (
     BlockingAssign,
     CaseStmt,
     Concat,
+    ConcatLValue,
     Expr,
     ForStmt,
     IfStmt,
@@ -18,6 +19,7 @@ from .ast_nodes import (
     ReductionOp,
     Replication,
     SignalRef,
+    SignedCast,
     Stmt,
     Ternary,
     UnaryOp,
@@ -47,6 +49,8 @@ def collect_signal_refs(expr: Expr) -> set[str]:
     if isinstance(expr, UnaryOp):
         return collect_signal_refs(expr.operand)
     if isinstance(expr, ReductionOp):
+        return collect_signal_refs(expr.operand)
+    if isinstance(expr, SignedCast):
         return collect_signal_refs(expr.operand)
     if isinstance(expr, Ternary):
         return (
@@ -85,6 +89,8 @@ def expr_width(expr: Expr, widths: dict[str, int]) -> int:
         return 1
     if isinstance(expr, ReductionOp):
         return 1
+    if isinstance(expr, SignedCast):
+        return expr_width(expr.operand, widths)
     if isinstance(expr, UnaryOp):
         return 1 if expr.op == "!" else expr_width(expr.operand, widths)
     if isinstance(expr, BinOp):
@@ -131,6 +137,11 @@ def eval_expr(expr: Expr, env: dict, widths: dict[str, int]) -> int:
         if expr.op == "^":
             return masked.bit_count() & 1
         raise ValueError(f"unknown reduction operator: {expr.op}")
+    if isinstance(expr, SignedCast):
+        width = expr_width(expr.operand, widths)
+        value = _mask(eval_expr(expr.operand, env, widths), width)
+        sign_bit = 1 << (width - 1)
+        return value - (1 << width) if value & sign_bit else value
     if isinstance(expr, Ternary):
         cond = eval_expr(expr.cond, env, widths)
         branch = expr.then_expr if cond != 0 else expr.else_expr
@@ -254,7 +265,7 @@ def collect_assign_targets(stmts: list[Stmt]) -> set[str]:
     targets: set[str] = set()
     for stmt in stmts:
         if isinstance(stmt, NonblockingAssign | BlockingAssign):
-            targets.add(stmt.target.name)
+            targets |= _collect_lvalue_targets(stmt.target)
         elif isinstance(stmt, IfStmt):
             targets |= collect_assign_targets(stmt.then_stmts)
             targets |= collect_assign_targets(stmt.else_stmts)
@@ -282,9 +293,7 @@ def exec_stmts(
     for stmt in stmts:
         if isinstance(stmt, NonblockingAssign):
             value = eval_expr(stmt.expr, env, widths)
-            key = _resolve_lvalue_key(stmt.target, env, widths)
-            target_name = key[1] if isinstance(key, tuple) else key
-            pending[key] = _mask(value, widths[target_name])
+            _queue_nonblocking(pending, stmt.target, value, env, widths)
         elif isinstance(stmt, BlockingAssign):
             value = eval_expr(stmt.expr, env, widths)
             _assign_lvalue(env, stmt.target, value, widths)
@@ -336,8 +345,55 @@ def _resolve_lvalue_key(target: LValue, env: dict, widths: dict[str, int]):
     raise ValueError(f"未対応の代入先です: {target!r}")
 
 
-def _assign_lvalue(env: dict, target: LValue, value: int, widths: dict[str, int]) -> None:
+def _collect_lvalue_targets(target) -> set[str]:
+    if isinstance(target, ConcatLValue):
+        names: set[str] = set()
+        for part in target.parts:
+            names |= _collect_lvalue_targets(part)
+        return names
+    return {target.name}
+
+
+def _lvalue_width(target, env: dict, widths: dict[str, int]) -> int:
+    if isinstance(target, ConcatLValue):
+        return sum(_lvalue_width(part, env, widths) for part in target.parts)
+    if not target.indexes:
+        return widths[target.name]
+    if isinstance(env.get(target.name), list):
+        if len(target.indexes) == 1:
+            return widths[target.name]
+        second = _eval_lvalue_index(target.indexes[1], env, widths)
+        if isinstance(second, tuple):
+            return second[1] - second[2] + 1
+        return 1
+    first = _eval_lvalue_index(target.indexes[0], env, widths)
+    if isinstance(first, tuple):
+        return first[1] - first[2] + 1
+    return 1
+
+
+def _assign_lvalue(env: dict, target, value: int, widths: dict[str, int]) -> None:
+    if isinstance(target, ConcatLValue):
+        remaining = value
+        for part in reversed(target.parts):
+            width = _lvalue_width(part, env, widths)
+            _assign_lvalue(env, part, remaining & ((1 << width) - 1), widths)
+            remaining >>= width
+        return
     _apply_lvalue_key(env, _resolve_lvalue_key(target, env, widths), value, widths)
+
+
+def _queue_nonblocking(pending: dict, target, value: int, env: dict, widths: dict[str, int]) -> None:
+    if isinstance(target, ConcatLValue):
+        remaining = value
+        for part in reversed(target.parts):
+            width = _lvalue_width(part, env, widths)
+            _queue_nonblocking(pending, part, remaining & ((1 << width) - 1), env, widths)
+            remaining >>= width
+        return
+    key = _resolve_lvalue_key(target, env, widths)
+    target_name = key[1] if isinstance(key, tuple) else key
+    pending[key] = _mask(value, widths[target_name])
 
 
 def _insert_bits(original: int, value: int, msb: int, lsb: int) -> int:
@@ -381,7 +437,7 @@ def collect_blocking_targets(stmts: list[Stmt]) -> set[str]:
     targets: set[str] = set()
     for stmt in stmts:
         if isinstance(stmt, BlockingAssign):
-            targets.add(stmt.target.name)
+            targets |= _collect_lvalue_targets(stmt.target)
         elif isinstance(stmt, IfStmt):
             targets |= collect_blocking_targets(stmt.then_stmts)
             targets |= collect_blocking_targets(stmt.else_stmts)
