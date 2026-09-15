@@ -64,6 +64,12 @@ class PartSelect:
 Expr = Number | SignalRef | BinOp | UnaryOp | Ternary | Concat | Replication | BitSelect | PartSelect
 
 
+@dataclass
+class LValue:
+    name: str
+    indexes: list[Expr] = field(default_factory=list)
+
+
 # ---- 宣言ノード ----
 
 @dataclass
@@ -90,6 +96,23 @@ class NetDecl:
 
 
 @dataclass
+class MemoryDecl:
+    name: str
+    msb: int
+    lsb: int
+    first_index: int
+    last_index: int
+
+    @property
+    def width(self) -> int:
+        return self.msb - self.lsb + 1
+
+    @property
+    def depth(self) -> int:
+        return abs(self.last_index - self.first_index) + 1
+
+
+@dataclass
 class Assign:
     target: str
     expr: Expr
@@ -99,7 +122,7 @@ class Assign:
 
 @dataclass
 class NonblockingAssign:
-    target: str
+    target: LValue
     expr: Expr
 
 
@@ -151,6 +174,7 @@ class Module:
     name: str
     ports: list[Port] = field(default_factory=list)
     nets: list[NetDecl] = field(default_factory=list)
+    memories: list[MemoryDecl] = field(default_factory=list)
     assigns: list[Assign] = field(default_factory=list)
     always_blocks: list[AlwaysFF] = field(default_factory=list)
     parameters: dict[str, int] = field(default_factory=dict)

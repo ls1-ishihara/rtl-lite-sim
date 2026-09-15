@@ -18,6 +18,8 @@ from .ast_nodes import (
     Concat,
     Expr,
     IfStmt,
+    LValue,
+    MemoryDecl,
     Module,
     NetDecl,
     NonblockingAssign,
@@ -76,7 +78,7 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
     result: list[Stmt] = []
     for stmt in stmts:
         if isinstance(stmt, NonblockingAssign):
-            target = rename(stmt.target) if stmt.target in symbols else stmt.target
+            target = _rename_lvalue(stmt.target, rename, symbols)
             result.append(NonblockingAssign(target=target, expr=_rename_expr(stmt.expr, rename, symbols)))
         elif isinstance(stmt, IfStmt):
             result.append(
@@ -98,6 +100,11 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
         else:
             raise TypeError(f"unknown statement node: {stmt!r}")
     return result
+
+
+def _rename_lvalue(target: LValue, rename, symbols: set[str]) -> LValue:
+    name = rename(target.name) if target.name in symbols else target.name
+    return LValue(name=name, indexes=[_rename_expr(index, rename, symbols) for index in target.indexes])
 
 
 def flatten(modules: dict[str, Module], top_name: str) -> Module:
@@ -142,6 +149,17 @@ def _flatten_into(
 
     for net in module.nets:
         flat.nets.append(NetDecl(names=[rename(n) for n in net.names], msb=net.msb, lsb=net.lsb))
+
+    for memory in module.memories:
+        flat.memories.append(
+            MemoryDecl(
+                name=rename(memory.name),
+                msb=memory.msb,
+                lsb=memory.lsb,
+                first_index=memory.first_index,
+                last_index=memory.last_index,
+            )
+        )
 
     for assign in module.assigns:
         flat.assigns.append(

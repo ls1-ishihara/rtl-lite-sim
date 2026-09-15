@@ -9,6 +9,7 @@ from .ast_nodes import (
     Concat,
     Expr,
     IfStmt,
+    LValue,
     NonblockingAssign,
     Number,
     PartSelect,
@@ -86,7 +87,7 @@ def expr_width(expr: Expr, widths: dict[str, int]) -> int:
     raise ValueError(f"ビット幅を推論できない式です: {expr!r}")
 
 
-def eval_expr(expr: Expr, env: dict[str, int], widths: dict[str, int]) -> int:
+def eval_expr(expr: Expr, env: dict, widths: dict[str, int]) -> int:
     if isinstance(expr, Number):
         return expr.value if expr.width is None else _mask(expr.value, expr.width)
     if isinstance(expr, SignalRef):
@@ -98,7 +99,7 @@ def eval_expr(expr: Expr, env: dict[str, int], widths: dict[str, int]) -> int:
     if isinstance(expr, UnaryOp):
         value = eval_expr(expr.operand, env, widths)
         if expr.op == "~":
-            return ~value
+            return _mask(~value, expr_width(expr.operand, widths))
         if expr.op == "!":
             return 0 if value != 0 else 1
         if expr.op == "-":
@@ -128,6 +129,10 @@ def eval_expr(expr: Expr, env: dict[str, int], widths: dict[str, int]) -> int:
             result = (result << chunk_width) | chunk
         return result
     if isinstance(expr, BitSelect):
+        if isinstance(expr.base, SignalRef) and isinstance(env.get(expr.base.name), list):
+            index = eval_expr(expr.index, env, widths)
+            memory = env[expr.base.name]
+            return memory[index] if 0 <= index < len(memory) else 0
         base = eval_expr(expr.base, env, widths)
         index = eval_expr(expr.index, env, widths)
         return (base >> index) & 1
@@ -209,7 +214,7 @@ def evaluate_combinational(
     assigns: dict[str, Assign],
     order: list[str],
     widths: dict[str, int],
-    inputs: dict[str, int],
+    inputs: dict,
 ) -> dict[str, int]:
     env: dict[str, int] = dict(inputs)
     for target in order:
@@ -223,7 +228,7 @@ def collect_assign_targets(stmts: list[Stmt]) -> set[str]:
     targets: set[str] = set()
     for stmt in stmts:
         if isinstance(stmt, NonblockingAssign):
-            targets.add(stmt.target)
+            targets.add(stmt.target.name)
         elif isinstance(stmt, IfStmt):
             targets |= collect_assign_targets(stmt.then_stmts)
             targets |= collect_assign_targets(stmt.else_stmts)
@@ -237,9 +242,9 @@ def collect_assign_targets(stmts: list[Stmt]) -> set[str]:
 
 def exec_stmts(
     stmts: list[Stmt],
-    env: dict[str, int],
+    env: dict,
     widths: dict[str, int],
-    pending: dict[str, int],
+    pending: dict,
 ) -> None:
     """always_ff本体を順に実行し、ノンブロッキング代入の結果をpendingに集約する。
 
@@ -249,7 +254,9 @@ def exec_stmts(
     for stmt in stmts:
         if isinstance(stmt, NonblockingAssign):
             value = eval_expr(stmt.expr, env, widths)
-            pending[stmt.target] = _mask(value, widths[stmt.target])
+            key = _resolve_lvalue(stmt.target, env, widths)
+            target_name = key[0] if isinstance(key, tuple) else key
+            pending[key] = _mask(value, widths[target_name])
         elif isinstance(stmt, IfStmt):
             cond = eval_expr(stmt.cond, env, widths)
             branch = stmt.then_stmts if cond != 0 else stmt.else_stmts
@@ -270,3 +277,11 @@ def exec_stmts(
                 exec_stmts(default_item.stmts, env, widths, pending)
         else:
             raise TypeError(f"unknown statement node: {stmt!r}")
+
+
+def _resolve_lvalue(target: LValue, env: dict, widths: dict[str, int]):
+    if not target.indexes:
+        return target.name
+    if len(target.indexes) == 1 and isinstance(env.get(target.name), list):
+        return (target.name, eval_expr(target.indexes[0], env, widths))
+    raise ValueError(f"未対応の代入先です: {target!r}")

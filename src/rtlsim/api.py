@@ -29,6 +29,8 @@ class Simulator:
         self._always_blocks: list[AlwaysFF] = []
         self._regs: dict[str, int] = {}
         self._reg_widths: dict[str, int] = {}
+        self._memories: dict[str, list[int]] = {}
+        self._memory_widths: dict[str, int] = {}
         self._cycle: int = 0
         self._waveform: list[dict] = []
         self._last_snapshot: dict[str, int] = {}
@@ -51,6 +53,9 @@ class Simulator:
         for net in module.nets:
             for name in net.names:
                 widths[name] = net.width
+        memory_names = {memory.name for memory in module.memories}
+        for memory in module.memories:
+            widths[memory.name] = memory.width
         assign_map = {assign.target: assign for assign in module.assigns}
 
         reg_targets: set[str] = set()
@@ -73,10 +78,14 @@ class Simulator:
             port.name: 0 for port in module.ports if port.direction == "input"
         }
         self._always_blocks = module.always_blocks
-        self._regs = {name: 0 for name in reg_targets}
-        self._reg_widths = {name: widths[name] for name in reg_targets}
+        self._regs = {name: 0 for name in reg_targets if name not in memory_names}
+        self._reg_widths = {name: widths[name] for name in self._regs}
+        self._memories = {
+            memory.name: [0 for _ in range(memory.depth)] for memory in module.memories
+        }
+        self._memory_widths = {memory.name: memory.width for memory in module.memories}
         self._outputs = evaluate_combinational(
-            self._assign_map, self._order, self._widths, {**self._inputs, **self._regs}
+            self._assign_map, self._order, self._widths, self._eval_base_env()
         )
         self._cycle = 0
         self._last_snapshot = self._full_state()
@@ -90,7 +99,7 @@ class Simulator:
     def eval(self) -> dict[str, int]:
         """クロックを進めずに、現在の入力・レジスタ値から組み合わせ回路を再評価する。"""
         self._outputs = evaluate_combinational(
-            self._assign_map, self._order, self._widths, {**self._inputs, **self._regs}
+            self._assign_map, self._order, self._widths, self._eval_base_env()
         )
         return dict(self._outputs)
 
@@ -100,16 +109,21 @@ class Simulator:
         """
         for _ in range(n):
             full_env = evaluate_combinational(
-                self._assign_map, self._order, self._widths, {**self._inputs, **self._regs}
+                self._assign_map, self._order, self._widths, self._eval_base_env()
             )
             pending: dict[str, int] = {}
             for block in self._always_blocks:
                 exec_stmts(block.body, full_env, self._widths, pending)
-            for name, value in pending.items():
-                self._regs[name] = value & ((1 << self._reg_widths[name]) - 1)
+            for key, value in pending.items():
+                if isinstance(key, tuple):
+                    name, index = key
+                    if 0 <= index < len(self._memories[name]):
+                        self._memories[name][index] = value & ((1 << self._memory_widths[name]) - 1)
+                else:
+                    self._regs[key] = value & ((1 << self._reg_widths[key]) - 1)
             self._cycle += 1
             self._outputs = evaluate_combinational(
-                self._assign_map, self._order, self._widths, {**self._inputs, **self._regs}
+                self._assign_map, self._order, self._widths, self._eval_base_env()
             )
             self._record_waveform()
         return dict(self._outputs)
@@ -129,7 +143,11 @@ class Simulator:
     # ---- AIエージェント向けAPI(フェーズ4) ----
 
     def _full_state(self) -> dict[str, int]:
-        return {**self._inputs, **self._regs, **self._outputs}
+        state = {**self._inputs, **self._regs, **self._outputs}
+        return {name: value for name, value in state.items() if isinstance(value, int)}
+
+    def _eval_base_env(self) -> dict:
+        return {**self._inputs, **self._regs, **self._memories}
 
     def _record_waveform(self) -> None:
         current = self._full_state()
@@ -159,8 +177,11 @@ class Simulator:
         for name, width in self._widths.items():
             if name in info:
                 continue
-            kind = "register" if name in self._reg_widths else "net"
-            info[name] = {"kind": kind, "width": width}
+            if name in self._memory_widths:
+                info[name] = {"kind": "memory", "width": width, "depth": len(self._memories[name])}
+            else:
+                kind = "register" if name in self._reg_widths else "net"
+                info[name] = {"kind": kind, "width": width}
         return info
 
     def expect(self, name: str, value: int, message: str | None = None) -> dict:
@@ -179,8 +200,10 @@ class Simulator:
 
     def export_vcd(self, *, timescale: str = "1ns") -> str:
         """波形ログをVCD(Value Change Dump)形式の文字列として返す。GTKWave等で可視化できる。"""
-        return to_vcd(self._widths, self._waveform, timescale=timescale)
+        widths = {name: width for name, width in self._widths.items() if name not in self._memory_widths}
+        return to_vcd(widths, self._waveform, timescale=timescale)
 
     def ascii_waveform(self, signals: list[str] | None = None) -> str:
         """波形ログを追加ツール不要で確認できるテキスト表形式へ変換する。"""
-        return to_ascii_waveform(self._widths, self._waveform, signals=signals)
+        widths = {name: width for name, width in self._widths.items() if name not in self._memory_widths}
+        return to_ascii_waveform(widths, self._waveform, signals=signals)

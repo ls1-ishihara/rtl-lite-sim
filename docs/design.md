@@ -170,6 +170,21 @@ AIエージェント/人間が「RTL＋付随情報」だけでシミュレー�
   エラーとしているため、**part-selectのビット範囲は定数リテラルのみ**（変数を使った可変パートセレクトは非対応）という
   制限が新たに確定した。
 
+### PicoRV32対応の見直し方針（2026-09-15）
+PicoRV32フルコアは現行のサブセットから大きく離れているため、フル`picorv32`を一気に動かすのではなく、
+PicoRV32内の実モジュールを小さな到達点として順に通す。最初の到達点は`picorv32_regs`（レジスタファイル）。
+
+- 実行可能になった構文/機能: Verilogプリプロセッサ行の無視、パラメータ付きモジュールヘッダの一部、
+  ANSIポート内の`reg`/`wire`/複数名継承、`always @(posedge clk)`、メモリ配列宣言、動的メモリ読み出し、
+  メモリ配列への非ブロッキング書き込み、`wire name = expr;`形式の宣言時assign。
+- 2値モデルでのメモリ範囲外アクセス: 範囲外読み出しは0、範囲外書き込みは無視する。
+  PicoRV32の`picorv32_regs`では`~raddr[4:0]`によりx0相当アクセスが`regs[31]`になりうるが、
+  実配列は`regs[0:30]`なので、この扱いが必要になる。
+- 成果物: `external_cases/picorv32/picorv32_regs_only.v` と
+  `external_cases/picorv32/picorv32_regs_basic.json` を追加し、`rtlsim run`でPASSED、VCD/ASCII波形出力も確認済み。
+- フル`picorv32.v`の現在の停止点: `reg [31:0] cpuregs [0:regfile_size-1];` のような
+  パラメータ式を含むメモリ範囲。次の拡張はlocalparam/parameter式の定数畳み込みと、配列範囲への式対応を優先する。
+
 ## ディレクトリ構成
 
 ```

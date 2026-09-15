@@ -57,6 +57,20 @@ python -m venv .venv
 | `bit_reverse.sv` | 多数のbit-selectと連結を使った組み合わせ回路 |
 | `top_dual_counter.sv` | 1ファイル内の複数モジュール定義＋同一モジュールを2インスタンス化した階層設計 |
 
+## 外部RTLケース: PicoRV32
+
+PicoRV32フルコアはまだ未対応構文が残るため未実行。ただし、PicoRV32内の実モジュール
+`picorv32_regs`を抽出したケースは実行・波形取得まで確認済み。
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim run external_cases\picorv32\picorv32_regs_only.v `
+  external_cases\picorv32\picorv32_regs_basic.json `
+  --vcd external_cases\picorv32\picorv32_regs_basic.vcd `
+  --ascii external_cases\picorv32\picorv32_regs_basic.txt
+```
+
+フルコア対応状況は [external_cases/picorv32/compatibility_report.json](external_cases/picorv32/compatibility_report.json) を参照。
+
 ## Python APIとしての使い方
 
 ```python

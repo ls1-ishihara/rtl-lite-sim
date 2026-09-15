@@ -15,6 +15,8 @@ from .ast_nodes import (
     Concat,
     IfStmt,
     Instance,
+    LValue,
+    MemoryDecl,
     Module,
     NetDecl,
     NonblockingAssign,
@@ -99,25 +101,99 @@ class HdlTransformer(Transformer):
     def output_dir(self, children):
         return "output"
 
+    def inout_dir(self, children):
+        return "inout"
+
+    def net_kind(self, children):
+        return None
+
     def range(self, children):
         msb_tok, lsb_tok = children
         return (int(msb_tok), int(lsb_tok))
 
     def port(self, children):
-        direction, range_val, name_tok = children
+        direction = children[0]
+        range_val = None
+        name = None
+        for child in children[1:]:
+            if isinstance(child, tuple):
+                range_val = child
+            elif child is not None:
+                name = str(child)
         msb, lsb = range_val if range_val is not None else (0, 0)
-        return Port(name=str(name_tok), direction=direction, msb=msb, lsb=lsb)
+        return [Port(name=name, direction=direction, msb=msb, lsb=lsb)]
+
+    def bare_port(self, children):
+        return ("bare", str(children[0]))
 
     def port_list(self, children):
-        return list(children)
+        ports: list[Port] = []
+        last_direction = "input"
+        last_range = (0, 0)
+        for child in children:
+            if isinstance(child, list):
+                ports.extend(child)
+                if child:
+                    last_direction = child[-1].direction
+                    last_range = (child[-1].msb, child[-1].lsb)
+            elif isinstance(child, tuple) and child[0] == "bare":
+                msb, lsb = last_range
+                ports.append(Port(name=child[1], direction=last_direction, msb=msb, lsb=lsb))
+        return ports
 
     def name_list(self, children):
         return [str(tok) for tok in children]
 
+    def scalar_decl_name(self, children):
+        return ("scalar", str(children[0]))
+
+    def memory_decl_name(self, children):
+        name_tok, range_val = children
+        return ("memory", str(name_tok), range_val)
+
+    def decl_name_list(self, children):
+        return list(children)
+
     def net_decl(self, children):
-        range_val, names = children
+        range_val = None
+        decls = []
+        for child in children:
+            if isinstance(child, tuple) and len(child) == 2 and all(isinstance(v, int) for v in child):
+                range_val = child
+            elif isinstance(child, list):
+                decls = child
         msb, lsb = range_val if range_val is not None else (0, 0)
-        return NetDecl(names=names, msb=msb, lsb=lsb)
+        scalar_names: list[str] = []
+        memories: list[MemoryDecl] = []
+        for decl in decls:
+            if decl[0] == "scalar":
+                scalar_names.append(decl[1])
+            else:
+                first_index, last_index = decl[2]
+                memories.append(
+                    MemoryDecl(
+                        name=decl[1],
+                        msb=msb,
+                        lsb=lsb,
+                        first_index=first_index,
+                        last_index=last_index,
+                    )
+                )
+        if memories and scalar_names:
+            raise ValueError("scalar宣言とmemory宣言の混在は未対応です")
+        return memories[0] if memories else NetDecl(names=scalar_names, msb=msb, lsb=lsb)
+
+    def net_assign_decl(self, children):
+        range_val = None
+        name = None
+        expr = children[-1]
+        for child in children[:-1]:
+            if isinstance(child, tuple):
+                range_val = child
+            elif child is not None:
+                name = str(child)
+        msb, lsb = range_val if range_val is not None else (0, 0)
+        return ("decl_assign", NetDecl(names=[name], msb=msb, lsb=lsb), Assign(target=name, expr=expr))
 
     def assign_stmt(self, children):
         target_tok, expr = children
@@ -133,10 +209,13 @@ class HdlTransformer(Transformer):
     def stmt_block(self, children):
         return list(children)
 
+    def lvalue(self, children):
+        return LValue(name=str(children[0]), indexes=list(children[1:]))
+
     def nonblocking_assign(self, children):
-        target_tok = children[0]
+        target = children[0]
         expr = children[-1]
-        return NonblockingAssign(target=str(target_tok), expr=expr)
+        return NonblockingAssign(target=target, expr=expr)
 
     def if_stmt(self, children):
         cond, then_stmts, else_stmts = children
@@ -158,9 +237,25 @@ class HdlTransformer(Transformer):
         return AlwaysFF(clock_signal=str(clk_tok), clock_edge=edge, body=body)
 
     # ---- パラメータ/インスタンス ----
+    def header_param(self, children):
+        name_tok = children[-2]
+        expr = children[-1]
+        if not isinstance(expr, Number):
+            raise ValueError("parameter値は定数リテラルのみサポートします")
+        return ParamDecl(name=str(name_tok), value=expr.value)
+
+    def header_param_list(self, children):
+        return list(children)
+
+    def parameter_header(self, children):
+        return list(children[0]) if children else []
+
     def parameter_decl(self, children):
-        name_tok, value_tok = children
-        return ParamDecl(name=str(name_tok), value=int(value_tok))
+        name_tok = children[-2]
+        expr = children[-1]
+        if not isinstance(expr, Number):
+            raise ValueError("parameter/localparam値は定数リテラルのみサポートします")
+        return ParamDecl(name=str(name_tok), value=expr.value)
 
     def conn_name(self, children):
         return str(children[0])
@@ -192,16 +287,35 @@ class HdlTransformer(Transformer):
         )
 
     def module(self, children):
-        name_tok, port_list_val, *items = children
+        name_tok = children[0]
+        idx = 1
+        header_params: list[ParamDecl] = []
+        if idx < len(children) and (
+            children[idx] is None
+            or (
+                isinstance(children[idx], list)
+                and (not children[idx] or isinstance(children[idx][0], ParamDecl))
+            )
+        ):
+            header_params = children[idx] or []
+            idx += 1
+        port_list_val = children[idx]
+        items = children[idx + 1:]
         ports: list[Port] = port_list_val if port_list_val is not None else []
         nets: list[NetDecl] = []
+        memories: list[MemoryDecl] = []
         assigns: list[Assign] = []
         always_blocks: list[AlwaysFF] = []
-        parameters: dict[str, int] = {}
+        parameters: dict[str, int] = {param.name: param.value for param in header_params}
         instances: list[Instance] = []
         for child in items:
             if isinstance(child, NetDecl):
                 nets.append(child)
+            elif isinstance(child, MemoryDecl):
+                memories.append(child)
+            elif isinstance(child, tuple) and child[0] == "decl_assign":
+                nets.append(child[1])
+                assigns.append(child[2])
             elif isinstance(child, Assign):
                 assigns.append(child)
             elif isinstance(child, AlwaysFF):
@@ -214,6 +328,7 @@ class HdlTransformer(Transformer):
             name=str(name_tok),
             ports=ports,
             nets=nets,
+            memories=memories,
             assigns=assigns,
             always_blocks=always_blocks,
             parameters=parameters,

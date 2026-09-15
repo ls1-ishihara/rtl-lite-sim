@@ -1,0 +1,78 @@
+{
+  "repo": "https://github.com/YosysHQ/picorv32.git",
+  "cloned_to": "third_party/picorv32",
+  "rtl": "third_party/picorv32/picorv32.v",
+  "target_module": "picorv32",
+  "scenario": "rtl_lite_sim/external_cases/picorv32/picorv32_reset_smoke.json",
+  "status": "partial_progress",
+  "summary": "PicoRV32フルコアは未対応構文が残るため未実行。ただしPicoRV32内の実モジュールpicorv32_regsを抽出したケースは、rtl_lite_simでシミュレーション実行・VCD/ASCII波形取得まで成功。",
+  "working_subset": {
+    "module": "picorv32_regs",
+    "source": "rtl_lite_sim/external_cases/picorv32/picorv32_regs_only.v",
+    "scenario": "rtl_lite_sim/external_cases/picorv32/picorv32_regs_basic.json",
+    "vcd": "rtl_lite_sim/external_cases/picorv32/picorv32_regs_basic.vcd",
+    "ascii": "rtl_lite_sim/external_cases/picorv32/picorv32_regs_basic.txt",
+    "result": "PASSED",
+    "signals_seen_by_waveform_viewer": ["clk", "raddr1", "raddr2", "rdata1", "rdata2", "waddr", "wdata", "wen"]
+  },
+  "top_ports_analyzed": {
+    "inputs": {
+      "clk": 1,
+      "resetn": 1,
+      "mem_ready": 1,
+      "mem_rdata": 32,
+      "pcpi_wr": 1,
+      "pcpi_rd": 32,
+      "pcpi_wait": 1,
+      "pcpi_ready": 1,
+      "irq": 32
+    },
+    "outputs": {
+      "trap": 1,
+      "mem_valid": 1,
+      "mem_instr": 1,
+      "mem_addr": 32,
+      "mem_wdata": 32,
+      "mem_wstrb": 4,
+      "mem_la_read": 1,
+      "mem_la_write": 1,
+      "mem_la_addr": 32,
+      "mem_la_wdata": 32,
+      "mem_la_wstrb": 4,
+      "pcpi_valid": 1,
+      "pcpi_insn": 32,
+      "pcpi_rs1": 32,
+      "pcpi_rs2": 32,
+      "eoi": 32,
+      "trace_valid": 1,
+      "trace_data": 36
+    }
+  },
+  "current_full_core_parse_error_observed": {
+    "file": "third_party/picorv32/picorv32.v",
+    "line": 203,
+    "column": 24,
+    "reason": "parameter-dependent memory range expression is not supported yet: reg [31:0] cpuregs [0:regfile_size-1]"
+  },
+  "major_unsupported_constructs_observed": [
+    "non-trivial preprocessor conditionals: `ifdef, `ifndef, `else, `endif (plain directive lines are currently ignored, but conditional inclusion is not evaluated)",
+    "localparam declarations and parameter-dependent expressions",
+    "parameter-dependent memory ranges: [0:regfile_size-1]",
+    "Verilog always @* and larger procedural blocks",
+    "blocking assignments inside combinational/procedural logic",
+    "integer declarations and for loops",
+    "function/task style helper logic",
+    "generate/preprocessor controlled optional logic",
+    "reduction operators and more complete SystemVerilog expression semantics"
+  ],
+  "external_simulators_checked": {
+    "iverilog": "not found in PATH",
+    "verilator": "not found in PATH",
+    "wsl": "not installed",
+    "yosys": "not available; where.exe reported admin-privilege-related failure in this environment"
+  },
+  "recommended_next_steps": [
+    "Short path for actual PicoRV32 waveform: install Icarus Verilog or Verilator outside the model session, then run a generated testbench/VCD flow using third_party/picorv32/testbench_ez.v style stimulus.",
+    "Long path for rtl_lite_sim: add a real preprocessing/elaboration frontend, Verilog-2001 always syntax, ANSI port qualifier support, memories, procedural blocking assignment, loops, localparam/constant folding, and a larger expression evaluator before attempting full picorv32.v simulation."
+  ]
+}

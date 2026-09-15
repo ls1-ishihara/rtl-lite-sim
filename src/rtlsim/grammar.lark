@@ -1,27 +1,41 @@
-// rtl_lite_sim フェーズ3文法: 単一モジュール・組み合わせ+順序回路+モジュール階層
+// rtl_lite_sim PicoRV32段階対応文法: 組み合わせ+順序回路+階層+Verilog互換構文の一部
 start: module+
 
-module: "module" NAME "(" [port_list] ")" ";" item* "endmodule"
+module: "module" NAME [parameter_header] "(" [port_list] ")" ";" item* "endmodule"
 
-port_list: port ("," port)*
-port: direction [range] NAME
-direction: "input" -> input_dir
-         | "output" -> output_dir
+parameter_header: "#" "(" [header_param_list] ")"
+header_param_list: header_param ("," header_param)*
+header_param: "parameter" ["integer"] [range] NAME "=" expr
+
+port_list: port_entry ("," port_entry)*
+?port_entry: port
+           | NAME -> bare_port
+port: direction [net_kind] [range] NAME
+direction: INPUT -> input_dir
+         | OUTPUT -> output_dir
+         | INOUT -> inout_dir
+
+net_kind: WIRE | REG | LOGIC
 
 range: "[" INT ":" INT "]"
 
 ?item: net_decl
+        | net_assign_decl
      | assign_stmt
      | always_ff_block
      | parameter_decl
      | instance_stmt
 
-net_decl: ("wire" | "logic" | "reg") [range] name_list ";"
+net_decl: net_kind [range] decl_name_list ";"
+net_assign_decl: net_kind [range] NAME "=" expr ";"
+decl_name_list: decl_name ("," decl_name)*
+?decl_name: NAME -> scalar_decl_name
+                | NAME range -> memory_decl_name
 name_list: NAME ("," NAME)*
 
 assign_stmt: "assign" NAME "=" expr ";"
 
-parameter_decl: "parameter" NAME "=" INT ";"
+parameter_decl: ("parameter" | "localparam") ["integer"] [range] NAME "=" expr ";"
 
 instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" [conn_list] ")" ";"
 
@@ -33,7 +47,7 @@ conn: "." NAME "(" conn_value ")"
 ?conn_value: NAME -> conn_name
            | INT -> conn_const
 
-always_ff_block: "always_ff" "@" "(" edge NAME ")" stmt_block
+always_ff_block: ("always_ff" | "always") "@" "(" edge NAME ")" stmt_block
 edge: "posedge" -> posedge
     | "negedge" -> negedge
 
@@ -44,7 +58,9 @@ stmt_block: "begin" stmt* "end"
      | if_stmt
      | case_stmt
 
-nonblocking_assign: NAME "<=" expr ";"
+lvalue: NAME ("[" expr "]")*
+
+nonblocking_assign: lvalue "<=" expr ";"
 
 if_stmt: "if" "(" expr ")" stmt_block ["else" stmt_block]
 
@@ -107,17 +123,26 @@ OP_MOD: "%"
 OP_BNOT: "~"
 OP_LNOT: "!"
 
-SIZED_NUM: /[0-9]+'[bBhHdDoO][0-9a-fA-F_xXzZ]+/
+SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
 DEC_NUM: /[0-9]+/
 NUMBER: SIZED_NUM | DEC_NUM
 
-NAME: /[A-Za-z_][A-Za-z0-9_]*/
+NAME: /(?!(input|output|inout|wire|reg|logic)\b)[A-Za-z_][A-Za-z0-9_]*/
 INT: /[0-9]+/
+
+INPUT.10: "input"
+OUTPUT.10: "output"
+INOUT.10: "inout"
+WIRE.10: "wire"
+REG.10: "reg"
+LOGIC.10: "logic"
 
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//
+PREPROC_LINE: /`[^\n]*/
 
 %import common.WS
 %ignore WS
 %ignore COMMENT_LINE
 %ignore COMMENT_BLOCK
+%ignore PREPROC_LINE
