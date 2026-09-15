@@ -65,6 +65,12 @@ Expr = Number | SignalRef | BinOp | UnaryOp | Ternary | Concat | Replication | B
 
 
 @dataclass
+class RangeExpr:
+    msb: Expr
+    lsb: Expr
+
+
+@dataclass
 class LValue:
     name: str
     indexes: list[Expr] = field(default_factory=list)

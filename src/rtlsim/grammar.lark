@@ -17,13 +17,16 @@ direction: INPUT -> input_dir
 
 net_kind: WIRE | REG | LOGIC
 
-range: "[" INT ":" INT "]"
+range: "[" expr ":" expr "]"
 
 ?item: net_decl
         | net_assign_decl
      | assign_stmt
      | always_ff_block
      | parameter_decl
+        | integer_decl
+        | initial_block
+        | task_block
      | instance_stmt
 
 net_decl: net_kind [range] decl_name_list ";"
@@ -36,6 +39,9 @@ name_list: NAME ("," NAME)*
 assign_stmt: "assign" NAME "=" expr ";"
 
 parameter_decl: ("parameter" | "localparam") ["integer"] [range] NAME "=" expr ";"
+integer_decl: INTEGER name_list ";"
+initial_block: INITIAL stmt_block
+task_block: TASK NAME ";" stmt_block ENDTASK
 
 instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" [conn_list] ")" ";"
 
@@ -55,12 +61,18 @@ stmt_block: "begin" stmt* "end"
           | stmt
 
 ?stmt: nonblocking_assign
+        | blocking_assign
+        | for_stmt
      | if_stmt
      | case_stmt
 
 lvalue: NAME ("[" expr "]")*
 
 nonblocking_assign: lvalue "<=" expr ";"
+blocking_assign: lvalue "=" expr ";"
+blocking_assign_no_semicolon: lvalue "=" expr
+
+for_stmt: FOR "(" blocking_assign_no_semicolon ";" expr ";" blocking_assign_no_semicolon ")" stmt_block
 
 if_stmt: "if" "(" expr ")" stmt_block ["else" stmt_block]
 
@@ -127,7 +139,7 @@ SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
 DEC_NUM: /[0-9]+/
 NUMBER: SIZED_NUM | DEC_NUM
 
-NAME: /(?!(input|output|inout|wire|reg|logic)\b)[A-Za-z_][A-Za-z0-9_]*/
+NAME: /(?!(input|output|inout|wire|reg|logic|integer|initial|for|task|endtask)\b)[A-Za-z_][A-Za-z0-9_]*/
 INT: /[0-9]+/
 
 INPUT.10: "input"
@@ -136,6 +148,11 @@ INOUT.10: "inout"
 WIRE.10: "wire"
 REG.10: "reg"
 LOGIC.10: "logic"
+INTEGER.10: "integer"
+INITIAL.10: "initial"
+FOR.10: "for"
+TASK.10: "task"
+ENDTASK.10: "endtask"
 
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//

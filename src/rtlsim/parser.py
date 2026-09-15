@@ -24,6 +24,7 @@ from .ast_nodes import (
     ParamDecl,
     PartSelect,
     Port,
+    RangeExpr,
     Replication,
     SignalRef,
     Ternary,
@@ -43,6 +44,76 @@ def _fold_binop(self, children):
         node = BinOp(op=op, left=node, right=right)
         i += 2
     return node
+
+
+def _const_eval(expr, constants: dict[str, int]) -> int:
+    if isinstance(expr, Number):
+        return expr.value
+    if isinstance(expr, SignalRef):
+        return constants[expr.name]
+    if isinstance(expr, BinOp):
+        left = _const_eval(expr.left, constants)
+        right = _const_eval(expr.right, constants)
+        if expr.op == "+":
+            return left + right
+        if expr.op == "-":
+            return left - right
+        if expr.op == "*":
+            return left * right
+        if expr.op == "/":
+            return 0 if right == 0 else left // right
+        if expr.op == "%":
+            return 0 if right == 0 else left % right
+        if expr.op == "&&":
+            return 1 if left != 0 and right != 0 else 0
+        if expr.op == "||":
+            return 1 if left != 0 or right != 0 else 0
+        if expr.op == "&":
+            return left & right
+        if expr.op == "|":
+            return left | right
+        if expr.op == "^":
+            return left ^ right
+        if expr.op == "<<":
+            return left << right
+        if expr.op == ">>":
+            return left >> right
+        if expr.op == "==":
+            return 1 if left == right else 0
+        if expr.op == "!=":
+            return 1 if left != right else 0
+        if expr.op == "<":
+            return 1 if left < right else 0
+        if expr.op == "<=":
+            return 1 if left <= right else 0
+        if expr.op == ">":
+            return 1 if left > right else 0
+        if expr.op == ">=":
+            return 1 if left >= right else 0
+    if isinstance(expr, UnaryOp):
+        value = _const_eval(expr.operand, constants)
+        if expr.op == "-":
+            return -value
+        if expr.op == "!":
+            return 0 if value != 0 else 1
+        if expr.op == "~":
+            return ~value
+    if isinstance(expr, Ternary):
+        return _const_eval(expr.then_expr if _const_eval(expr.cond, constants) != 0 else expr.else_expr, constants)
+    if isinstance(expr, Concat):
+        value = 0
+        for part in expr.parts:
+            if not isinstance(part, Number) or part.width is None:
+                raise ValueError(f"concat内の定数式はサイズ付き数値のみサポートします: {expr!r}")
+            value = (value << part.width) | part.value
+        return value
+    raise ValueError(f"定数式として評価できません: {expr!r}")
+
+
+def _resolve_range(range_val: RangeExpr | None, constants: dict[str, int]) -> tuple[int, int]:
+    if range_val is None:
+        return (0, 0)
+    return (_const_eval(range_val.msb, constants), _const_eval(range_val.lsb, constants))
 
 
 class HdlTransformer(Transformer):
@@ -108,19 +179,19 @@ class HdlTransformer(Transformer):
         return None
 
     def range(self, children):
-        msb_tok, lsb_tok = children
-        return (int(msb_tok), int(lsb_tok))
+        msb_expr, lsb_expr = children
+        return RangeExpr(msb=msb_expr, lsb=lsb_expr)
 
     def port(self, children):
         direction = children[0]
         range_val = None
         name = None
         for child in children[1:]:
-            if isinstance(child, tuple):
+            if isinstance(child, RangeExpr):
                 range_val = child
             elif child is not None:
                 name = str(child)
-        msb, lsb = range_val if range_val is not None else (0, 0)
+        msb, lsb = _resolve_range(range_val, {})
         return [Port(name=name, direction=direction, msb=msb, lsb=lsb)]
 
     def bare_port(self, children):
@@ -158,42 +229,22 @@ class HdlTransformer(Transformer):
         range_val = None
         decls = []
         for child in children:
-            if isinstance(child, tuple) and len(child) == 2 and all(isinstance(v, int) for v in child):
+            if isinstance(child, RangeExpr):
                 range_val = child
             elif isinstance(child, list):
                 decls = child
-        msb, lsb = range_val if range_val is not None else (0, 0)
-        scalar_names: list[str] = []
-        memories: list[MemoryDecl] = []
-        for decl in decls:
-            if decl[0] == "scalar":
-                scalar_names.append(decl[1])
-            else:
-                first_index, last_index = decl[2]
-                memories.append(
-                    MemoryDecl(
-                        name=decl[1],
-                        msb=msb,
-                        lsb=lsb,
-                        first_index=first_index,
-                        last_index=last_index,
-                    )
-                )
-        if memories and scalar_names:
-            raise ValueError("scalar宣言とmemory宣言の混在は未対応です")
-        return memories[0] if memories else NetDecl(names=scalar_names, msb=msb, lsb=lsb)
+        return ("net_decl", range_val, decls)
 
     def net_assign_decl(self, children):
         range_val = None
         name = None
         expr = children[-1]
         for child in children[:-1]:
-            if isinstance(child, tuple):
+            if isinstance(child, RangeExpr):
                 range_val = child
             elif child is not None:
                 name = str(child)
-        msb, lsb = range_val if range_val is not None else (0, 0)
-        return ("decl_assign", NetDecl(names=[name], msb=msb, lsb=lsb), Assign(target=name, expr=expr))
+        return ("decl_assign", range_val, name, expr)
 
     def assign_stmt(self, children):
         target_tok, expr = children
@@ -216,6 +267,24 @@ class HdlTransformer(Transformer):
         target = children[0]
         expr = children[-1]
         return NonblockingAssign(target=target, expr=expr)
+
+    def blocking_assign(self, children):
+        return None
+
+    def blocking_assign_no_semicolon(self, children):
+        return None
+
+    def for_stmt(self, children):
+        return None
+
+    def integer_decl(self, children):
+        return None
+
+    def initial_block(self, children):
+        return None
+
+    def task_block(self, children):
+        return None
 
     def if_stmt(self, children):
         cond, then_stmts, else_stmts = children
@@ -240,9 +309,7 @@ class HdlTransformer(Transformer):
     def header_param(self, children):
         name_tok = children[-2]
         expr = children[-1]
-        if not isinstance(expr, Number):
-            raise ValueError("parameter値は定数リテラルのみサポートします")
-        return ParamDecl(name=str(name_tok), value=expr.value)
+        return ParamDecl(name=str(name_tok), value=expr)
 
     def header_param_list(self, children):
         return list(children)
@@ -253,9 +320,7 @@ class HdlTransformer(Transformer):
     def parameter_decl(self, children):
         name_tok = children[-2]
         expr = children[-1]
-        if not isinstance(expr, Number):
-            raise ValueError("parameter/localparam値は定数リテラルのみサポートします")
-        return ParamDecl(name=str(name_tok), value=expr.value)
+        return ParamDecl(name=str(name_tok), value=expr)
 
     def conn_name(self, children):
         return str(children[0])
@@ -306,22 +371,45 @@ class HdlTransformer(Transformer):
         memories: list[MemoryDecl] = []
         assigns: list[Assign] = []
         always_blocks: list[AlwaysFF] = []
-        parameters: dict[str, int] = {param.name: param.value for param in header_params}
+        parameters: dict[str, int] = {}
+        for param in header_params:
+            parameters[param.name] = _const_eval(param.value, parameters)
         instances: list[Instance] = []
         for child in items:
-            if isinstance(child, NetDecl):
-                nets.append(child)
-            elif isinstance(child, MemoryDecl):
-                memories.append(child)
+            if child is None:
+                continue
+            if isinstance(child, tuple) and child[0] == "net_decl":
+                data_range = child[1]
+                decls = child[2]
+                msb, lsb = _resolve_range(data_range, parameters)
+                scalar_names: list[str] = []
+                for decl in decls:
+                    if decl[0] == "scalar":
+                        scalar_names.append(decl[1])
+                    else:
+                        first_index, last_index = _resolve_range(decl[2], parameters)
+                        memories.append(
+                            MemoryDecl(
+                                name=decl[1],
+                                msb=msb,
+                                lsb=lsb,
+                                first_index=first_index,
+                                last_index=last_index,
+                            )
+                        )
+                if scalar_names:
+                    nets.append(NetDecl(names=scalar_names, msb=msb, lsb=lsb))
             elif isinstance(child, tuple) and child[0] == "decl_assign":
-                nets.append(child[1])
-                assigns.append(child[2])
+                _, range_val, name, expr = child
+                msb, lsb = _resolve_range(range_val, parameters)
+                nets.append(NetDecl(names=[name], msb=msb, lsb=lsb))
+                assigns.append(Assign(target=name, expr=expr))
             elif isinstance(child, Assign):
                 assigns.append(child)
             elif isinstance(child, AlwaysFF):
                 always_blocks.append(child)
             elif isinstance(child, ParamDecl):
-                parameters[child.name] = child.value
+                parameters[child.name] = _const_eval(child.value, parameters)
             elif isinstance(child, Instance):
                 instances.append(child)
         return Module(

@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 from rtlsim import run_scenario_file  # noqa: E402
+from rtlsim.parser import parse_source  # noqa: E402
 
 ROOT_DIR = pathlib.Path(__file__).resolve().parents[1]
 CASE_DIR = ROOT_DIR / "external_cases" / "picorv32"
@@ -33,7 +34,28 @@ def test_picorv32_regs_waveform_exports():
     assert "572662306" in ascii_waveform
 
 
+def test_parameter_dependent_memory_range_is_resolved():
+    source = """
+    module param_mem (
+        input clk,
+        output y
+    );
+        parameter ENABLE_A = 1;
+        parameter ENABLE_B = 0;
+        localparam integer MEM_DEPTH = (ENABLE_A ? 8 : 4) + 4*ENABLE_B;
+        reg [31:0] regs [0:MEM_DEPTH-1];
+        assign y = 1;
+    endmodule
+    """
+    module = parse_source(source)["param_mem"]
+    assert module.parameters["MEM_DEPTH"] == 8
+    assert module.memories[0].name == "regs"
+    assert module.memories[0].first_index == 0
+    assert module.memories[0].last_index == 7
+
+
 if __name__ == "__main__":
     test_picorv32_regs_basic_scenario_passes()
     test_picorv32_regs_waveform_exports()
+    test_parameter_dependent_memory_range_is_resolved()
     print("All PicoRV32 regs case tests passed.")
