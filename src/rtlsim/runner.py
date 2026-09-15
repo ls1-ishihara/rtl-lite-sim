@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .api import Simulator
-from .scenario import ExpectAllStep, ExpectStep, Scenario, SetStep, TableStep, TickStep, parse_scenario
+from .scenario import ExpectAllStep, ExpectStep, MemoryModelStep, Scenario, SetStep, TableStep, TickStep, parse_scenario
 
 
 @dataclass
@@ -42,8 +42,51 @@ def _run_step(sim: Simulator, step, index: int, checks: list[dict]) -> None:
             for name, value in zip(step.columns, row):
                 sim.set(name, value)
             sim.tick(1)
+    elif isinstance(step, MemoryModelStep):
+        _run_memory_model_step(sim, step, index, checks)
     else:
         raise TypeError(f"unknown step node: {step!r}")
+
+
+def _run_memory_model_step(sim: Simulator, step: MemoryModelStep, index: int, checks: list[dict]) -> None:
+    memory = dict(step.words)
+    transactions = 0
+    writes = 0
+    for _ in range(step.cycles):
+        sim.eval()
+        mem_valid = sim.get("mem_valid")
+        mem_ready = sim.get("mem_ready")
+        sim.set("mem_ready", 0)
+        if mem_valid and not mem_ready:
+            addr = sim.get("mem_addr")
+            if addr < step.max_bytes:
+                word_index = addr >> 2
+                wstrb = sim.get("mem_wstrb")
+                wdata = sim.get("mem_wdata")
+                rdata = memory.get(word_index, 0)
+                if wstrb:
+                    current = rdata
+                    for byte_index in range(4):
+                        if (wstrb >> byte_index) & 1:
+                            byte_value = (wdata >> (8 * byte_index)) & 0xFF
+                            current = (current & ~(0xFF << (8 * byte_index))) | (byte_value << (8 * byte_index))
+                    memory[word_index] = current & 0xFFFFFFFF
+                    writes += 1
+                sim.set("mem_rdata", rdata)
+                sim.set("mem_ready", 1)
+                transactions += 1
+        sim.tick(1)
+    checks.append(
+        {
+            "step": index,
+            "cycle": sim.waveform()[-1]["cycle"],
+            "signal": "memory_model.transactions",
+            "expected": ">0",
+            "actual": transactions,
+            "passed": transactions > 0,
+            "message": f"writes={writes}",
+        }
+    )
 
 
 def run_scenario(rtl_source: str, scenario: Scenario | dict, top: str | None = None) -> RunResult:

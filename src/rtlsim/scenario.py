@@ -47,7 +47,14 @@ class TableStep:
     rows: list[list[int]]
 
 
-Step = SetStep | TickStep | ExpectStep | ExpectAllStep | TableStep
+@dataclass
+class MemoryModelStep:
+    cycles: int
+    words: dict[int, int]
+    max_bytes: int = 1024
+
+
+Step = SetStep | TickStep | ExpectStep | ExpectAllStep | TableStep | MemoryModelStep
 
 
 @dataclass
@@ -101,6 +108,14 @@ def _parse_step(raw: dict, index: int) -> Step:
                 )
             rows.append([resolve_value(v) for v in row])
         return TableStep(columns=columns, rows=rows)
+    if kind == "memory_model":
+        cycles = int(body.get("cycles", 1))
+        if cycles < 1:
+            raise ScenarioError(f"steps[{index}].memory_model.cyclesは1以上である必要があります")
+        raw_words = body.get("words", {})
+        words = {int(address): resolve_value(value) for address, value in raw_words.items()}
+        max_bytes = int(body.get("max_bytes", 1024))
+        return MemoryModelStep(cycles=cycles, words=words, max_bytes=max_bytes)
     raise ScenarioError(f"steps[{index}]: 未知のステップ種別です: '{kind}'")
 
 

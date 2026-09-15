@@ -71,6 +71,15 @@ PicoRV32フルコアはまだ未対応構文が残るため未実行。ただし
 
 フルコア対応状況は [external_cases/picorv32/compatibility_report.json](external_cases/picorv32/compatibility_report.json) を参照。
 
+公式`testbench_ez.v`相当の簡易メモリ応答シナリオ（6命令メモリ、80サイクル）:
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim run ..\third_party\picorv32\picorv32.v `
+  external_cases\picorv32\picorv32_ez_memory.json `
+  --vcd external_cases\picorv32\picorv32_ez_memory.vcd `
+  --ascii external_cases\picorv32\picorv32_ez_memory.txt
+```
+
 ## Python APIとしての使い方
 
 ```python

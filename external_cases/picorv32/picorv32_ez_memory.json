@@ -1,0 +1,37 @@
+{
+  "top": "picorv32",
+  "description": "PicoRV32公式testbench_ez.v相当の簡易メモリ応答シナリオ。6命令プログラムを返し、命令フェッチ/ロード/ストアの波形を取得する。",
+  "steps": [
+    {
+      "set": {
+        "resetn": 0,
+        "mem_ready": 0,
+        "mem_rdata": 0,
+        "pcpi_wr": 0,
+        "pcpi_rd": 0,
+        "pcpi_wait": 0,
+        "pcpi_ready": 0,
+        "irq": 0
+      }
+    },
+    { "tick": 8 },
+    { "expect": { "signal": "trap", "value": 0, "message": "reset中はtrapしない" } },
+
+    { "set": { "resetn": 1 } },
+    {
+      "memory_model": {
+        "cycles": 80,
+        "max_bytes": 1024,
+        "words": {
+          "0": "32'h3fc00093",
+          "1": "32'h0000a023",
+          "2": "32'h0000a103",
+          "3": "32'h00110113",
+          "4": "32'h0020a023",
+          "5": "32'hff5ff06f"
+        }
+      }
+    },
+    { "expect": { "signal": "trap", "value": 0, "message": "プログラム実行中にtrapしない" } }
+  ]
+}

@@ -26,6 +26,19 @@
       "cycle=12 mem_valid == 1 after reset release"
     ]
   },
+  "full_core_ez_memory": {
+    "rtl": "third_party/picorv32/picorv32.v",
+    "scenario": "rtl_lite_sim/external_cases/picorv32/picorv32_ez_memory.json",
+    "vcd": "rtl_lite_sim/external_cases/picorv32/picorv32_ez_memory.vcd",
+    "ascii": "rtl_lite_sim/external_cases/picorv32/picorv32_ez_memory.txt",
+    "result": "PASSED",
+    "checks": [
+      "cycle=8 trap == 0 during reset",
+      "cycle=88 memory_model.transactions == 30, writes == 5",
+      "cycle=88 trap == 0 after memory-response run"
+    ],
+    "signals_seen_by_waveform_viewer": ["clk", "resetn", "mem_valid", "mem_ready", "mem_addr", "mem_wstrb", "mem_rdata", "trap"]
+  },
   "top_ports_analyzed": {
     "inputs": {
       "clk": 1,
@@ -75,6 +88,6 @@
   },
   "recommended_next_steps": [
     "Short path for actual PicoRV32 waveform: install Icarus Verilog or Verilator outside the model session, then run a generated testbench/VCD flow using third_party/picorv32/testbench_ez.v style stimulus.",
-    "Next path for rtl_lite_sim: strengthen behavioral validation with a memory-response scenario based on testbench_ez.v, then compare against Icarus/Verilator when available. Continue improving expression width/sign semantics as mismatches are found."
+    "Next path for rtl_lite_sim: compare against Icarus/Verilator when available, then strengthen behavioral validation with longer instruction traces and explicit memory-content checks. Continue improving expression width/sign semantics as mismatches are found."
   ]
 }

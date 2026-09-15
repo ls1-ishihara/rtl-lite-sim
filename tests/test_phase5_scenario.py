@@ -7,7 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 from rtlsim import ScenarioError, parse_scenario  # noqa: E402
 from rtlsim.literals import parse_number_literal, resolve_value  # noqa: E402
-from rtlsim.scenario import ExpectAllStep, ExpectStep, SetStep, TableStep, TickStep  # noqa: E402
+from rtlsim.scenario import ExpectAllStep, ExpectStep, MemoryModelStep, SetStep, TableStep, TickStep  # noqa: E402
 
 SCENARIO_DIR = pathlib.Path(__file__).resolve().parents[1] / "scenarios"
 
@@ -52,6 +52,26 @@ def test_parse_table_scenario():
     assert len(table_step.rows) == 4
 
 
+def test_parse_memory_model_scenario_step():
+    scenario = parse_scenario(
+        {
+            "steps": [
+                {
+                    "memory_model": {
+                        "cycles": 10,
+                        "max_bytes": 1024,
+                        "words": {"0": "32'h00000013", "1": 5},
+                    }
+                }
+            ]
+        }
+    )
+    step = scenario.steps[0]
+    assert isinstance(step, MemoryModelStep)
+    assert step.cycles == 10
+    assert step.words == {0: 0x00000013, 1: 5}
+
+
 def test_missing_steps_rejected():
     try:
         parse_scenario({"top": "counter"})
@@ -81,6 +101,7 @@ if __name__ == "__main__":
     test_resolve_value_accepts_int_and_string()
     test_parse_counter_basic_scenario()
     test_parse_table_scenario()
+    test_parse_memory_model_scenario_step()
     test_missing_steps_rejected()
     test_unknown_step_kind_rejected()
     test_expect_missing_fields_rejected()
