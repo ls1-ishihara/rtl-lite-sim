@@ -28,6 +28,7 @@ from .ast_nodes import (
     NonblockingAssign,
     Number,
     PartSelect,
+    ReductionOp,
     Replication,
     SignalRef,
     Stmt,
@@ -54,6 +55,8 @@ def _rename_expr(expr: Expr, rename, symbols: set[str]) -> Expr:
         )
     if isinstance(expr, UnaryOp):
         return UnaryOp(op=expr.op, operand=_rename_expr(expr.operand, rename, symbols))
+    if isinstance(expr, ReductionOp):
+        return ReductionOp(op=expr.op, operand=_rename_expr(expr.operand, rename, symbols))
     if isinstance(expr, Ternary):
         return Ternary(
             cond=_rename_expr(expr.cond, rename, symbols),

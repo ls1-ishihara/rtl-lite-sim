@@ -15,6 +15,7 @@ from .ast_nodes import (
     NonblockingAssign,
     Number,
     PartSelect,
+    ReductionOp,
     Replication,
     SignalRef,
     Stmt,
@@ -44,6 +45,8 @@ def collect_signal_refs(expr: Expr) -> set[str]:
     if isinstance(expr, BinOp):
         return collect_signal_refs(expr.left) | collect_signal_refs(expr.right)
     if isinstance(expr, UnaryOp):
+        return collect_signal_refs(expr.operand)
+    if isinstance(expr, ReductionOp):
         return collect_signal_refs(expr.operand)
     if isinstance(expr, Ternary):
         return (
@@ -80,6 +83,16 @@ def expr_width(expr: Expr, widths: dict[str, int]) -> int:
         return expr.msb - expr.lsb + 1
     if isinstance(expr, BitSelect):
         return 1
+    if isinstance(expr, ReductionOp):
+        return 1
+    if isinstance(expr, UnaryOp):
+        return 1 if expr.op == "!" else expr_width(expr.operand, widths)
+    if isinstance(expr, BinOp):
+        if expr.op in {"&&", "||", "==", "!=", "<", "<=", ">", ">="}:
+            return 1
+        return max(expr_width(expr.left, widths), expr_width(expr.right, widths))
+    if isinstance(expr, Ternary):
+        return max(expr_width(expr.then_expr, widths), expr_width(expr.else_expr, widths))
     if isinstance(expr, Concat):
         return sum(expr_width(part, widths) for part in expr.parts)
     if isinstance(expr, Replication):
@@ -107,6 +120,17 @@ def eval_expr(expr: Expr, env: dict, widths: dict[str, int]) -> int:
         if expr.op == "-":
             return -value
         raise ValueError(f"unknown unary operator: {expr.op}")
+    if isinstance(expr, ReductionOp):
+        value = eval_expr(expr.operand, env, widths)
+        width = expr_width(expr.operand, widths)
+        masked = _mask(value, width)
+        if expr.op == "|":
+            return 1 if masked != 0 else 0
+        if expr.op == "&":
+            return 1 if masked == ((1 << width) - 1) else 0
+        if expr.op == "^":
+            return masked.bit_count() & 1
+        raise ValueError(f"unknown reduction operator: {expr.op}")
     if isinstance(expr, Ternary):
         cond = eval_expr(expr.cond, env, widths)
         branch = expr.then_expr if cond != 0 else expr.else_expr

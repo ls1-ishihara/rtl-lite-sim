@@ -107,6 +107,9 @@ case_labels: expr ("," expr)*
 
 ?unary: OP_BNOT unary -> bit_not
       | OP_LNOT unary -> logic_not
+        | OP_BOR unary -> reduce_or
+        | OP_BAND unary -> reduce_and
+        | OP_BXOR unary -> reduce_xor
       | OP_MINUS unary -> negate
       | postfix
 

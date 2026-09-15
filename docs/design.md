@@ -191,13 +191,15 @@ PicoRV32内の実モジュールを小さな到達点として順に通す。最
   blocking代入`=`は同一手続きブロック内で即時反映する。属性`(* ... *)`は構文上無視する。
   `for (init; cond; update)`は手続きインタプリタで実行し、無限ループ防止として100000反復で停止する。
   左辺lvalueはスカラ/メモリ要素へのbit-select/part-select代入をサポートする。
-- フル`picorv32.v`の現在の停止点: `|{...}`のようなreduction演算子。
-  次の拡張はreduction演算子と式意味論の拡張を優先する。
+- 追加で対応した構文/機能: reduction演算子`|expr`/`&expr`/`^expr`を結果1bitの単項演算として扱う。
+- フル`picorv32.v`の現在の停止点: `{mem_rdata_q[31:25], mem_rdata_q[11:7]} <= ...`のような連結左辺代入。
+  次の拡張はconcat lvalue代入を優先する。
 
 ### PicoRV32フルコア対応に必要な残アイテム（優先順）
-1. reduction演算子、符号付き演算、幅推論などSystemVerilog式意味論の拡張
-2. プリプロセッサ条件分岐（`ifdef`/`ifndef`/`else`/`endif`）の評価
-3. 大規模RTL向けの診断改善（未対応構文位置、対応候補、縮退実行時の警告出力）
+1. 連結左辺代入（concat lvalue）
+2. 符号付き演算、幅推論などSystemVerilog式意味論の拡張
+3. プリプロセッサ条件分岐（`ifdef`/`ifndef`/`else`/`endif`）の評価
+4. 大規模RTL向けの診断改善（未対応構文位置、対応候補、縮退実行時の警告出力）
 
 ## ディレクトリ構成
 

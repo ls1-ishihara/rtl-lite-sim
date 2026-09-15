@@ -28,6 +28,7 @@ from .ast_nodes import (
     PartSelect,
     Port,
     RangeExpr,
+    ReductionOp,
     Replication,
     SignalRef,
     Ternary,
@@ -101,6 +102,14 @@ def _const_eval(expr, constants: dict[str, int]) -> int:
             return 0 if value != 0 else 1
         if expr.op == "~":
             return ~value
+    if isinstance(expr, ReductionOp):
+        value = _const_eval(expr.operand, constants)
+        if expr.op == "|":
+            return 1 if value != 0 else 0
+        if expr.op == "&":
+            return 1 if value != 0 else 0
+        if expr.op == "^":
+            return value.bit_count() & 1
     if isinstance(expr, Ternary):
         return _const_eval(expr.then_expr if _const_eval(expr.cond, constants) != 0 else expr.else_expr, constants)
     if isinstance(expr, Concat):
@@ -144,6 +153,15 @@ class HdlTransformer(Transformer):
 
     def negate(self, children):
         return UnaryOp(op="-", operand=children[1])
+
+    def reduce_or(self, children):
+        return ReductionOp(op="|", operand=children[1])
+
+    def reduce_and(self, children):
+        return ReductionOp(op="&", operand=children[1])
+
+    def reduce_xor(self, children):
+        return ReductionOp(op="^", operand=children[1])
 
     def number(self, children):
         value, width = parse_number_literal(str(children[0]))

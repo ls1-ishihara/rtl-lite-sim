@@ -31,6 +31,12 @@ class UnaryOp:
 
 
 @dataclass
+class ReductionOp:
+    op: str
+    operand: "Expr"
+
+
+@dataclass
 class Ternary:
     cond: "Expr"
     then_expr: "Expr"
@@ -61,7 +67,7 @@ class PartSelect:
     lsb: int
 
 
-Expr = Number | SignalRef | BinOp | UnaryOp | Ternary | Concat | Replication | BitSelect | PartSelect
+Expr = Number | SignalRef | BinOp | UnaryOp | ReductionOp | Ternary | Concat | Replication | BitSelect | PartSelect
 
 
 @dataclass

@@ -121,6 +121,31 @@ def test_memory_part_select_lvalue_assignment():
     assert sim.get("y") == 0x0000AB00
 
 
+def test_reduction_operators():
+    source = """
+    module reductions (
+        input [3:0] a,
+        output any_bit,
+        output all_bits,
+        output parity
+    );
+        assign any_bit = |a;
+        assign all_bits = &a;
+        assign parity = ^a;
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source)
+    sim.set("a", 0b1011)
+    result = sim.eval()
+    assert result["any_bit"] == 1
+    assert result["all_bits"] == 0
+    assert result["parity"] == 1
+    sim.set("a", 0b1111)
+    result = sim.eval()
+    assert result["all_bits"] == 1
+
+
 def test_picorv32_parse_progresses_past_generate_to_always_star():
     source = (pathlib.Path(__file__).resolve().parents[2] / "third_party" / "picorv32" / "picorv32.v").read_text(
         encoding="utf-8", errors="ignore"
@@ -139,5 +164,6 @@ if __name__ == "__main__":
     test_for_loop_executes_in_always_star()
     test_scalar_part_select_lvalue_assignment()
     test_memory_part_select_lvalue_assignment()
+    test_reduction_operators()
     test_picorv32_parse_progresses_past_generate_to_always_star()
     print("All Verilog always-comb tests passed.")
