@@ -78,6 +78,49 @@ def test_for_loop_executes_in_always_star():
     assert sim.eval()["y"] == 4
 
 
+def test_scalar_part_select_lvalue_assignment():
+    source = """
+    module part_write (
+        input [3:0] lo,
+        input [3:0] hi,
+        output [7:0] y
+    );
+        always @* begin
+            y = 0;
+            y[3:0] = lo;
+            y[7:4] = hi;
+        end
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source)
+    sim.set("lo", 5)
+    sim.set("hi", 10)
+    assert sim.eval()["y"] == 0xA5
+
+
+def test_memory_part_select_lvalue_assignment():
+    source = """
+    module mem_part_write (
+        input clk,
+        input [7:0] byte_value,
+        output [31:0] y
+    );
+        reg [31:0] mem [0:0];
+        always @(posedge clk) begin
+            mem[0] <= 0;
+            mem[0][15:8] <= byte_value;
+        end
+        assign y = mem[0];
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source)
+    sim.set("byte_value", 0xAB)
+    sim.tick()
+    assert sim.get("y") == 0x0000AB00
+
+
 def test_picorv32_parse_progresses_past_generate_to_always_star():
     source = (pathlib.Path(__file__).resolve().parents[2] / "third_party" / "picorv32" / "picorv32.v").read_text(
         encoding="utf-8", errors="ignore"
@@ -94,5 +137,7 @@ if __name__ == "__main__":
     test_always_star_blocking_assign_executes_immediately()
     test_attribute_inside_always_star_is_ignored()
     test_for_loop_executes_in_always_star()
+    test_scalar_part_select_lvalue_assignment()
+    test_memory_part_select_lvalue_assignment()
     test_picorv32_parse_progresses_past_generate_to_always_star()
     print("All Verilog always-comb tests passed.")

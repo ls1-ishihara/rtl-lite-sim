@@ -125,7 +125,13 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
 
 def _rename_lvalue(target: LValue, rename, symbols: set[str]) -> LValue:
     name = rename(target.name) if target.name in symbols else target.name
-    return LValue(name=name, indexes=[_rename_expr(index, rename, symbols) for index in target.indexes])
+    indexes = []
+    for index in target.indexes:
+        if isinstance(index, tuple) and index[0] == "part":
+            indexes.append(("part", _rename_expr(index[1], rename, symbols), _rename_expr(index[2], rename, symbols)))
+        else:
+            indexes.append(_rename_expr(index, rename, symbols))
+    return LValue(name=name, indexes=indexes)
 
 
 def flatten(modules: dict[str, Module], top_name: str) -> Module:

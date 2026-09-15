@@ -266,6 +266,13 @@ class HdlTransformer(Transformer):
     def lvalue(self, children):
         return LValue(name=str(children[0]), indexes=list(children[1:]))
 
+    def lvalue_bit_index(self, children):
+        return children[0]
+
+    def lvalue_part_index(self, children):
+        msb_expr, lsb_expr = children
+        return ("part", msb_expr, lsb_expr)
+
     def nonblocking_assign(self, children):
         target = children[0]
         expr = children[-1]

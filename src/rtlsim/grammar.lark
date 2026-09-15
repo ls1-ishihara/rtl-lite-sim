@@ -73,7 +73,9 @@ stmt_block: "begin" stmt* "end"
      | if_stmt
      | case_stmt
 
-lvalue: NAME ("[" expr "]")*
+lvalue: NAME lvalue_index*
+lvalue_index: "[" expr "]" -> lvalue_bit_index
+            | "[" expr ":" expr "]" -> lvalue_part_index
 
 nonblocking_assign: lvalue "<=" expr ";"
 blocking_assign: lvalue "=" expr ";"

@@ -7,6 +7,7 @@ from .ast_nodes import AlwaysComb, AlwaysFF, Assign, Module
 from .elaborate import flatten
 from .evaluator import (
     MultipleDriversError,
+    _apply_lvalue_key,
     collect_blocking_targets,
     collect_assign_targets,
     evaluate_combinational,
@@ -121,12 +122,10 @@ class Simulator:
             for block in self._always_blocks:
                 exec_stmts(block.body, full_env, self._widths, pending)
             for key, value in pending.items():
-                if isinstance(key, tuple):
-                    name, index = key
-                    if 0 <= index < len(self._memories[name]):
-                        self._memories[name][index] = value & ((1 << self._memory_widths[name]) - 1)
-                else:
-                    self._regs[key] = value & ((1 << self._reg_widths[key]) - 1)
+                target_env = {**self._regs, **self._memories}
+                _apply_lvalue_key(target_env, key, value, self._widths)
+                for name in self._regs:
+                    self._regs[name] = target_env[name]
             self._cycle += 1
             self._outputs = self._eval_combinational()
             self._record_waveform()

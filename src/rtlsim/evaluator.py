@@ -258,8 +258,8 @@ def exec_stmts(
     for stmt in stmts:
         if isinstance(stmt, NonblockingAssign):
             value = eval_expr(stmt.expr, env, widths)
-            key = _resolve_lvalue(stmt.target, env, widths)
-            target_name = key[0] if isinstance(key, tuple) else key
+            key = _resolve_lvalue_key(stmt.target, env, widths)
+            target_name = key[1] if isinstance(key, tuple) else key
             pending[key] = _mask(value, widths[target_name])
         elif isinstance(stmt, BlockingAssign):
             value = eval_expr(stmt.expr, env, widths)
@@ -288,25 +288,69 @@ def exec_stmts(
             raise TypeError(f"unknown statement node: {stmt!r}")
 
 
-def _resolve_lvalue(target: LValue, env: dict, widths: dict[str, int]):
+def _eval_lvalue_index(index, env: dict, widths: dict[str, int]):
+    if isinstance(index, tuple) and index[0] == "part":
+        return ("part", eval_expr(index[1], env, widths), eval_expr(index[2], env, widths))
+    return eval_expr(index, env, widths)
+
+
+def _resolve_lvalue_key(target: LValue, env: dict, widths: dict[str, int]):
     if not target.indexes:
         return target.name
-    if len(target.indexes) == 1 and isinstance(env.get(target.name), list):
-        return (target.name, eval_expr(target.indexes[0], env, widths))
+    first = _eval_lvalue_index(target.indexes[0], env, widths)
+    if isinstance(env.get(target.name), list):
+        if len(target.indexes) == 1:
+            return ("mem", target.name, first)
+        second = _eval_lvalue_index(target.indexes[1], env, widths)
+        if isinstance(second, tuple):
+            return ("mem_part", target.name, first, second[1], second[2])
+        return ("mem_bit", target.name, first, second)
+    if len(target.indexes) == 1:
+        if isinstance(first, tuple):
+            return ("part", target.name, first[1], first[2])
+        return ("bit", target.name, first)
     raise ValueError(f"未対応の代入先です: {target!r}")
 
 
 def _assign_lvalue(env: dict, target: LValue, value: int, widths: dict[str, int]) -> None:
-    key = _resolve_lvalue(target, env, widths)
-    target_name = key[0] if isinstance(key, tuple) else key
-    value = _mask(value, widths[target_name])
-    if isinstance(key, tuple):
-        _, index = key
-        memory = env[target_name]
-        if 0 <= index < len(memory):
-            memory[index] = value
-    else:
-        env[target_name] = value
+    _apply_lvalue_key(env, _resolve_lvalue_key(target, env, widths), value, widths)
+
+
+def _insert_bits(original: int, value: int, msb: int, lsb: int) -> int:
+    width = msb - lsb + 1
+    mask = ((1 << width) - 1) << lsb
+    return (original & ~mask) | ((value & ((1 << width) - 1)) << lsb)
+
+
+def _apply_lvalue_key(env: dict, key, value: int, widths: dict[str, int]) -> None:
+    if isinstance(key, str):
+        env[key] = _mask(value, widths[key])
+        return
+    kind = key[0]
+    name = key[1]
+    if kind == "mem":
+        index = key[2]
+        if 0 <= index < len(env[name]):
+            env[name][index] = _mask(value, widths[name])
+        return
+    if kind == "bit":
+        index = key[2]
+        env[name] = _insert_bits(env.get(name, 0), value, index, index)
+        return
+    if kind == "part":
+        env[name] = _insert_bits(env.get(name, 0), value, key[2], key[3])
+        return
+    if kind == "mem_bit":
+        mem_index, bit_index = key[2], key[3]
+        if 0 <= mem_index < len(env[name]):
+            env[name][mem_index] = _insert_bits(env[name][mem_index], value, bit_index, bit_index)
+        return
+    if kind == "mem_part":
+        mem_index, msb, lsb = key[2], key[3], key[4]
+        if 0 <= mem_index < len(env[name]):
+            env[name][mem_index] = _insert_bits(env[name][mem_index], value, msb, lsb)
+        return
+    raise ValueError(f"未対応の代入先キーです: {key!r}")
 
 
 def collect_blocking_targets(stmts: list[Stmt]) -> set[str]:
