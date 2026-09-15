@@ -35,6 +35,14 @@ python -m venv .venv
 - `--vcd`: GTKWave等の波形ビューアで開けるVCD形式で出力
 - `--ascii`: 追加ツール不要のテキスト波形表を出力
 
+同梱の軽量GUIビューアで波形を開く場合:
+
+```powershell
+.venv\Scripts\python.exe -m waveform_viewer waveform.vcd
+```
+
+詳細は [waveform_viewer/README.md](waveform_viewer/README.md) を参照。
+
 刺激シナリオのスキーマ（`set`/`tick`/`expect`/`expect_all`/`table`）は
 [docs/design.md](docs/design.md)の「フェーズ5で確定した刺激シナリオスキーマ」を参照。
 サンプルは [scenarios/](scenarios) 以下。

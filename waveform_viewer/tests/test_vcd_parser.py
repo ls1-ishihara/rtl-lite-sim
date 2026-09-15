@@ -1,0 +1,48 @@
+"""VCDパーサーの単体テスト。"""
+import unittest
+from pathlib import Path
+from waveform_viewer.parser import VCDParser
+
+
+class TestVCDParser(unittest.TestCase):
+
+    def test_parse_vcd_waveform_file(self):
+        sample_path = Path(__file__).resolve().parent.parent.parent / "waveform.vcd"
+        parser = VCDParser()
+        data = parser.parse_file(sample_path)
+
+        self.assertEqual(data.timescale, "1ns")
+        self.assertEqual(len(data.signals), 4)
+
+        names = [s.name for s in data.signals]
+        self.assertIn("clk", names)
+        self.assertIn("count", names)
+        self.assertIn("enable", names)
+        self.assertIn("rst", names)
+
+        count_sig = data.get_signal_by_name("count")
+        self.assertIsNotNone(count_sig)
+        self.assertEqual(count_sig.width, 4)
+        self.assertEqual(count_sig.get_value_at(0), "0000")
+        self.assertEqual(count_sig.get_value_at(1), "0000")
+        self.assertEqual(count_sig.get_value_at(2), "0001")
+        self.assertEqual(count_sig.get_value_at(3), "0010")
+        self.assertEqual(count_sig.get_value_at(4), "0011")
+
+        # 基数フォーマット
+        self.assertEqual(count_sig.format_value("0011", "hex"), "0x3")
+        self.assertEqual(count_sig.format_value("0011", "dec"), "3")
+        self.assertEqual(count_sig.format_value("0011", "bin"), "0011")
+
+        rst_sig = data.get_signal_by_name("rst")
+        self.assertIsNotNone(rst_sig)
+        self.assertEqual(rst_sig.width, 1)
+        self.assertEqual(rst_sig.get_value_at(0), "0")
+        self.assertEqual(rst_sig.get_value_at(1), "1")
+        self.assertEqual(rst_sig.get_value_at(2), "0")
+        self.assertEqual(rst_sig.get_value_at(3), "0")
+
+
+if __name__ == "__main__":
+    unittest.main()
+

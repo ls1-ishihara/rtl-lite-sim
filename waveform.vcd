@@ -1,0 +1,25 @@
+$timescale 1ns $end
+$scope module top $end
+$var wire 1 ! clk $end
+$var wire 4 " count $end
+$var wire 1 # enable $end
+$var wire 1 $ rst $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0!
+b0000 "
+0#
+0$
+$end
+#1
+1$
+#2
+b0001 "
+1#
+0$
+#3
+b0010 "
+#4
+b0011 "
