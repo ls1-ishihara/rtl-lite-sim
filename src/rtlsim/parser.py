@@ -15,6 +15,7 @@ from .ast_nodes import (
     CaseItem,
     CaseStmt,
     Concat,
+    ForStmt,
     IfStmt,
     Instance,
     LValue,
@@ -276,13 +277,17 @@ class HdlTransformer(Transformer):
         return BlockingAssign(target=target, expr=expr)
 
     def blocking_assign_no_semicolon(self, children):
-        return None
+        target = children[0]
+        expr = children[-1]
+        return BlockingAssign(target=target, expr=expr)
 
     def for_stmt(self, children):
-        return None
+        parts = [child for child in children if not (hasattr(child, "type") and child.type == "FOR")]
+        init, cond, update, body = parts
+        return ForStmt(init=init, cond=cond, update=update, body=body)
 
     def integer_decl(self, children):
-        return None
+        return ("integer_decl", children[-1])
 
     def initial_block(self, children):
         return None
@@ -429,6 +434,8 @@ class HdlTransformer(Transformer):
                 msb, lsb = _resolve_range(range_val, parameters)
                 nets.append(NetDecl(names=[name], msb=msb, lsb=lsb))
                 assigns.append(Assign(target=name, expr=expr))
+            elif isinstance(child, tuple) and child[0] == "integer_decl":
+                nets.append(NetDecl(names=child[1], msb=31, lsb=0))
             elif isinstance(child, Assign):
                 assigns.append(child)
             elif isinstance(child, AlwaysFF):

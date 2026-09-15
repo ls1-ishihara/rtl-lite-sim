@@ -157,7 +157,15 @@ class CaseStmt:
     items: list[CaseItem]
 
 
-Stmt = NonblockingAssign | BlockingAssign | IfStmt | CaseStmt
+@dataclass
+class ForStmt:
+    init: BlockingAssign
+    cond: Expr
+    update: BlockingAssign
+    body: list["Stmt"]
+
+
+Stmt = NonblockingAssign | BlockingAssign | IfStmt | CaseStmt | ForStmt
 
 
 @dataclass

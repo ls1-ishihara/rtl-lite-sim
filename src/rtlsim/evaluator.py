@@ -9,6 +9,7 @@ from .ast_nodes import (
     CaseStmt,
     Concat,
     Expr,
+    ForStmt,
     IfStmt,
     LValue,
     NonblockingAssign,
@@ -236,6 +237,8 @@ def collect_assign_targets(stmts: list[Stmt]) -> set[str]:
         elif isinstance(stmt, CaseStmt):
             for item in stmt.items:
                 targets |= collect_assign_targets(item.stmts)
+        elif isinstance(stmt, ForStmt):
+            targets |= collect_assign_targets(stmt.body)
         else:
             raise TypeError(f"unknown statement node: {stmt!r}")
     return targets
@@ -279,6 +282,8 @@ def exec_stmts(
                     break
             if not matched and default_item is not None:
                 exec_stmts(default_item.stmts, env, widths, pending)
+        elif isinstance(stmt, ForStmt):
+            _exec_for_stmt(stmt, env, widths, lambda body: exec_stmts(body, env, widths, pending))
         else:
             raise TypeError(f"unknown statement node: {stmt!r}")
 
@@ -315,6 +320,10 @@ def collect_blocking_targets(stmts: list[Stmt]) -> set[str]:
         elif isinstance(stmt, CaseStmt):
             for item in stmt.items:
                 targets |= collect_blocking_targets(item.stmts)
+        elif isinstance(stmt, ForStmt):
+            targets.add(stmt.init.target.name)
+            targets.add(stmt.update.target.name)
+            targets |= collect_blocking_targets(stmt.body)
     return targets
 
 
@@ -342,5 +351,18 @@ def exec_comb_stmts(stmts: list[Stmt], env: dict, widths: dict[str, int]) -> Non
                     break
             if not matched and default_item is not None:
                 exec_comb_stmts(default_item.stmts, env, widths)
+        elif isinstance(stmt, ForStmt):
+            _exec_for_stmt(stmt, env, widths, lambda body: exec_comb_stmts(body, env, widths))
         else:
             raise TypeError(f"unknown statement node: {stmt!r}")
+
+
+def _exec_for_stmt(stmt: ForStmt, env: dict, widths: dict[str, int], body_runner) -> None:
+    _assign_lvalue(env, stmt.init.target, eval_expr(stmt.init.expr, env, widths), widths)
+    iterations = 0
+    while eval_expr(stmt.cond, env, widths) != 0:
+        body_runner(stmt.body)
+        _assign_lvalue(env, stmt.update.target, eval_expr(stmt.update.expr, env, widths), widths)
+        iterations += 1
+        if iterations > 100000:
+            raise RuntimeError("forループの反復回数が100000を超えました")

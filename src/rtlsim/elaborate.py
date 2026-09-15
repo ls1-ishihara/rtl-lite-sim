@@ -19,6 +19,7 @@ from .ast_nodes import (
     CaseStmt,
     Concat,
     Expr,
+    ForStmt,
     IfStmt,
     LValue,
     MemoryDecl,
@@ -102,6 +103,21 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
                 for item in stmt.items
             ]
             result.append(CaseStmt(selector=_rename_expr(stmt.selector, rename, symbols), items=items))
+        elif isinstance(stmt, ForStmt):
+            result.append(
+                ForStmt(
+                    init=BlockingAssign(
+                        target=_rename_lvalue(stmt.init.target, rename, symbols),
+                        expr=_rename_expr(stmt.init.expr, rename, symbols),
+                    ),
+                    cond=_rename_expr(stmt.cond, rename, symbols),
+                    update=BlockingAssign(
+                        target=_rename_lvalue(stmt.update.target, rename, symbols),
+                        expr=_rename_expr(stmt.update.expr, rename, symbols),
+                    ),
+                    body=_rename_stmts(stmt.body, rename, symbols),
+                )
+            )
         else:
             raise TypeError(f"unknown statement node: {stmt!r}")
     return result
