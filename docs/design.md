@@ -185,18 +185,19 @@ PicoRV32内の実モジュールを小さな到達点として順に通す。最
 - 追加で対応した構文/機能: `localparam`/`parameter`式の順序付き定数畳み込み、配列範囲式
   （例: `reg [31:0] cpuregs [0:regfile_size-1];`）、`integer`宣言、`initial`/`task`ブロックの構文上の無視、
   `for`/blocking代入の構文受理（実行意味は未実装）。
-- フル`picorv32.v`の現在の停止点: `generate if (ENABLE_FAST_MUL) begin ...`。
-  次の拡張はparameter-awareなgenerate-if pruning/elaborationを優先する。
+- 追加で対応した構文/機能: パラメータ値に基づく`generate if`/`else if`/`else`/`endgenerate`の枝選択。
+  未選択枝は通常itemへ展開しない。2値モデルとして`x/z`を含む数値リテラルは0へ縮退して解釈する。
+- フル`picorv32.v`の現在の停止点: `always @* begin ...`内の属性/組み合わせ手続きブロック。
+  次の拡張は`always @*`の構文受理とblocking代入実行モデルを優先する。
 
 ### PicoRV32フルコア対応に必要な残アイテム（優先順）
-1. パラメータ値に基づく`generate if`/`else`/`endgenerate`の展開または無効ブロック削除
-2. `always @*`/`always @(...)`を組み合わせ手続きとして実行する評価モデル
-3. blocking代入（`=`）の手続き内実行意味と、非ブロッキング代入（`<=`）との混在整理
-4. `for`ループの実行（定数回展開または手続きインタプリタ）
-5. より豊かなlvalue（部分選択への代入、メモリ要素のビット/部分選択代入）
-6. reduction演算子、符号付き演算、幅推論などSystemVerilog式意味論の拡張
-7. プリプロセッサ条件分岐（`ifdef`/`ifndef`/`else`/`endif`）の評価
-8. 大規模RTL向けの診断改善（未対応構文位置、対応候補、縮退実行時の警告出力）
+1. `always @*`/`always @(...)`を組み合わせ手続きとして実行する評価モデル
+2. blocking代入（`=`）の手続き内実行意味と、非ブロッキング代入（`<=`）との混在整理
+3. `for`ループの実行（定数回展開または手続きインタプリタ）
+4. より豊かなlvalue（部分選択への代入、メモリ要素のビット/部分選択代入）
+5. reduction演算子、符号付き演算、幅推論などSystemVerilog式意味論の拡張
+6. プリプロセッサ条件分岐（`ifdef`/`ifndef`/`else`/`endif`）の評価
+7. 大規模RTL向けの診断改善（未対応構文位置、対応候補、縮退実行時の警告出力）
 
 ## ディレクトリ構成
 

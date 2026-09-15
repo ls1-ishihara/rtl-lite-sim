@@ -27,6 +27,7 @@ range: "[" expr ":" expr "]"
         | integer_decl
         | initial_block
         | task_block
+        | generate_block
      | instance_stmt
 
 net_decl: net_kind [range] decl_name_list ";"
@@ -42,6 +43,10 @@ parameter_decl: ("parameter" | "localparam") ["integer"] [range] NAME "=" expr "
 integer_decl: INTEGER name_list ";"
 initial_block: INITIAL stmt_block
 task_block: TASK NAME ";" stmt_block ENDTASK
+generate_block: GENERATE generate_if_branch generate_elseif_branch* [generate_else_branch] ENDGENERATE
+generate_if_branch: "if" "(" expr ")" "begin" item* "end"
+generate_elseif_branch: "else" "if" "(" expr ")" "begin" item* "end"
+generate_else_branch: "else" "begin" item* "end"
 
 instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" [conn_list] ")" ";"
 
@@ -139,7 +144,7 @@ SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
 DEC_NUM: /[0-9]+/
 NUMBER: SIZED_NUM | DEC_NUM
 
-NAME: /(?!(input|output|inout|wire|reg|logic|integer|initial|for|task|endtask)\b)[A-Za-z_][A-Za-z0-9_]*/
+NAME: /(?!(input|output|inout|wire|reg|logic|integer|initial|for|task|endtask|generate|endgenerate)\b)[A-Za-z_][A-Za-z0-9_]*/
 INT: /[0-9]+/
 
 INPUT.10: "input"
@@ -153,6 +158,8 @@ INITIAL.10: "initial"
 FOR.10: "for"
 TASK.10: "task"
 ENDTASK.10: "endtask"
+GENERATE.10: "generate"
+ENDGENERATE.10: "endgenerate"
 
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//

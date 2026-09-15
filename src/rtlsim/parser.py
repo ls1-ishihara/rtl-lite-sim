@@ -286,6 +286,21 @@ class HdlTransformer(Transformer):
     def task_block(self, children):
         return None
 
+    def generate_if_branch(self, children):
+        cond = children[0]
+        return (cond, list(children[1:]))
+
+    def generate_elseif_branch(self, children):
+        cond = children[0]
+        return (cond, list(children[1:]))
+
+    def generate_else_branch(self, children):
+        return (None, list(children))
+
+    def generate_block(self, children):
+        branches = [child for child in children if isinstance(child, tuple) and len(child) == 2]
+        return ("generate", branches)
+
     def if_stmt(self, children):
         cond, then_stmts, else_stmts = children
         return IfStmt(cond=cond, then_stmts=then_stmts, else_stmts=else_stmts or [])
@@ -375,9 +390,10 @@ class HdlTransformer(Transformer):
         for param in header_params:
             parameters[param.name] = _const_eval(param.value, parameters)
         instances: list[Instance] = []
-        for child in items:
+
+        def handle_item(child):
             if child is None:
-                continue
+                return
             if isinstance(child, tuple) and child[0] == "net_decl":
                 data_range = child[1]
                 decls = child[2]
@@ -412,6 +428,16 @@ class HdlTransformer(Transformer):
                 parameters[child.name] = _const_eval(child.value, parameters)
             elif isinstance(child, Instance):
                 instances.append(child)
+
+        for child in items:
+            if isinstance(child, tuple) and child[0] == "generate":
+                for cond, branch_items in child[1]:
+                    if cond is None or _const_eval(cond, parameters) != 0:
+                        for branch_item in branch_items:
+                            handle_item(branch_item)
+                        break
+            else:
+                handle_item(child)
         return Module(
             name=str(name_tok),
             ports=ports,
