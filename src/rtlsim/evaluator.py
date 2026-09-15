@@ -12,6 +12,7 @@ from .ast_nodes import (
     Expr,
     ForStmt,
     IfStmt,
+    IndexedPartSelect,
     LValue,
     NonblockingAssign,
     Number,
@@ -20,6 +21,7 @@ from .ast_nodes import (
     Replication,
     SignalRef,
     SignedCast,
+    UnsignedCast,
     Stmt,
     Ternary,
     UnaryOp,
@@ -52,6 +54,8 @@ def collect_signal_refs(expr: Expr) -> set[str]:
         return collect_signal_refs(expr.operand)
     if isinstance(expr, SignedCast):
         return collect_signal_refs(expr.operand)
+    if isinstance(expr, UnsignedCast):
+        return collect_signal_refs(expr.operand)
     if isinstance(expr, Ternary):
         return (
             collect_signal_refs(expr.cond)
@@ -72,24 +76,28 @@ def collect_signal_refs(expr: Expr) -> set[str]:
         return collect_signal_refs(expr.base) | collect_signal_refs(expr.index)
     if isinstance(expr, PartSelect):
         return collect_signal_refs(expr.base)
+    if isinstance(expr, IndexedPartSelect):
+        return collect_signal_refs(expr.base) | collect_signal_refs(expr.index) | collect_signal_refs(expr.width)
     raise TypeError(f"unknown expression node: {expr!r}")
 
 
 def expr_width(expr: Expr, widths: dict[str, int]) -> int:
     """concat/replicationの評価に必要なビット幅を推論する（フェーズ1の簡易ルール）。"""
     if isinstance(expr, Number):
-        if expr.width is None:
-            raise ValueError("concat/replication内ではサイズ付き数値のみ使用できます")
-        return expr.width
+        return expr.width if expr.width is not None else 32
     if isinstance(expr, SignalRef):
         return widths[expr.name]
     if isinstance(expr, PartSelect):
         return expr.msb - expr.lsb + 1
+    if isinstance(expr, IndexedPartSelect):
+        return expr.width.value if isinstance(expr.width, Number) else 32
     if isinstance(expr, BitSelect):
         return 1
     if isinstance(expr, ReductionOp):
         return 1
     if isinstance(expr, SignedCast):
+        return expr_width(expr.operand, widths)
+    if isinstance(expr, UnsignedCast):
         return expr_width(expr.operand, widths)
     if isinstance(expr, UnaryOp):
         return 1 if expr.op == "!" else expr_width(expr.operand, widths)
@@ -142,6 +150,9 @@ def eval_expr(expr: Expr, env: dict, widths: dict[str, int]) -> int:
         value = _mask(eval_expr(expr.operand, env, widths), width)
         sign_bit = 1 << (width - 1)
         return value - (1 << width) if value & sign_bit else value
+    if isinstance(expr, UnsignedCast):
+        width = expr_width(expr.operand, widths)
+        return _mask(eval_expr(expr.operand, env, widths), width)
     if isinstance(expr, Ternary):
         cond = eval_expr(expr.cond, env, widths)
         branch = expr.then_expr if cond != 0 else expr.else_expr
@@ -177,6 +188,12 @@ def eval_expr(expr: Expr, env: dict, widths: dict[str, int]) -> int:
         base = eval_expr(expr.base, env, widths)
         width = expr.msb - expr.lsb + 1
         return _mask(base >> expr.lsb, width)
+    if isinstance(expr, IndexedPartSelect):
+        base = eval_expr(expr.base, env, widths)
+        index = eval_expr(expr.index, env, widths)
+        width = eval_expr(expr.width, env, widths)
+        lsb = index if expr.direction == "+:" else index - width + 1
+        return _mask(base >> lsb, width)
     raise TypeError(f"unknown expression node: {expr!r}")
 
 
@@ -200,6 +217,8 @@ def _eval_binop(op: str, left: int, right: int) -> int:
     if op == "<<":
         return left << right
     if op == ">>":
+        return left >> right
+    if op == ">>>":
         return left >> right
     if op == "&&":
         return 1 if (left != 0 and right != 0) else 0
@@ -324,6 +343,12 @@ def exec_stmts(
 def _eval_lvalue_index(index, env: dict, widths: dict[str, int]):
     if isinstance(index, tuple) and index[0] == "part":
         return ("part", eval_expr(index[1], env, widths), eval_expr(index[2], env, widths))
+    if isinstance(index, tuple) and index[0] == "indexed_part":
+        base = eval_expr(index[1], env, widths)
+        width = eval_expr(index[2], env, widths)
+        msb = base + width - 1 if index[3] == "+:" else base
+        lsb = base if index[3] == "+:" else base - width + 1
+        return ("part", msb, lsb)
     return eval_expr(index, env, widths)
 
 

@@ -193,13 +193,17 @@ PicoRV32内の実モジュールを小さな到達点として順に通す。最
   左辺lvalueはスカラ/メモリ要素へのbit-select/part-select代入をサポートする。
 - 追加で対応した構文/機能: reduction演算子`|expr`/`&expr`/`^expr`を結果1bitの単項演算として扱う。
 - 追加で対応した構文/機能: 連結左辺代入（concat lvalue）と`$signed(expr)`の符号拡張キャスト。
-- フル`picorv32.v`の現在の停止点: `` `ifdef``/`` `ifndef``等の条件付きプリプロセッサを行無視している副作用で、
-  無効化されるべきブロック断片が残る。次の拡張は簡易プリプロセッサで条件分岐を評価する。
+- 追加で対応した構文/機能: `` `ifdef``/`` `ifndef``/`` `else``/`` `endif``の簡易条件評価、
+  `FORMAL_KEEP`のような空マクロ付き宣言の保持、`` `assert(...)``相当のマクロ呼び出しのno-op化、
+  サイズなしbased literal（例: `'bx`）、`$unsigned(expr)`、算術右シフト`>>>`、indexed part-select（`base +: width`/`base -: width`）。
+- フル`picorv32.v`はreset smokeシナリオでPASSEDし、VCD/ASCII波形取得まで成功。
+  現段階は「構文到達＋最小挙動確認」であり、命令実行・メモリ応答を含む本格的なCPU挙動検証は次段階。
 
 ### PicoRV32フルコア対応に必要な残アイテム（優先順）
-1. プリプロセッサ条件分岐（`ifdef`/`ifndef`/`else`/`endif`）の評価
-2. 符号付き演算、幅推論などSystemVerilog式意味論のさらなる拡張
-3. 大規模RTL向けの診断改善（未対応構文位置、対応候補、縮退実行時の警告出力）
+1. PicoRV32公式`testbench_ez.v`相当のメモリ応答シナリオを作り、命令フェッチ/ロード/ストア波形を確認する
+2. Icarus/Verilatorが利用可能になった時点でゴールデン比較を行う
+3. 符号付き演算、幅推論などSystemVerilog式意味論のさらなる拡張
+4. 大規模RTL向けの診断改善（未対応構文位置、対応候補、縮退実行時の警告出力）
 
 ## ディレクトリ構成
 

@@ -4,8 +4,8 @@
   "rtl": "third_party/picorv32/picorv32.v",
   "target_module": "picorv32",
   "scenario": "rtl_lite_sim/external_cases/picorv32/picorv32_reset_smoke.json",
-  "status": "partial_progress",
-  "summary": "PicoRV32フルコアは未対応構文が残るため未実行。ただしPicoRV32内の実モジュールpicorv32_regsを抽出したケースは、rtl_lite_simでシミュレーション実行・VCD/ASCII波形取得まで成功。",
+  "status": "full_core_reset_smoke_passed",
+  "summary": "PicoRV32フルコアをrtl_lite_simでパース・ロードし、reset smokeシナリオのシミュレーション実行・VCD/ASCII波形取得まで成功。抽出モジュールpicorv32_regsも継続してPASSED。",
   "working_subset": {
     "module": "picorv32_regs",
     "source": "rtl_lite_sim/external_cases/picorv32/picorv32_regs_only.v",
@@ -14,6 +14,17 @@
     "ascii": "rtl_lite_sim/external_cases/picorv32/picorv32_regs_basic.txt",
     "result": "PASSED",
     "signals_seen_by_waveform_viewer": ["clk", "raddr1", "raddr2", "rdata1", "rdata2", "waddr", "wdata", "wen"]
+  },
+  "full_core_smoke": {
+    "rtl": "third_party/picorv32/picorv32.v",
+    "scenario": "rtl_lite_sim/external_cases/picorv32/picorv32_reset_smoke.json",
+    "vcd": "rtl_lite_sim/external_cases/picorv32/picorv32_reset_smoke.vcd",
+    "ascii": "rtl_lite_sim/external_cases/picorv32/picorv32_reset_smoke.txt",
+    "result": "PASSED",
+    "checks": [
+      "cycle=4 trap == 0 during reset",
+      "cycle=12 mem_valid == 1 after reset release"
+    ]
   },
   "top_ports_analyzed": {
     "inputs": {
@@ -48,16 +59,10 @@
       "trace_data": 36
     }
   },
-  "current_full_core_parse_error_observed": {
-    "file": "third_party/picorv32/picorv32.v",
-    "line": 563,
-    "column": 2,
-    "reason": "conditional preprocessor blocks are not evaluated yet; inactive formal/debug code leaves unmatched statements after directive-line stripping"
-  },
+  "current_full_core_parse_error_observed": null,
   "major_unsupported_constructs_observed": [
     "non-trivial preprocessor conditionals: `ifdef, `ifndef, `else, `endif (plain directive lines are currently ignored, but conditional inclusion is not evaluated)",
-    "conditional preprocessor evaluation: `ifdef, `ifndef, `else, `endif",
-    "integer declarations and for loops",
+    "full instruction/memory behavioral validation beyond reset smoke",
     "function/task style helper logic",
     "generate/preprocessor controlled optional logic",
     "reduction operators and more complete SystemVerilog expression semantics"
@@ -70,6 +75,6 @@
   },
   "recommended_next_steps": [
     "Short path for actual PicoRV32 waveform: install Icarus Verilog or Verilator outside the model session, then run a generated testbench/VCD flow using third_party/picorv32/testbench_ez.v style stimulus.",
-    "Long path for rtl_lite_sim: next add conditional preprocessor evaluation, then richer expression semantics, function-like helper support, and larger always block coverage before attempting full picorv32.v simulation."
+    "Next path for rtl_lite_sim: strengthen behavioral validation with a memory-response scenario based on testbench_ez.v, then compare against Icarus/Verilator when available. Continue improving expression width/sign semantics as mismatches are found."
   ]
 }

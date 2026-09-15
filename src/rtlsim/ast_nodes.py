@@ -42,6 +42,11 @@ class SignedCast:
 
 
 @dataclass
+class UnsignedCast:
+    operand: "Expr"
+
+
+@dataclass
 class Ternary:
     cond: "Expr"
     then_expr: "Expr"
@@ -72,7 +77,15 @@ class PartSelect:
     lsb: int
 
 
-Expr = Number | SignalRef | BinOp | UnaryOp | ReductionOp | SignedCast | Ternary | Concat | Replication | BitSelect | PartSelect
+@dataclass
+class IndexedPartSelect:
+    base: "Expr"
+    index: "Expr"
+    width: "Expr"
+    direction: str  # "+:" | "-:"
+
+
+Expr = Number | SignalRef | BinOp | UnaryOp | ReductionOp | SignedCast | UnsignedCast | Ternary | Concat | Replication | BitSelect | PartSelect | IndexedPartSelect
 
 
 @dataclass

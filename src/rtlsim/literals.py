@@ -17,7 +17,7 @@ def parse_number_literal(text: str) -> tuple[int, int | None]:
         digits = "".join("0" if ch.lower() in {"x", "z"} else ch for ch in digits)
         if base_char not in _BASE_MAP:
             raise ValueError(f"未知の基数指定です: {text}")
-        return int(digits, _BASE_MAP[base_char]), int(size_str)
+        return int(digits, _BASE_MAP[base_char]), int(size_str) if size_str else None
     lowered = text.lower()
     if lowered.startswith("0x"):
         return int(text, 16), None

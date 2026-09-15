@@ -22,6 +22,7 @@ from .ast_nodes import (
     Expr,
     ForStmt,
     IfStmt,
+    IndexedPartSelect,
     LValue,
     MemoryDecl,
     Module,
@@ -33,6 +34,7 @@ from .ast_nodes import (
     Replication,
     SignalRef,
     SignedCast,
+    UnsignedCast,
     Stmt,
     Ternary,
     UnaryOp,
@@ -61,6 +63,8 @@ def _rename_expr(expr: Expr, rename, symbols: set[str]) -> Expr:
         return ReductionOp(op=expr.op, operand=_rename_expr(expr.operand, rename, symbols))
     if isinstance(expr, SignedCast):
         return SignedCast(operand=_rename_expr(expr.operand, rename, symbols))
+    if isinstance(expr, UnsignedCast):
+        return UnsignedCast(operand=_rename_expr(expr.operand, rename, symbols))
     if isinstance(expr, Ternary):
         return Ternary(
             cond=_rename_expr(expr.cond, rename, symbols),
@@ -81,6 +85,13 @@ def _rename_expr(expr: Expr, rename, symbols: set[str]) -> Expr:
         )
     if isinstance(expr, PartSelect):
         return PartSelect(base=_rename_expr(expr.base, rename, symbols), msb=expr.msb, lsb=expr.lsb)
+    if isinstance(expr, IndexedPartSelect):
+        return IndexedPartSelect(
+            base=_rename_expr(expr.base, rename, symbols),
+            index=_rename_expr(expr.index, rename, symbols),
+            width=_rename_expr(expr.width, rename, symbols),
+            direction=expr.direction,
+        )
     raise TypeError(f"unknown expression node: {expr!r}")
 
 
@@ -138,6 +149,8 @@ def _rename_lvalue(target: LValue, rename, symbols: set[str]) -> LValue:
     for index in target.indexes:
         if isinstance(index, tuple) and index[0] == "part":
             indexes.append(("part", _rename_expr(index[1], rename, symbols), _rename_expr(index[2], rename, symbols)))
+        elif isinstance(index, tuple) and index[0] == "indexed_part":
+            indexes.append(("indexed_part", _rename_expr(index[1], rename, symbols), _rename_expr(index[2], rename, symbols), index[3]))
         else:
             indexes.append(_rename_expr(index, rename, symbols))
     return LValue(name=name, indexes=indexes)

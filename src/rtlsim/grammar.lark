@@ -52,7 +52,7 @@ generate_else_branch: "else" "begin" item* "end"
 instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" [conn_list] ")" ";"
 
 param_override_list: param_override ("," param_override)*
-param_override: "." NAME "(" INT ")"
+param_override: "." NAME "(" expr ")"
 
 conn_list: conn ("," conn)*
 conn: "." NAME "(" conn_value ")"
@@ -71,13 +71,15 @@ stmt_block: "begin" stmt* "end"
         | blocking_assign
         | for_stmt
      | if_stmt
-     | case_stmt
+        | case_stmt
 
 ?lvalue: simple_lvalue
         | "{" lvalue ("," lvalue)* "}" -> concat_lvalue
 simple_lvalue: NAME lvalue_index*
 lvalue_index: "[" expr "]" -> lvalue_bit_index
             | "[" expr ":" expr "]" -> lvalue_part_index
+            | "[" expr OP_IPART_PLUS expr "]" -> lvalue_indexed_part_plus
+            | "[" expr OP_IPART_MINUS expr "]" -> lvalue_indexed_part_minus
 
 nonblocking_assign: lvalue "<=" expr ";"
 blocking_assign: lvalue "=" expr ";"
@@ -103,7 +105,7 @@ case_labels: expr ("," expr)*
 ?bit_and: equality (OP_BAND equality)*
 ?equality: relational ((OP_EQ | OP_NEQ) relational)*
 ?relational: shift ((OP_LT | OP_LE | OP_GT | OP_GE) shift)*
-?shift: additive ((OP_SHL | OP_SHR) additive)*
+?shift: additive ((OP_SHL | OP_ASHR | OP_SHR) additive)*
 ?additive: multiplicative ((OP_PLUS | OP_MINUS) multiplicative)*
 ?multiplicative: unary ((OP_MUL | OP_DIV | OP_MOD) unary)*
 
@@ -118,10 +120,14 @@ case_labels: expr ("," expr)*
 ?postfix: primary
         | postfix "[" expr "]" -> bit_select
         | postfix "[" expr ":" expr "]" -> part_select
+        | postfix "[" expr OP_IPART_PLUS expr "]" -> indexed_part_select_plus
+        | postfix "[" expr OP_IPART_MINUS expr "]" -> indexed_part_select_minus
 
 ?primary: NUMBER -> number
+        | STRING -> string_literal
         | NAME -> signal_ref
         | SIGNED "(" expr ")" -> signed_cast
+        | UNSIGNED "(" expr ")" -> unsigned_cast
         | "(" expr ")"
         | concat
         | replication
@@ -141,9 +147,12 @@ OP_GE: ">="
 OP_LT: "<"
 OP_GT: ">"
 OP_SHL: "<<"
+OP_ASHR: ">>>"
 OP_SHR: ">>"
 OP_PLUS: "+"
+OP_IPART_PLUS: "+:"
 OP_MINUS: "-"
+OP_IPART_MINUS: "-:"
 OP_MUL: "*"
 OP_DIV: "/"
 OP_MOD: "%"
@@ -151,26 +160,29 @@ OP_BNOT: "~"
 OP_LNOT: "!"
 
 SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
+UNSIZED_BASED_NUM: /'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
 DEC_NUM: /[0-9]+/
-NUMBER: SIZED_NUM | DEC_NUM
+NUMBER: SIZED_NUM | UNSIZED_BASED_NUM | DEC_NUM
+STRING: /"([^"\\]|\\.)*"/
 
 NAME: /(?!(input|output|inout|wire|reg|logic|integer|initial|for|task|endtask|generate|endgenerate)\b)[A-Za-z_][A-Za-z0-9_]*/
 INT: /[0-9]+/
 
-INPUT.10: "input"
-OUTPUT.10: "output"
-INOUT.10: "inout"
-WIRE.10: "wire"
-REG.10: "reg"
-LOGIC.10: "logic"
-INTEGER.10: "integer"
-INITIAL.10: "initial"
-FOR.10: "for"
-TASK.10: "task"
-ENDTASK.10: "endtask"
-GENERATE.10: "generate"
-ENDGENERATE.10: "endgenerate"
+INPUT.10: /input\b/
+OUTPUT.10: /output\b/
+INOUT.10: /inout\b/
+WIRE.10: /wire\b/
+REG.10: /reg\b/
+LOGIC.10: /logic\b/
+INTEGER.10: /integer\b/
+INITIAL.10: /initial\b/
+FOR.10: /for\b/
+TASK.10: /task\b/
+ENDTASK.10: /endtask\b/
+GENERATE.10: /generate\b/
+ENDGENERATE.10: /endgenerate\b/
 SIGNED.10: "$signed"
+UNSIGNED.10: "$unsigned"
 
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//

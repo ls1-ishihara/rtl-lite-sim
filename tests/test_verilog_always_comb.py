@@ -142,6 +142,26 @@ def test_concat_lvalue_nonblocking_assignment():
     assert sim.get("y") == 0xA5
 
 
+def test_indexed_part_select_expr_and_lvalue_assignment():
+    source = """
+    module indexed_part (
+        input [7:0] a,
+        output [7:0] y
+    );
+        reg [7:0] q;
+        always @* begin
+            q = 0;
+            q[2 +: 3] = a[1 +: 3];
+            y = q;
+        end
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source)
+    sim.set("a", 0b00001110)
+    assert sim.eval()["y"] == 0b00011100
+
+
 def test_reduction_operators():
     source = """
     module reductions (
@@ -185,6 +205,23 @@ def test_signed_cast_sign_extends_into_part_assignment():
     assert sim.eval()["out"] == 0b111111100001
 
 
+def test_conditional_preprocessor_prunes_inactive_blocks():
+    source = """
+    module pp_select (
+        output y
+    );
+    `ifdef DEBUG
+        assign y = missing_signal;
+    `else
+        assign y = 1;
+    `endif
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source)
+    assert sim.eval()["y"] == 1
+
+
 def test_picorv32_parse_progresses_past_generate_to_always_star():
     source = (pathlib.Path(__file__).resolve().parents[2] / "third_party" / "picorv32" / "picorv32.v").read_text(
         encoding="utf-8", errors="ignore"
@@ -204,7 +241,9 @@ if __name__ == "__main__":
     test_scalar_part_select_lvalue_assignment()
     test_memory_part_select_lvalue_assignment()
     test_concat_lvalue_nonblocking_assignment()
+    test_indexed_part_select_expr_and_lvalue_assignment()
     test_reduction_operators()
     test_signed_cast_sign_extends_into_part_assignment()
+    test_conditional_preprocessor_prunes_inactive_blocks()
     test_picorv32_parse_progresses_past_generate_to_always_star()
     print("All Verilog always-comb tests passed.")

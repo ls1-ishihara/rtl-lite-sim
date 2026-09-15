@@ -35,6 +35,19 @@ def test_picorv32_regs_waveform_exports():
     assert "572662306" in ascii_waveform
 
 
+def test_full_picorv32_reset_smoke_when_third_party_repo_exists():
+    rtl_path = ROOT_DIR.parent / "third_party" / "picorv32" / "picorv32.v"
+    if not rtl_path.exists():
+        return
+    result = run_scenario_file(
+        rtl_path,
+        CASE_DIR / "picorv32_reset_smoke.json",
+    )
+    assert result.passed is True, result.checks
+    assert result.simulator.get("trap") == 0
+    assert result.simulator.get("mem_valid") == 1
+
+
 def test_parameter_dependent_memory_range_is_resolved():
     source = """
     module param_mem (
@@ -82,6 +95,7 @@ def test_x_z_literals_are_mapped_to_zero_in_two_value_model():
 if __name__ == "__main__":
     test_picorv32_regs_basic_scenario_passes()
     test_picorv32_regs_waveform_exports()
+    test_full_picorv32_reset_smoke_when_third_party_repo_exists()
     test_parameter_dependent_memory_range_is_resolved()
     test_generate_if_selects_parameter_enabled_branch()
     test_x_z_literals_are_mapped_to_zero_in_two_value_model()

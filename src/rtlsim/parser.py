@@ -18,6 +18,7 @@ from .ast_nodes import (
     ConcatLValue,
     ForStmt,
     IfStmt,
+    IndexedPartSelect,
     Instance,
     LValue,
     MemoryDecl,
@@ -33,12 +34,58 @@ from .ast_nodes import (
     Replication,
     SignalRef,
     SignedCast,
+    UnsignedCast,
     Ternary,
     UnaryOp,
 )
 from .literals import parse_number_literal
 
 _GRAMMAR_PATH = Path(__file__).parent / "grammar.lark"
+
+
+def preprocess_source(source: str, defines: set[str] | None = None) -> str:
+    """Verilogの条件付きプリプロセッサを最小限評価し、非アクティブ行を空行にする。"""
+    active_defines = set(defines or set())
+    stack: list[tuple[bool, bool]] = []
+    active = True
+    output: list[str] = []
+
+    for line in source.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("`define"):
+            parts = stripped.split()
+            if active and len(parts) >= 2:
+                active_defines.add(parts[1].split("(", 1)[0])
+            output.append("")
+        elif stripped.startswith("`ifdef"):
+            name = stripped.split()[1]
+            cond = name in active_defines
+            stack.append((active, cond))
+            active = active and cond
+            output.append("")
+        elif stripped.startswith("`ifndef"):
+            name = stripped.split()[1]
+            cond = name not in active_defines
+            stack.append((active, cond))
+            active = active and cond
+            output.append("")
+        elif stripped.startswith("`else"):
+            parent_active, previous_cond = stack[-1]
+            active = parent_active and not previous_cond
+            stack[-1] = (parent_active, not previous_cond)
+            output.append("")
+        elif stripped.startswith("`endif"):
+            parent_active, _ = stack.pop()
+            active = parent_active
+            output.append("")
+        elif stripped.startswith("`FORMAL_KEEP"):
+            output.append(line.replace("`FORMAL_KEEP", "", 1) if active else "")
+        elif stripped.startswith("`"):
+            output.append("if (1) begin end" if active and "(" in stripped else "")
+        else:
+            output.append(line if active else "")
+
+    return "\n".join(output) + ("\n" if source.endswith("\n") else "")
 
 
 def _fold_binop(self, children):
@@ -84,6 +131,8 @@ def _const_eval(expr, constants: dict[str, int]) -> int:
             return left << right
         if expr.op == ">>":
             return left >> right
+        if expr.op == ">>>":
+            return left >> right
         if expr.op == "==":
             return 1 if left == right else 0
         if expr.op == "!=":
@@ -113,6 +162,8 @@ def _const_eval(expr, constants: dict[str, int]) -> int:
         if expr.op == "^":
             return value.bit_count() & 1
     if isinstance(expr, SignedCast):
+        return _const_eval(expr.operand, constants)
+    if isinstance(expr, UnsignedCast):
         return _const_eval(expr.operand, constants)
     if isinstance(expr, Ternary):
         return _const_eval(expr.then_expr if _const_eval(expr.cond, constants) != 0 else expr.else_expr, constants)
@@ -171,11 +222,21 @@ class HdlTransformer(Transformer):
         value, width = parse_number_literal(str(children[0]))
         return Number(value=value, width=width)
 
+    def string_literal(self, children):
+        text = str(children[0])[1:-1]
+        value = 0
+        for byte in text.encode("ascii", errors="ignore"):
+            value = (value << 8) | byte
+        return Number(value=value, width=max(8 * len(text), 1))
+
     def signal_ref(self, children):
         return SignalRef(name=str(children[0]))
 
     def signed_cast(self, children):
         return SignedCast(operand=children[1])
+
+    def unsigned_cast(self, children):
+        return UnsignedCast(operand=children[1])
 
     def concat(self, children):
         return Concat(parts=list(children))
@@ -192,6 +253,14 @@ class HdlTransformer(Transformer):
         if not isinstance(msb_expr, Number) or not isinstance(lsb_expr, Number):
             raise ValueError("part-select([msb:lsb])は定数リテラルのみサポートします")
         return PartSelect(base=base, msb=msb_expr.value, lsb=lsb_expr.value)
+
+    def indexed_part_select_plus(self, children):
+        base, index, _, width = children
+        return IndexedPartSelect(base=base, index=index, width=width, direction="+:")
+
+    def indexed_part_select_minus(self, children):
+        base, index, _, width = children
+        return IndexedPartSelect(base=base, index=index, width=width, direction="-:")
 
     # ---- 宣言 ----
     def input_dir(self, children):
@@ -286,7 +355,7 @@ class HdlTransformer(Transformer):
         return "negedge"
 
     def stmt_block(self, children):
-        return list(children)
+        return [child for child in children if child is not None]
 
     def simple_lvalue(self, children):
         return LValue(name=str(children[0]), indexes=list(children[1:]))
@@ -300,6 +369,14 @@ class HdlTransformer(Transformer):
     def lvalue_part_index(self, children):
         msb_expr, lsb_expr = children
         return ("part", msb_expr, lsb_expr)
+
+    def lvalue_indexed_part_plus(self, children):
+        index, _, width = children
+        return ("indexed_part", index, width, "+:")
+
+    def lvalue_indexed_part_minus(self, children):
+        index, _, width = children
+        return ("indexed_part", index, width, "-:")
 
     def nonblocking_assign(self, children):
         target = children[0]
@@ -399,8 +476,8 @@ class HdlTransformer(Transformer):
         return dict(children)
 
     def param_override(self, children):
-        name_tok, value_tok = children
-        return (str(name_tok), int(value_tok))
+        name_tok, expr = children
+        return (str(name_tok), expr)
 
     def param_override_list(self, children):
         return dict(children)
@@ -480,6 +557,9 @@ class HdlTransformer(Transformer):
             elif isinstance(child, ParamDecl):
                 parameters[child.name] = _const_eval(child.value, parameters)
             elif isinstance(child, Instance):
+                child.param_overrides = {
+                    name: _const_eval(expr, parameters) for name, expr in child.param_overrides.items()
+                }
                 instances.append(child)
 
         for child in items:
@@ -512,7 +592,7 @@ _parser = Lark(_GRAMMAR_PATH.read_text(encoding="utf-8"), parser="lalr")
 
 def parse_source(source: str) -> dict[str, Module]:
     """ソース内の全モジュール定義をパースし、モジュール名->Moduleの辞書を返す。"""
-    tree = _parser.parse(source)
+    tree = _parser.parse(preprocess_source(source))
     return HdlTransformer().transform(tree)
 
 

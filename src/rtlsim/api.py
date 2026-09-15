@@ -150,7 +150,11 @@ class Simulator:
         return {name: value for name, value in state.items() if isinstance(value, int)}
 
     def _eval_base_env(self) -> dict:
-        return {**self._inputs, **self._regs, **self._memories}
+        env = {name: 0 for name in self._widths if name not in self._memory_widths}
+        env.update(self._inputs)
+        env.update(self._regs)
+        env.update(self._memories)
+        return env
 
     def _eval_combinational(self) -> dict:
         env = evaluate_combinational(
@@ -158,6 +162,7 @@ class Simulator:
         )
         for block in self._always_comb_blocks:
             exec_comb_stmts(block.body, env, self._widths)
+        env = evaluate_combinational(self._assign_map, self._order, self._widths, env)
         return env
 
     def _record_waveform(self) -> None:
