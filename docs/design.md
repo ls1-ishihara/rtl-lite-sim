@@ -234,3 +234,5 @@ rtl_lite_sim/
 - ビット幅の型伝播ルール（SystemVerilog準拠 vs 簡略ルール）
 - 未対応構文に遭遇した場合の挙動（エラー停止 or 警告して無視）
 - 波形JSONのスキーマの最終形（フェーズ4で確定）
+- RTL種別をCPU/データパス/制御系などへ分類し、推奨シナリオを選ぶ`classify`機能の開発方針は
+  `docs/classify_roadmap.md` に分離して管理する。
