@@ -50,14 +50,13 @@
   },
   "current_full_core_parse_error_observed": {
     "file": "third_party/picorv32/picorv32.v",
-    "line": 325,
-    "column": 10,
-    "reason": "always @* combinational procedural blocks and attributes are not supported yet"
+    "line": 328,
+    "column": 20,
+    "reason": "reduction operators are not supported yet: |{...}"
   },
   "major_unsupported_constructs_observed": [
     "non-trivial preprocessor conditionals: `ifdef, `ifndef, `else, `endif (plain directive lines are currently ignored, but conditional inclusion is not evaluated)",
-    "Verilog always @* and larger procedural blocks",
-    "blocking assignments inside combinational/procedural logic",
+    "reduction operators such as |{...}",
     "integer declarations and for loops",
     "function/task style helper logic",
     "generate/preprocessor controlled optional logic",
@@ -71,6 +70,6 @@
   },
   "recommended_next_steps": [
     "Short path for actual PicoRV32 waveform: install Icarus Verilog or Verilator outside the model session, then run a generated testbench/VCD flow using third_party/picorv32/testbench_ez.v style stimulus.",
-    "Long path for rtl_lite_sim: next add always @* + blocking assignment execution, loops, richer lvalues, function-like helper support, preprocessor conditional evaluation, and a larger expression evaluator before attempting full picorv32.v simulation."
+    "Long path for rtl_lite_sim: next add reduction operators, loops, richer lvalues, function-like helper support, preprocessor conditional evaluation, and a larger expression evaluator before attempting full picorv32.v simulation."
   ]
 }

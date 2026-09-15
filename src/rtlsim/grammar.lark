@@ -23,6 +23,7 @@ range: "[" expr ":" expr "]"
         | net_assign_decl
      | assign_stmt
      | always_ff_block
+        | always_comb_block
      | parameter_decl
         | integer_decl
         | initial_block
@@ -59,6 +60,7 @@ conn: "." NAME "(" conn_value ")"
            | INT -> conn_const
 
 always_ff_block: ("always_ff" | "always") "@" "(" edge NAME ")" stmt_block
+always_comb_block: ("always_comb" | "always" "@" "*") stmt_block
 edge: "posedge" -> posedge
     | "negedge" -> negedge
 
@@ -164,9 +166,11 @@ ENDGENERATE.10: "endgenerate"
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//
 PREPROC_LINE: /`[^\n]*/
+ATTRIBUTE: /\(\*(.|\n)*?\*\)/
 
 %import common.WS
 %ignore WS
 %ignore COMMENT_LINE
 %ignore COMMENT_BLOCK
 %ignore PREPROC_LINE
+%ignore ATTRIBUTE

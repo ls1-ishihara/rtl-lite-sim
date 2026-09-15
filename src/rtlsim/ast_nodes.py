@@ -133,6 +133,12 @@ class NonblockingAssign:
 
 
 @dataclass
+class BlockingAssign:
+    target: LValue
+    expr: Expr
+
+
+@dataclass
 class IfStmt:
     cond: Expr
     then_stmts: list["Stmt"]
@@ -151,13 +157,18 @@ class CaseStmt:
     items: list[CaseItem]
 
 
-Stmt = NonblockingAssign | IfStmt | CaseStmt
+Stmt = NonblockingAssign | BlockingAssign | IfStmt | CaseStmt
 
 
 @dataclass
 class AlwaysFF:
     clock_signal: str
     clock_edge: str  # "posedge" | "negedge"
+    body: list[Stmt]
+
+
+@dataclass
+class AlwaysComb:
     body: list[Stmt]
 
 
@@ -183,5 +194,6 @@ class Module:
     memories: list[MemoryDecl] = field(default_factory=list)
     assigns: list[Assign] = field(default_factory=list)
     always_blocks: list[AlwaysFF] = field(default_factory=list)
+    always_comb_blocks: list[AlwaysComb] = field(default_factory=list)
     parameters: dict[str, int] = field(default_factory=dict)
     instances: list[Instance] = field(default_factory=list)

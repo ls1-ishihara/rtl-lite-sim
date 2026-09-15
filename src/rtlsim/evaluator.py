@@ -5,6 +5,7 @@ from .ast_nodes import (
     Assign,
     BinOp,
     BitSelect,
+    BlockingAssign,
     CaseStmt,
     Concat,
     Expr,
@@ -227,7 +228,7 @@ def collect_assign_targets(stmts: list[Stmt]) -> set[str]:
     """always_ffブロック内でノンブロッキング代入される信号名を再帰的に収集する。"""
     targets: set[str] = set()
     for stmt in stmts:
-        if isinstance(stmt, NonblockingAssign):
+        if isinstance(stmt, NonblockingAssign | BlockingAssign):
             targets.add(stmt.target.name)
         elif isinstance(stmt, IfStmt):
             targets |= collect_assign_targets(stmt.then_stmts)
@@ -257,6 +258,9 @@ def exec_stmts(
             key = _resolve_lvalue(stmt.target, env, widths)
             target_name = key[0] if isinstance(key, tuple) else key
             pending[key] = _mask(value, widths[target_name])
+        elif isinstance(stmt, BlockingAssign):
+            value = eval_expr(stmt.expr, env, widths)
+            _assign_lvalue(env, stmt.target, value, widths)
         elif isinstance(stmt, IfStmt):
             cond = eval_expr(stmt.cond, env, widths)
             branch = stmt.then_stmts if cond != 0 else stmt.else_stmts
@@ -285,3 +289,58 @@ def _resolve_lvalue(target: LValue, env: dict, widths: dict[str, int]):
     if len(target.indexes) == 1 and isinstance(env.get(target.name), list):
         return (target.name, eval_expr(target.indexes[0], env, widths))
     raise ValueError(f"未対応の代入先です: {target!r}")
+
+
+def _assign_lvalue(env: dict, target: LValue, value: int, widths: dict[str, int]) -> None:
+    key = _resolve_lvalue(target, env, widths)
+    target_name = key[0] if isinstance(key, tuple) else key
+    value = _mask(value, widths[target_name])
+    if isinstance(key, tuple):
+        _, index = key
+        memory = env[target_name]
+        if 0 <= index < len(memory):
+            memory[index] = value
+    else:
+        env[target_name] = value
+
+
+def collect_blocking_targets(stmts: list[Stmt]) -> set[str]:
+    targets: set[str] = set()
+    for stmt in stmts:
+        if isinstance(stmt, BlockingAssign):
+            targets.add(stmt.target.name)
+        elif isinstance(stmt, IfStmt):
+            targets |= collect_blocking_targets(stmt.then_stmts)
+            targets |= collect_blocking_targets(stmt.else_stmts)
+        elif isinstance(stmt, CaseStmt):
+            for item in stmt.items:
+                targets |= collect_blocking_targets(item.stmts)
+    return targets
+
+
+def exec_comb_stmts(stmts: list[Stmt], env: dict, widths: dict[str, int]) -> None:
+    for stmt in stmts:
+        if isinstance(stmt, BlockingAssign):
+            value = eval_expr(stmt.expr, env, widths)
+            _assign_lvalue(env, stmt.target, value, widths)
+        elif isinstance(stmt, NonblockingAssign):
+            raise ValueError("always_comb/always @*内の非ブロッキング代入は未対応です")
+        elif isinstance(stmt, IfStmt):
+            branch = stmt.then_stmts if eval_expr(stmt.cond, env, widths) != 0 else stmt.else_stmts
+            exec_comb_stmts(branch, env, widths)
+        elif isinstance(stmt, CaseStmt):
+            selector = eval_expr(stmt.selector, env, widths)
+            default_item = None
+            matched = False
+            for item in stmt.items:
+                if item.values is None:
+                    default_item = item
+                    continue
+                if any(eval_expr(v, env, widths) == selector for v in item.values):
+                    exec_comb_stmts(item.stmts, env, widths)
+                    matched = True
+                    break
+            if not matched and default_item is not None:
+                exec_comb_stmts(default_item.stmts, env, widths)
+        else:
+            raise TypeError(f"unknown statement node: {stmt!r}")

@@ -7,7 +7,9 @@ from lark import Lark, Transformer
 
 from .ast_nodes import (
     Assign,
+    AlwaysComb,
     AlwaysFF,
+    BlockingAssign,
     BinOp,
     BitSelect,
     CaseItem,
@@ -269,7 +271,9 @@ class HdlTransformer(Transformer):
         return NonblockingAssign(target=target, expr=expr)
 
     def blocking_assign(self, children):
-        return None
+        target = children[0]
+        expr = children[-1]
+        return BlockingAssign(target=target, expr=expr)
 
     def blocking_assign_no_semicolon(self, children):
         return None
@@ -319,6 +323,10 @@ class HdlTransformer(Transformer):
     def always_ff_block(self, children):
         edge, clk_tok, body = children
         return AlwaysFF(clock_signal=str(clk_tok), clock_edge=edge, body=body)
+
+    def always_comb_block(self, children):
+        body = children[-1]
+        return AlwaysComb(body=body)
 
     # ---- パラメータ/インスタンス ----
     def header_param(self, children):
@@ -386,6 +394,7 @@ class HdlTransformer(Transformer):
         memories: list[MemoryDecl] = []
         assigns: list[Assign] = []
         always_blocks: list[AlwaysFF] = []
+        always_comb_blocks: list[AlwaysComb] = []
         parameters: dict[str, int] = {}
         for param in header_params:
             parameters[param.name] = _const_eval(param.value, parameters)
@@ -424,6 +433,8 @@ class HdlTransformer(Transformer):
                 assigns.append(child)
             elif isinstance(child, AlwaysFF):
                 always_blocks.append(child)
+            elif isinstance(child, AlwaysComb):
+                always_comb_blocks.append(child)
             elif isinstance(child, ParamDecl):
                 parameters[child.name] = _const_eval(child.value, parameters)
             elif isinstance(child, Instance):
@@ -445,6 +456,7 @@ class HdlTransformer(Transformer):
             memories=memories,
             assigns=assigns,
             always_blocks=always_blocks,
+            always_comb_blocks=always_comb_blocks,
             parameters=parameters,
             instances=instances,
         )

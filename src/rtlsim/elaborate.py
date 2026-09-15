@@ -10,9 +10,11 @@ from __future__ import annotations
 
 from .ast_nodes import (
     Assign,
+    AlwaysComb,
     AlwaysFF,
     BinOp,
     BitSelect,
+    BlockingAssign,
     CaseItem,
     CaseStmt,
     Concat,
@@ -80,6 +82,9 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
         if isinstance(stmt, NonblockingAssign):
             target = _rename_lvalue(stmt.target, rename, symbols)
             result.append(NonblockingAssign(target=target, expr=_rename_expr(stmt.expr, rename, symbols)))
+        elif isinstance(stmt, BlockingAssign):
+            target = _rename_lvalue(stmt.target, rename, symbols)
+            result.append(BlockingAssign(target=target, expr=_rename_expr(stmt.expr, rename, symbols)))
         elif isinstance(stmt, IfStmt):
             result.append(
                 IfStmt(
@@ -174,6 +179,9 @@ def _flatten_into(
                 body=_rename_stmts(block.body, rename, symbols),
             )
         )
+
+    for block in module.always_comb_blocks:
+        flat.always_comb_blocks.append(AlwaysComb(body=_rename_stmts(block.body, rename, symbols)))
 
     for inst in module.instances:
         if inst.module_name not in modules:

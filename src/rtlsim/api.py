@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import json
 
-from .ast_nodes import AlwaysFF, Assign, Module
+from .ast_nodes import AlwaysComb, AlwaysFF, Assign, Module
 from .elaborate import flatten
 from .evaluator import (
     MultipleDriversError,
+    collect_blocking_targets,
     collect_assign_targets,
     evaluate_combinational,
+    exec_comb_stmts,
     exec_stmts,
     topo_sort,
 )
@@ -27,6 +29,7 @@ class Simulator:
         self._inputs: dict[str, int] = {}
         self._outputs: dict[str, int] = {}
         self._always_blocks: list[AlwaysFF] = []
+        self._always_comb_blocks: list[AlwaysComb] = []
         self._regs: dict[str, int] = {}
         self._reg_widths: dict[str, int] = {}
         self._memories: dict[str, list[int]] = {}
@@ -61,14 +64,22 @@ class Simulator:
         reg_targets: set[str] = set()
         for block in module.always_blocks:
             reg_targets |= collect_assign_targets(block.body)
+        comb_targets: set[str] = set()
+        for block in module.always_comb_blocks:
+            comb_targets |= collect_blocking_targets(block.body)
         overlap = reg_targets & assign_map.keys()
         if overlap:
             raise MultipleDriversError(
                 f"assignとalways_ffの両方から駆動されている信号があります: {sorted(overlap)}"
             )
-        missing = [name for name in reg_targets if name not in widths]
+        comb_overlap = comb_targets & assign_map.keys()
+        if comb_overlap:
+            raise MultipleDriversError(
+                f"assignとalways_combの両方から駆動されている信号があります: {sorted(comb_overlap)}"
+            )
+        missing = [name for name in reg_targets | comb_targets if name not in widths]
         if missing:
-            raise KeyError(f"未宣言の信号がalways_ff内で駆動されています: {sorted(missing)}")
+            raise KeyError(f"未宣言の信号が手続きブロック内で駆動されています: {sorted(missing)}")
 
         self.module = module
         self._widths = widths
@@ -78,15 +89,14 @@ class Simulator:
             port.name: 0 for port in module.ports if port.direction == "input"
         }
         self._always_blocks = module.always_blocks
+        self._always_comb_blocks = module.always_comb_blocks
         self._regs = {name: 0 for name in reg_targets if name not in memory_names}
         self._reg_widths = {name: widths[name] for name in self._regs}
         self._memories = {
             memory.name: [0 for _ in range(memory.depth)] for memory in module.memories
         }
         self._memory_widths = {memory.name: memory.width for memory in module.memories}
-        self._outputs = evaluate_combinational(
-            self._assign_map, self._order, self._widths, self._eval_base_env()
-        )
+        self._outputs = self._eval_combinational()
         self._cycle = 0
         self._last_snapshot = self._full_state()
         self._waveform = [{"cycle": 0, "changes": dict(self._last_snapshot)}]
@@ -98,9 +108,7 @@ class Simulator:
 
     def eval(self) -> dict[str, int]:
         """クロックを進めずに、現在の入力・レジスタ値から組み合わせ回路を再評価する。"""
-        self._outputs = evaluate_combinational(
-            self._assign_map, self._order, self._widths, self._eval_base_env()
-        )
+        self._outputs = self._eval_combinational()
         return dict(self._outputs)
 
     def tick(self, n: int = 1) -> dict[str, int]:
@@ -108,9 +116,7 @@ class Simulator:
         1クロックごとに波形ログに変化差分を記録する。
         """
         for _ in range(n):
-            full_env = evaluate_combinational(
-                self._assign_map, self._order, self._widths, self._eval_base_env()
-            )
+            full_env = self._eval_combinational()
             pending: dict[str, int] = {}
             for block in self._always_blocks:
                 exec_stmts(block.body, full_env, self._widths, pending)
@@ -122,9 +128,7 @@ class Simulator:
                 else:
                     self._regs[key] = value & ((1 << self._reg_widths[key]) - 1)
             self._cycle += 1
-            self._outputs = evaluate_combinational(
-                self._assign_map, self._order, self._widths, self._eval_base_env()
-            )
+            self._outputs = self._eval_combinational()
             self._record_waveform()
         return dict(self._outputs)
 
@@ -148,6 +152,14 @@ class Simulator:
 
     def _eval_base_env(self) -> dict:
         return {**self._inputs, **self._regs, **self._memories}
+
+    def _eval_combinational(self) -> dict:
+        env = evaluate_combinational(
+            self._assign_map, self._order, self._widths, self._eval_base_env()
+        )
+        for block in self._always_comb_blocks:
+            exec_comb_stmts(block.body, env, self._widths)
+        return env
 
     def _record_waveform(self) -> None:
         current = self._full_state()
