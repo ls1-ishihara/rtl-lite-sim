@@ -89,7 +89,7 @@
 
 ## フェーズ計画
 
-### Phase C1: 静的feature extractor
+### Phase C1: 静的feature extractor（完了）
 
 成果物:
 
@@ -105,9 +105,10 @@
 
 テスト:
 
-- 既存サンプル`counter`, `alu`, `shift_register`, `top_dual_counter`, `picorv32`のfeature snapshot確認
+- `tests/test_classify.py`で既存サンプル`counter`, `alu`, `shift_register`, `top_dual_counter`,
+  `picorv32`のfeature snapshotを確認
 
-### Phase C2: rule-based classifier
+### Phase C2: rule-based classifier（完了）
 
 成果物:
 
@@ -126,7 +127,12 @@
 - `alu.sv`は`datapath`
 - `counter.sv`は`control`
 - `shift_register.sv`は`datapath` + `control`
-- `top_dual_counter.sv`は`control` + `hierarchy/mixed`
+- `top_dual_counter.sv`は`control`（hierarchical control evidence付き）
+
+実装済みの分類結果は、`primary_type`、カテゴリ別`0.0〜1.0`スコア、`mixed`、`evidence`、
+`features`、`recommended_scenario`、`recommended_checks`、`unknowns`を持つ。
+分類対象のトップは、明示指定、`top`、`picorv32`、単一モジュール、インスタンスされていない
+最上位モジュールの順で自動決定する。
 
 ### Phase C3: CLI/API公開
 
@@ -241,4 +247,5 @@ JSON向け:
 2. `counter/alu/shift_register/top_dual_counter/picorv32`の分類テストを追加
 3. `python -m rtlsim classify`はPhase C3で別コミットにする
 
-これにより、分類器の核を小さく作ってからCLI・シナリオテンプレート連携へ進められる。
+これにより、分類器の核を小さく作れた。次はC3（CLI/API公開）として
+`python -m rtlsim classify <rtl>`を追加し、その後C4/C5のシナリオテンプレート・波形イベント連携へ進む。

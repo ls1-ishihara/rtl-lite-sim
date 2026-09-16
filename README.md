@@ -12,6 +12,7 @@ RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方
 - 信号値: 0/1の2値のみ（X/Z非対応）
 - 刺激シナリオ（JSON）と`Simulator` APIによるテストベンチ駆動
 - CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形）
+- `classify_rtl()`によるRTL種別の静的分類、根拠、推奨シナリオの取得（C1/C2実装済み）
 
 ## セットアップ
 
@@ -123,6 +124,17 @@ from rtlsim import run_scenario_file
 
 result = run_scenario_file("examples/counter.sv", "scenarios/counter_basic.json")
 print(result.passed, result.checks)
+```
+
+RTL分類をPython APIから確認する場合:
+
+```python
+from rtlsim import classify_rtl
+
+classification = classify_rtl(open("examples/alu.sv", encoding="utf-8").read())
+print(classification.primary_type)
+print(classification.recommended_scenario)
+print(classification.evidence)
 ```
 
 ## テスト実行
