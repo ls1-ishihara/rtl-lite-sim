@@ -3,6 +3,7 @@
 AIエージェントがRTL挙動を解析できるようにするための、軽量・自作RTLシミュレータ。
 設計方針・決定事項は [docs/design.md](docs/design.md) を参照。
 初めて使う場合は [docs/user_guide.md](docs/user_guide.md) を参照。
+開発経緯・検証結果・申し送りは [docs/internal_development_history.md](docs/internal_development_history.md) を参照。
 RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方を選ぶ`classify`機能の開発方針は
 [docs/classify_roadmap.md](docs/classify_roadmap.md) を参照。
 
