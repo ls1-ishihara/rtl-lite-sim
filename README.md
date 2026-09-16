@@ -44,6 +44,18 @@ python -m venv .venv
 
 詳細は [waveform_viewer/README.md](waveform_viewer/README.md) を参照。
 
+## RTL分類
+
+RTLを解析して、主分類・信頼度スコア・根拠・推奨シナリオを表示できます。
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim classify examples\alu.sv
+.venv\Scripts\python.exe -m rtlsim classify ..\third_party\picorv32\picorv32.v --json
+```
+
+`--json`を指定すると、AIエージェントが後続処理へ渡しやすい構造化結果になります。
+分類は静的なトリアージであり、RTLの機能的正しさを証明するものではありません。
+
 刺激シナリオのスキーマ（`set`/`tick`/`expect`/`expect_all`/`table`）は
 [docs/design.md](docs/design.md)の「フェーズ5で確定した刺激シナリオスキーマ」を参照。
 サンプルは [scenarios/](scenarios) 以下。

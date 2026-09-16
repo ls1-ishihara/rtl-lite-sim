@@ -134,7 +134,7 @@
 分類対象のトップは、明示指定、`top`、`picorv32`、単一モジュール、インスタンスされていない
 最上位モジュールの順で自動決定する。
 
-### Phase C3: CLI/API公開
+### Phase C3: CLI/API公開（完了）
 
 成果物:
 
@@ -146,6 +146,10 @@
 - 標準出力に人間向けサマリ
 - `--json`指定時は構造化JSONを出力
 - parseできない場合も、可能なら簡易テキスト特徴（module/port名抽出）へフォールバックし、`status=partial`で返す
+
+実装済みのCLIは、デフォルトで人間向けサマリ、`--json`で構造化分類結果を標準出力へ出す。
+分類に必要なRTLが存在しない場合は非0終了となる。未対応構文への`status=partial`フォールバックは
+次の診断改善フェーズで追加する。
 
 テスト:
 
@@ -245,7 +249,7 @@ JSON向け:
 
 1. `src/rtlsim/classify.py`を追加
 2. `counter/alu/shift_register/top_dual_counter/picorv32`の分類テストを追加
-3. `python -m rtlsim classify`はPhase C3で別コミットにする
+3. `python -m rtlsim classify`はC3で実装済み。次はC4のシナリオテンプレート連携へ進む
 
 これにより、分類器の核を小さく作れた。次はC3（CLI/API公開）として
 `python -m rtlsim classify <rtl>`を追加し、その後C4/C5のシナリオテンプレート・波形イベント連携へ進む。

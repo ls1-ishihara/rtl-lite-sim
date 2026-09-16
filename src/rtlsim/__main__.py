@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from .classify import classify_rtl
 from .runner import run_manifest, run_scenario_file
 
 
@@ -30,6 +31,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--base-dir", default=None, help="manifest内の相対パスの基準ディレクトリ(省略時はmanifestの親の親)"
     )
 
+    classify_parser = subparsers.add_parser("classify", help="RTLの種別を分類し推奨シナリオを表示する")
+    classify_parser.add_argument("rtl", help="RTLソースファイル(.sv/.v)のパス")
+    classify_parser.add_argument("--top", default=None, help="分類対象のトップモジュール名")
+    classify_parser.add_argument("--json", action="store_true", help="構造化JSONで出力する")
+
     return parser
 
 
@@ -40,6 +46,25 @@ def _print_check(check: dict) -> None:
         f"[{mark}] step={check['step']} cycle={check['cycle']} {check['signal']}: "
         f"expected={check['expected']} actual={check['actual']}{message}"
     )
+
+
+def _print_classification(result) -> None:
+    secondary = [
+        f"{name} ({score:.3f})"
+        for name, score in sorted(result.scores.items(), key=lambda item: item[1], reverse=True)
+        if name != result.primary_type and score >= 0.4
+    ]
+    print(f"primary_type: {result.primary_type} ({result.scores[result.primary_type]:.3f})")
+    print(f"secondary: {', '.join(secondary) if secondary else 'none'}")
+    print(f"mixed: {str(result.mixed).lower()}")
+    print(f"recommended_scenario: {result.recommended_scenario}")
+    print(f"recommended_checks: {', '.join(result.recommended_checks)}")
+    print("evidence:")
+    for reason in result.evidence:
+        print(f"- {reason}")
+    print("unknowns:")
+    for unknown in result.unknowns:
+        print(f"- {unknown}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -81,6 +106,15 @@ def main(argv: list[str] | None = None) -> int:
                         _print_check(check)
         print("PASSED" if all_passed else "FAILED")
         return 0 if all_passed else 1
+
+    if args.command == "classify":
+        source = Path(args.rtl).read_text(encoding="utf-8")
+        result = classify_rtl(source, top=args.top)
+        if args.json:
+            print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+        else:
+            _print_classification(result)
+        return 0
 
     return 2  # argparse(required=True)によりここには到達しない
 
