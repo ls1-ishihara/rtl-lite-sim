@@ -74,6 +74,46 @@ class ClassificationResult:
         return asdict(self)
 
 
+def recommend_scenario_template(classification: ClassificationResult) -> dict:
+    """分類結果から、人間/AIが具体値を埋めて使うシナリオJSON雛形を返す。"""
+    top = classification.top
+    if classification.primary_type == "cpu":
+        steps = [
+            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"tick": 4},
+            {"memory_model": {"cycles": 40, "max_bytes": 1024, "words": {}}},
+            {"expect": {"signal": "trap", "value": 0}},
+        ]
+    elif classification.primary_type == "datapath":
+        steps = [
+            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"tick": 1},
+            {"expect": {"signal": "out_valid", "value": 0}},
+        ]
+    elif classification.primary_type in {"control", "timing"}:
+        steps = [
+            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"tick": 4},
+            {"expect": {"signal": "done", "value": 0}},
+        ]
+    elif classification.primary_type == "memory":
+        steps = [
+            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"tick": 1},
+            {"expect": {"signal": "rdata", "value": 0}},
+        ]
+    else:
+        steps = [{"tick": 1}]
+    return {
+        "schema_version": 1,
+        "top": top,
+        "description": f"Generated template for {classification.primary_type}; fill signal values and expectations.",
+        "steps": steps,
+        "recommended_checks": classification.recommended_checks,
+        "notes": ["This is a template, not a proof of functional correctness."],
+    }
+
+
 def _inc(mapping: dict[str, int], key: str, amount: int = 1) -> None:
     mapping[key] = mapping.get(key, 0) + amount
 

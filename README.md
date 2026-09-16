@@ -13,6 +13,7 @@ RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方
 - 刺激シナリオ（JSON）と`Simulator` APIによるテストベンチ駆動
 - CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形）
 - `classify_rtl()`によるRTL種別の静的分類、根拠、推奨シナリオの取得（C1/C2実装済み）
+- 分類結果からのシナリオ雛形生成（C4）、波形イベント抽出（C5）
 
 ## セットアップ
 
@@ -51,10 +52,27 @@ RTLを解析して、主分類・信頼度スコア・根拠・推奨シナリ�
 ```powershell
 .venv\Scripts\python.exe -m rtlsim classify examples\alu.sv
 .venv\Scripts\python.exe -m rtlsim classify ..\third_party\picorv32\picorv32.v --json
+.venv\Scripts\python.exe -m rtlsim classify examples\alu.sv --template
 ```
 
 `--json`を指定すると、AIエージェントが後続処理へ渡しやすい構造化結果になります。
 分類は静的なトリアージであり、RTLの機能的正しさを証明するものではありません。
+
+複数ファイルで構成されたRTLは、`run`のRTL引数を複数指定できます。
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim run rtl\datapath.sv rtl\controller.sv rtl\top.sv `
+  scenarios\top.json --top top --vcd waveform.vcd
+```
+
+Python APIでは、分類結果に応じたイベント抽出を利用できます。
+
+```python
+from rtlsim import classify_rtl, extract_events_for_classification
+
+classification = classify_rtl(open("rtl/top.sv", encoding="utf-8").read(), top="top")
+events = extract_events_for_classification(classification, waveform)
+```
 
 刺激シナリオのスキーマ（`set`/`tick`/`expect`/`expect_all`/`table`）は
 [docs/design.md](docs/design.md)の「フェーズ5で確定した刺激シナリオスキーマ」を参照。

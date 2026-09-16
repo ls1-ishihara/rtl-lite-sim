@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from .classify import classify_rtl
+from .classify import classify_rtl, recommend_scenario_template
 from .runner import run_manifest, run_scenario_file
 
 
@@ -17,7 +17,7 @@ def _build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     run_parser = subparsers.add_parser("run", help="RTLとシナリオを実行する")
-    run_parser.add_argument("rtl", help="RTLソースファイル(.sv)のパス")
+    run_parser.add_argument("rtl", nargs="+", help="RTLソースファイル(.sv)のパス（複数指定可）")
     run_parser.add_argument("scenario", help="シナリオJSONファイルのパス")
     run_parser.add_argument("--top", default=None, help="トップモジュール名(省略時は自動決定)")
     run_parser.add_argument("--out", default=None, help="波形JSONの出力先ファイルパス(省略時は出力しない)")
@@ -35,6 +35,7 @@ def _build_parser() -> argparse.ArgumentParser:
     classify_parser.add_argument("rtl", help="RTLソースファイル(.sv/.v)のパス")
     classify_parser.add_argument("--top", default=None, help="分類対象のトップモジュール名")
     classify_parser.add_argument("--json", action="store_true", help="構造化JSONで出力する")
+    classify_parser.add_argument("--template", action="store_true", help="推奨シナリオJSON雛形を出力する")
 
     return parser
 
@@ -110,6 +111,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "classify":
         source = Path(args.rtl).read_text(encoding="utf-8")
         result = classify_rtl(source, top=args.top)
+        if args.template:
+            print(json.dumps(recommend_scenario_template(result), ensure_ascii=False, indent=2))
+            return 0
         if args.json:
             print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         else:

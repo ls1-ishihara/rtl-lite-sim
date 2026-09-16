@@ -156,12 +156,12 @@
 - CLI smoke test
 - JSON出力のschema-ish検証
 
-### Phase C4: シナリオテンプレート連携
+### Phase C4: シナリオテンプレート連携（完了）
 
 成果物:
 
 - `recommend_scenario_template(classification)`
-- `python -m rtlsim classify ... --template`（将来）
+- `python -m rtlsim classify ... --template`
 
 実装内容:
 
@@ -175,7 +175,9 @@
 
 - 分類結果ごとの推奨テンプレートが期待どおりか確認
 
-### Phase C5: 波形イベント抽出との統合
+雛形は完成済みテストではなく、AIエージェント/人間が具体的な信号値・命令・期待値を埋めるための開始点である。
+
+### Phase C5: 波形イベント抽出との統合（完了）
 
 成果物:
 
@@ -194,6 +196,19 @@
 - PicoRV32 memory_model波形からCPUイベント抽出
 - valid-readyデータパスサンプルからレイテンシ抽出
 - timing controllerサンプルからpulse/window抽出
+
+`src/rtlsim/waveform_events.py`で差分波形から`pulses`、`windows`、valid-readyの`transactions`、
+valid信号対の`latencies`を抽出する。`extract_events_for_classification(classification, waveform)`は
+分類結果に応じて適切な抽出器を選択する。
+
+### 複数RTLファイル入力（完了）
+
+`run_scenario_file`はRTLパスの単一値またはパス列を受け、順序を保って連結してからparseする。
+CLIの`run`でもRTLパスを複数指定できる。最後の位置引数は従来どおりシナリオJSONとして解釈する。
+
+```powershell
+python -m rtlsim run rtl/package_defs.sv rtl/datapath.sv rtl/top.sv scenario.json --top top
+```
 
 ## CLI出力案
 

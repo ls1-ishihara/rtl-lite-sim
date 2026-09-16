@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from collections.abc import Sequence
 
 from .api import Simulator
 from .scenario import ExpectAllStep, ExpectStep, MemoryModelStep, Scenario, SetStep, TableStep, TickStep, parse_scenario
@@ -105,9 +106,16 @@ def run_scenario(rtl_source: str, scenario: Scenario | dict, top: str | None = N
     return RunResult(passed=passed, checks=checks, waveform=sim.waveform(), simulator=sim)
 
 
-def run_scenario_file(rtl_path: str | Path, scenario_path: str | Path, top: str | None = None) -> RunResult:
-    """ファイルパスからRTL・シナリオを読み込んで`run_scenario`を実行する。"""
-    rtl_source = Path(rtl_path).read_text(encoding="utf-8")
+def run_scenario_file(
+    rtl_path: str | Path | Sequence[str | Path],
+    scenario_path: str | Path,
+    top: str | None = None,
+) -> RunResult:
+    """1つ以上のRTLファイルとシナリオを読み込んで`run_scenario`を実行する。"""
+    paths = [rtl_path] if isinstance(rtl_path, (str, Path)) else list(rtl_path)
+    if not paths:
+        raise ValueError("RTLファイルが1つ以上必要です")
+    rtl_source = "\n".join(Path(path).read_text(encoding="utf-8") for path in paths)
     scenario_data = json.loads(Path(scenario_path).read_text(encoding="utf-8"))
     return run_scenario(rtl_source, scenario_data, top=top)
 
