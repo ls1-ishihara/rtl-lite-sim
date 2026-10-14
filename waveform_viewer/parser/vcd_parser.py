@@ -24,7 +24,7 @@ class VCDParser:
             return WaveformData(title=title)
 
         timescale = "1ns"
-        signals_by_id: dict[str, Signal] = {}
+        signals_by_id: dict[str, list[Signal]] = {}
         ordered_signals: list[Signal] = []
         scope_stack: list[str] = []
 
@@ -90,7 +90,7 @@ class VCDParser:
                     full_name = var_name
 
                 sig = Signal(name=full_name, width=size, var_type=var_type)
-                signals_by_id[var_id] = sig
+                signals_by_id.setdefault(var_id, []).append(sig)
                 ordered_signals.append(sig)
             elif token == "$enddefinitions":
                 while idx < n_tokens and tokens[idx] != "$end":
@@ -102,6 +102,10 @@ class VCDParser:
         # 2. 値ダンプセクションのパース
         current_time = 0
         in_dumpvars = False
+
+        def add_change(var_id: str, value: str) -> None:
+            for signal in signals_by_id.get(var_id, []):
+                signal.add_change(current_time, value)
 
         while idx < n_tokens:
             token = tokens[idx]
@@ -124,23 +128,18 @@ class VCDParser:
                 val = token[1:]
                 idx += 1
                 if idx < n_tokens:
-                    var_id = tokens[idx]
-                    if var_id in signals_by_id:
-                        signals_by_id[var_id].add_change(current_time, val)
+                    add_change(tokens[idx], val)
             elif token.startswith("r") or token.startswith("R"):
                 # 実数値: r1.234 "
                 val = token[1:]
                 idx += 1
                 if idx < n_tokens:
-                    var_id = tokens[idx]
-                    if var_id in signals_by_id:
-                        signals_by_id[var_id].add_change(current_time, val)
+                    add_change(tokens[idx], val)
             else:
                 # 1-bit スカラー値: 0! or 1! or x! or z!
                 val = token[0]
                 var_id = token[1:]
-                if var_id in signals_by_id:
-                    signals_by_id[var_id].add_change(current_time, val)
+                add_change(var_id, val)
 
             idx += 1
 

@@ -9,6 +9,9 @@ description = "AIエージェント向けの軽量RTLシミュレータ"
 requires-python = ">=3.10"
 dependencies = ["lark>=1.1"]
 
+[project.optional-dependencies]
+waveform-export = ["Pillow>=10.1"]
+
 [tool.setuptools]
 package-dir = { "" = "src" }
 

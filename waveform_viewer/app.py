@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import sys
 import argparse
+from collections.abc import Sequence
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
@@ -336,7 +337,9 @@ class WaveformViewerApp:
             "[ : 前のエッジへ移動\n"
             "] : 次のエッジへ移動\n"
             "Shift + マウスホイール : 横スクロール\n"
-            "マウス左ドラッグ : カーソル移動\n"
+            "マウス左クリック : カーソル移動\n"
+            "マウス左ドラッグ : 範囲ズーム\n"
+            "信号行を選択して Delete : 表示から除外\n"
             "左ペイン右クリック : 信号ごとの基数変更・並べ替え\n"
         )
         messagebox.showinfo("ショートカット一覧", msg)
@@ -348,10 +351,52 @@ class WaveformViewerApp:
         )
 
 
-def main() -> None:
+def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="VCD / テキスト波形 GUI ビューワ")
     parser.add_argument("file", nargs="?", help="読み込む波形ファイルパス (*.vcd, *.txt など)")
-    args = parser.parse_args()
+    parser.add_argument("--export-png", type=Path, help="GUIを開かずPNGを保存")
+    parser.add_argument("--list-signals", action="store_true", help="信号名を一覧表示して終了")
+    parser.add_argument("--signal", action="append", help="出力信号名。表示順に繰り返し指定")
+    parser.add_argument("--start", type=int, help="開始時刻（波形の整数tick）")
+    parser.add_argument("--end", type=int, help="終了時刻（波形の整数tick）")
+    parser.add_argument("--width", type=int, help="PNGの幅。既定1280")
+    parser.add_argument("--height", type=int, help="PNGの高さ。既定720")
+    parser.add_argument("--radix", choices=("hex", "dec", "bin", "oct", "raw"),
+                        help="PNGの表示基数。既定hex")
+    args = parser.parse_args(argv)
+    export_options = (args.signal, args.start, args.end, args.width, args.height, args.radix)
+    if any(option is not None for option in export_options) and not args.export_png:
+        parser.error("--signal/--start/--end/--width/--height/--radix require --export-png")
+    if args.list_signals and args.export_png:
+        parser.error("--list-signals and --export-png cannot be combined")
+    if args.list_signals or args.export_png:
+        if not args.file:
+            parser.error("A waveform file is required")
+        if args.export_png and args.export_png.resolve() == Path(args.file).resolve():
+            parser.error("Output must not overwrite the input waveform")
+        try:
+            data = load_waveform_file(args.file)
+            if args.list_signals:
+                print(f"Timescale: {data.timescale}; range: {data.min_time}..{data.max_time}")
+                for signal in data.signals:
+                    print(signal.name)
+                return
+            try:
+                from .png_export import export_png
+            except ModuleNotFoundError as error:
+                if error.name != "PIL":
+                    raise
+                parser.error("PNG export requires Pillow: pip install -r waveform_viewer\\requirements.txt")
+            output = export_png(
+                data, args.export_png, signals=args.signal, start=args.start, end=args.end,
+                width=args.width if args.width is not None else 1280,
+                height=args.height if args.height is not None else 720,
+                radix=args.radix or "hex",
+            )
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+        print(f"Saved PNG: {output}")
+        return
 
     root = tk.Tk()
     app = WaveformViewerApp(root, initial_file=args.file)

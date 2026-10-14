@@ -6,6 +6,36 @@ from waveform_viewer.parser import VCDParser
 
 class TestVCDParser(unittest.TestCase):
 
+    def test_shared_identifier_updates_all_aliases(self):
+        content = """
+$timescale 1ns $end
+$scope module tb $end
+$var wire 1 ! top_clk $end
+$scope module dut $end
+$var wire 1 ! clk $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$dumpvars
+0!
+$end
+#5
+1!
+#10
+0!
+"""
+        data = VCDParser().parse_string(content)
+        top_signal = data.get_signal_by_name("top_clk")
+        dut_signal = data.get_signal_by_name("tb.dut.clk")
+
+        self.assertIsNotNone(top_signal)
+        self.assertIsNotNone(dut_signal)
+        self.assertEqual(
+            [(change.time, change.value) for change in top_signal.changes],
+            [(0, "0"), (5, "1"), (10, "0")],
+        )
+        self.assertEqual(dut_signal.changes, top_signal.changes)
+
     def test_parse_vcd_waveform_file(self):
         sample_path = Path(__file__).resolve().parent.parent.parent / "waveform.vcd"
         parser = VCDParser()

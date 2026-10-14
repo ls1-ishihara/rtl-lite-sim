@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import tkinter as tk
+from bisect import bisect_right
 from tkinter import ttk
 from typing import Callable, Literal
 from .parser.base import Signal, WaveformData, RadixType
+
+MIN_TIME_SCALE = 0.000001
 
 THEME = {
     "bg": "#1e1e2e",
@@ -45,6 +48,7 @@ class WaveformCanvas(tk.Frame):
 
         self.data: WaveformData | None = None
         self.signals: list[Signal] = []  # 表示用信号リスト (順序変更可能)
+        self._hidden_signal_ids: set[int] = set()
         self.selected_signal_idx: int | None = None
 
         # 描画パラメータ
@@ -58,6 +62,9 @@ class WaveformCanvas(tk.Frame):
         self.cursor_time: int = 0       # 現在選択中のカーソル時刻
         self.radix_map: dict[str, RadixType] = {}  # 信号ごとの基数 (デフォルトは global_radix)
         self.global_radix: RadixType = "hex"
+        self._redraw_id: str | None = None
+        self._drag_start_x: float | None = None
+        self._drag_widget: tk.Canvas | None = None
 
         self._init_ui()
 
@@ -131,12 +138,12 @@ class WaveformCanvas(tk.Frame):
         # 左側キャンバスクリック (信号選択)
         self.left_canvas.bind("<Button-1>", self._on_left_click)
         self.left_canvas.bind("<Button-3>", self._on_left_right_click)
+        self.left_canvas.bind("<Delete>", self._delete_selected_signal)
 
-        # 波形キャンバスクリック/ドラッグ (カーソル移動)
-        self.wave_canvas.bind("<Button-1>", self._on_wave_click)
-        self.wave_canvas.bind("<B1-Motion>", self._on_wave_click)
-        self.ruler_canvas.bind("<Button-1>", self._on_ruler_click)
-        self.ruler_canvas.bind("<B1-Motion>", self._on_ruler_click)
+        for widget in (self.wave_canvas, self.ruler_canvas):
+            widget.bind("<Button-1>", self._on_pointer_press)
+            widget.bind("<B1-Motion>", self._on_pointer_drag)
+            widget.bind("<ButtonRelease-1>", self._on_pointer_release)
 
         # ホイールスクロール
         for widget in (self.left_canvas, self.wave_canvas, self.ruler_canvas):
@@ -148,8 +155,17 @@ class WaveformCanvas(tk.Frame):
             widget.bind("<Button-5>", lambda e: self._on_mouse_wheel_step(1))
 
         # サイズ変更
-        self.wave_canvas.bind("<Configure>", lambda e: self.redraw())
+        self.wave_canvas.bind("<Configure>", lambda e: self._schedule_redraw())
         self.left_frame.bind("<Configure>", self._on_left_frame_resize)
+        self.bind("<Destroy>", self._on_destroy, add="+")
+
+    def _on_destroy(self, event: tk.Event) -> None:
+        if event.widget is self and self._redraw_id is not None:
+            try:
+                self.after_cancel(self._redraw_id)
+            except tk.TclError:
+                pass
+            self._redraw_id = None
 
     def _on_left_frame_resize(self, event: tk.Event) -> None:
         w = event.width
@@ -164,6 +180,7 @@ class WaveformCanvas(tk.Frame):
         """新しい波形データをセットして再描画する。"""
         self.data = data
         self.signals = list(data.signals)
+        self._hidden_signal_ids.clear()
         self.selected_signal_idx = 0 if self.signals else None
         self.cursor_time = data.min_time
         self.zoom_fit()
@@ -171,10 +188,12 @@ class WaveformCanvas(tk.Frame):
     def _on_v_scroll(self, *args) -> None:
         self.left_canvas.yview(*args)
         self.wave_canvas.yview(*args)
+        self._schedule_redraw()
 
     def _on_h_scroll(self, *args) -> None:
         self.wave_canvas.xview(*args)
         self.ruler_canvas.xview(*args)
+        self._schedule_redraw()
 
     def _update_v_scroll(self, first, last) -> None:
         self.v_scroll.set(first, last)
@@ -196,10 +215,12 @@ class WaveformCanvas(tk.Frame):
         else:
             self.left_canvas.yview_scroll(-1 * (1 if event.delta > 0 else -1), "units")
             self.wave_canvas.yview_scroll(-1 * (1 if event.delta > 0 else -1), "units")
+        self._schedule_redraw()
 
     def _on_shift_mouse_wheel(self, event: tk.Event) -> None:
         self.wave_canvas.xview_scroll(-1 * (1 if event.delta > 0 else -1), "units")
         self.ruler_canvas.xview_scroll(-1 * (1 if event.delta > 0 else -1), "units")
+        self._schedule_redraw()
 
     def _on_ctrl_mouse_wheel(self, event: tk.Event) -> None:
         self._zoom_at(event.x, 1.25 if event.delta > 0 else 0.8)
@@ -207,38 +228,99 @@ class WaveformCanvas(tk.Frame):
     def _on_mouse_wheel_step(self, step: int) -> None:
         self.left_canvas.yview_scroll(step, "units")
         self.wave_canvas.yview_scroll(step, "units")
+        self._schedule_redraw()
 
     def _zoom_at(self, canvas_x: float, factor: float) -> None:
         if not self.data:
             return
-        old_scale = self.time_scale
-        new_scale = max(2.0, min(500.0, old_scale * factor))
-        if new_scale == old_scale:
-            return
+        canvas_position = self.wave_canvas.canvasx(canvas_x)
+        time_at_pointer = (canvas_position - 20) / self.time_scale
+        self._set_zoom(self.time_scale * factor, time_at_pointer, canvas_x)
 
-        # ズーム中心を保つ
-        x_scroll = self.wave_canvas.canvasx(canvas_x)
-        time_at_mouse = x_scroll / old_scale
+    def _set_zoom(self, scale: float, anchor_time: float, anchor_screen_x: float) -> None:
+        if not self.data:
+            return
+        new_scale = max(MIN_TIME_SCALE, min(500.0, scale))
+        if new_scale == self.time_scale:
+            return
         self.time_scale = new_scale
         self.redraw()
-
-        # スクロール位置の復元
-        new_x = time_at_mouse * new_scale - canvas_x
+        new_left = anchor_time * new_scale + 20 - anchor_screen_x
         total_w = self._get_total_wave_width()
-        if total_w > 0:
-            self.wave_canvas.xview_moveto(max(0.0, new_x / total_w))
+        fraction = max(0.0, new_left / total_w) if total_w else 0.0
+        self.wave_canvas.xview_moveto(fraction)
+        self.ruler_canvas.xview_moveto(fraction)
+        self._schedule_redraw()
+
+    def _zoom_around_cursor(self, factor: float) -> None:
+        self._set_zoom(
+            self.time_scale * factor,
+            self.cursor_time,
+            self.wave_canvas.winfo_width() / 2,
+        )
 
     def zoom_in(self) -> None:
-        self.time_scale = min(500.0, self.time_scale * 1.3)
-        self.redraw()
+        self._zoom_around_cursor(1.3)
 
     def zoom_out(self) -> None:
-        self.time_scale = max(2.0, self.time_scale / 1.3)
-        self.redraw()
+        self._zoom_around_cursor(1 / 1.3)
 
     def zoom_100(self) -> None:
-        self.time_scale = 40.0
-        self.redraw()
+        self._set_zoom(40.0, self.cursor_time, self.wave_canvas.winfo_width() / 2)
+
+    def zoom_to_range(self, start_time: float, end_time: float) -> None:
+        if not self.data:
+            return
+        start_time, end_time = sorted((start_time, end_time))
+        start_time = max(self.data.min_time, start_time)
+        end_time = min(self.data.max_time, end_time)
+        if end_time <= start_time:
+            return
+        canvas_width = max(1, self.wave_canvas.winfo_width())
+        scale = (canvas_width - 40) / (end_time - start_time)
+        self._set_zoom(scale, start_time, 20)
+
+    def _pointer_time(self, widget: tk.Canvas, event: tk.Event) -> float:
+        canvas_x = widget.canvasx(event.x)
+        return (canvas_x - 20) / self.time_scale
+
+    def _on_pointer_press(self, event: tk.Event) -> None:
+        if not self.data:
+            return
+        self._drag_widget = event.widget
+        self._drag_start_x = self._drag_widget.canvasx(event.x)
+
+    def _on_pointer_drag(self, event: tk.Event) -> None:
+        if self._drag_start_x is None or self._drag_widget is None:
+            return
+        current_x = self._drag_widget.canvasx(event.x)
+        if abs(current_x - self._drag_start_x) < 4:
+            return
+        self.wave_canvas.delete("zoom_selection")
+        self.wave_canvas.create_rectangle(
+            self._drag_start_x,
+            self.wave_canvas.canvasy(0),
+            current_x,
+            self.wave_canvas.canvasy(self.wave_canvas.winfo_height()),
+            fill="#89b4fa",
+            stipple="gray25",
+            outline="#89b4fa",
+            width=1,
+            tags="zoom_selection",
+        )
+
+    def _on_pointer_release(self, event: tk.Event) -> None:
+        if self._drag_start_x is None or self._drag_widget is None:
+            return
+        start_x = self._drag_start_x
+        end_x = self._drag_widget.canvasx(event.x)
+        self.wave_canvas.delete("zoom_selection")
+        self._drag_start_x = None
+        self._drag_widget = None
+        if abs(end_x - start_x) >= 4:
+            self.zoom_to_range((start_x - 20) / self.time_scale, (end_x - 20) / self.time_scale)
+        else:
+            self.set_cursor_time(round((end_x - 20) / self.time_scale))
 
     def zoom_fit(self) -> None:
         if not self.data or not self.signals:
@@ -246,9 +328,11 @@ class WaveformCanvas(tk.Frame):
             return
         canvas_width = max(100, self.wave_canvas.winfo_width())
         total_time = max(1, self.data.max_time - self.data.min_time + 1)
-        self.time_scale = max(4.0, (canvas_width - 80) / total_time)
+        self.time_scale = max(MIN_TIME_SCALE, (canvas_width - 80) / total_time)
         self.redraw()
         self.wave_canvas.xview_moveto(0)
+        self.ruler_canvas.xview_moveto(0)
+        self._schedule_redraw()
 
     def set_global_radix(self, radix: RadixType) -> None:
         self.global_radix = radix
@@ -318,6 +402,7 @@ class WaveformCanvas(tk.Frame):
         if cursor_x < vis_left or cursor_x > vis_right:
             new_left = max(0, cursor_x - self.wave_canvas.winfo_width() / 2)
             self.wave_canvas.xview_moveto(new_left / total_w)
+            self._schedule_redraw()
 
     def _on_wave_click(self, event: tk.Event) -> None:
         if not self.data:
@@ -337,10 +422,24 @@ class WaveformCanvas(tk.Frame):
         canvas_y = self.left_canvas.canvasy(event.y)
         idx = int(canvas_y // self.row_height)
         if 0 <= idx < len(self.signals):
+            self.left_canvas.focus_set()
             self.selected_signal_idx = idx
             self.redraw()
             if self.on_signal_select:
                 self.on_signal_select(self.signals[idx])
+
+    def _delete_selected_signal(self, event: tk.Event | None = None) -> str | None:
+        idx = self.selected_signal_idx
+        if idx is None or not 0 <= idx < len(self.signals):
+            return "break"
+        removed = self.signals.pop(idx)
+        self._hidden_signal_ids.add(id(removed))
+        self.selected_signal_idx = min(idx, len(self.signals) - 1) if self.signals else None
+        self.redraw()
+        if self.on_signal_select:
+            selected = self.signals[self.selected_signal_idx] if self.selected_signal_idx is not None else None
+            self.on_signal_select(selected)
+        return "break"
 
     def _on_left_right_click(self, event: tk.Event) -> None:
         canvas_y = self.left_canvas.canvasy(event.y)
@@ -376,9 +475,12 @@ class WaveformCanvas(tk.Frame):
             return
         query = query.strip().lower()
         if not query:
-            self.signals = list(self.data.signals)
+            self.signals = [s for s in self.data.signals if id(s) not in self._hidden_signal_ids]
         else:
-            self.signals = [s for s in self.data.signals if query in s.name.lower()]
+            self.signals = [
+                s for s in self.data.signals
+                if id(s) not in self._hidden_signal_ids and query in s.name.lower()
+            ]
         self.selected_signal_idx = 0 if self.signals else None
         self.redraw()
 
@@ -390,21 +492,50 @@ class WaveformCanvas(tk.Frame):
     def _get_total_wave_height(self) -> float:
         return max(400.0, len(self.signals) * self.row_height + 20)
 
+    def _schedule_redraw(self) -> None:
+        if self._redraw_id is None:
+            self._redraw_id = self.after_idle(self._redraw_from_idle)
+
+    def _redraw_from_idle(self) -> None:
+        self._redraw_id = None
+        self.redraw()
+
+    def _visible_time_window(self) -> tuple[float, float, int, int]:
+        if not self.data:
+            return 0.0, 0.0, 0, 0
+        total_w = self._get_total_wave_width()
+        left_x = max(0.0, self.wave_canvas.canvasx(0))
+        right_x = min(total_w, self.wave_canvas.canvasx(self.wave_canvas.winfo_width()))
+        start_time = max(self.data.min_time, int((left_x - 20) // self.time_scale))
+        end_time = min(self.data.max_time + 1, int((right_x - 20) / self.time_scale) + 1)
+        return left_x, max(left_x, right_x), start_time, max(start_time, end_time)
+
+    @staticmethod
+    def _visible_changes(sig: Signal, start_time: int, end_time: int, max_points: int):
+        changes = sig.changes
+        if not changes:
+            return []
+        first = max(0, bisect_right(changes, start_time, key=lambda change: change.time) - 1)
+        stop = bisect_right(changes, end_time, key=lambda change: change.time)
+        stop = max(first + 1, stop)
+        stride = max(1, (stop - first + max_points - 1) // max_points)
+        visible = changes[first:stop:stride]
+        if visible[-1] is not changes[stop - 1]:
+            visible.append(changes[stop - 1])
+        return visible
+
     def redraw(self) -> None:
         """すべてのキャンバスを描画更新する。"""
+        total_w = self._get_total_wave_width()
+        total_h = self._get_total_wave_height()
+        self.left_canvas.config(scrollregion=(0, 0, self.left_panel_width, total_h))
+        self.ruler_canvas.config(scrollregion=(0, 0, total_w, self.ruler_height))
+        self.wave_canvas.config(scrollregion=(0, 0, total_w, total_h))
         self._draw_left_header()
         self._draw_left_signals()
         self._draw_ruler()
         self._draw_waveforms()
         self._draw_cursor()
-
-        # スクロール領域更新
-        total_w = self._get_total_wave_width()
-        total_h = self._get_total_wave_height()
-
-        self.left_canvas.config(scrollregion=(0, 0, self.left_panel_width, total_h))
-        self.ruler_canvas.config(scrollregion=(0, 0, total_w, self.ruler_height))
-        self.wave_canvas.config(scrollregion=(0, 0, total_w, total_h))
 
     def _draw_left_header(self) -> None:
         self.left_header.delete("all")
@@ -427,7 +558,10 @@ class WaveformCanvas(tk.Frame):
             return
 
         w = self.left_panel_width
-        for i, sig in enumerate(self.signals):
+        first = max(0, int(self.left_canvas.canvasy(0) // self.row_height))
+        stop = min(len(self.signals), int(self.left_canvas.canvasy(self.left_canvas.winfo_height()) // self.row_height) + 2)
+        for i in range(first, stop):
+            sig = self.signals[i]
             y0 = i * self.row_height
             y1 = y0 + self.row_height
 
@@ -494,8 +628,11 @@ class WaveformCanvas(tk.Frame):
         # きりの良いステップ幅に丸める (1, 2, 5, 10, 20, 50, 100...)
         time_step = self._nice_step(time_step)
 
-        max_t = self.data.max_time + 1
-        t = self.data.min_time
+        _, _, start_time, end_time = self._visible_time_window()
+        max_t = min(self.data.max_time + 1, end_time)
+        t = max(self.data.min_time, (start_time // time_step) * time_step)
+        if t < start_time:
+            t += time_step
         while t <= max_t:
             x = t * self.time_scale + 20
             # 目盛り線
@@ -529,94 +666,74 @@ class WaveformCanvas(tk.Frame):
         if not self.data or not self.signals:
             return
 
-        total_w = self._get_total_wave_width()
         total_h = self._get_total_wave_height()
-        max_time = self.data.max_time
+        left_x, right_x, start_time, end_time = self._visible_time_window()
+        top_y = max(0.0, self.wave_canvas.canvasy(0))
+        bottom_y = min(total_h, self.wave_canvas.canvasy(self.wave_canvas.winfo_height()))
+        first_row = max(0, int(top_y // self.row_height))
+        stop_row = min(len(self.signals), int(bottom_y // self.row_height) + 2)
 
-        # 1. 背景グリッド (サイクル境界線)
-        # ズームに応じて描画
+        for i in range(first_row, stop_row):
+            y0 = i * self.row_height
+            y1 = y0 + self.row_height
+            if i % 2 == 1:
+                self.wave_canvas.create_rectangle(left_x, y0, right_x, y1, fill=THEME["row_alt_bg"], outline="")
+            self.wave_canvas.create_line(left_x, y1 - 1, right_x, y1 - 1, fill=THEME["grid_minor"])
+
         step = max(1, int(40 / self.time_scale))
         step = self._nice_step(step)
-
-        t = self.data.min_time
-        while t <= max_time + 1:
+        t = max(self.data.min_time, (start_time // step) * step)
+        if t < start_time:
+            t += step
+        while t <= end_time:
             x = t * self.time_scale + 20
-            self.wave_canvas.create_line(x, 0, x, total_h, fill=THEME["grid_minor"], dash=(2, 4))
+            self.wave_canvas.create_line(x, top_y, x, bottom_y, fill=THEME["grid_minor"], dash=(2, 4))
             t += step
 
-        # 2. 各信号波形
-        for i, sig in enumerate(self.signals):
+        max_points = max(32, int(max(1, right_x - left_x)))
+        for i in range(first_row, stop_row):
+            sig = self.signals[i]
             y0 = i * self.row_height
             y1 = y0 + self.row_height
             mid_y = y0 + self.row_height / 2
-            top_y = y0 + 6
-            bot_y = y1 - 6
-
-            # 行背景
-            if i % 2 == 1:
-                self.wave_canvas.create_rectangle(0, y0, total_w, y1, fill=THEME["row_alt_bg"], outline="")
-            self.wave_canvas.create_line(0, y1 - 1, total_w, y1 - 1, fill=THEME["grid_minor"])
+            signal_top = y0 + 6
+            signal_bottom = y1 - 6
+            changes = self._visible_changes(sig, start_time, end_time, max_points)
 
             if sig.width == 1:
-                self._draw_1bit_signal(sig, top_y, bot_y, mid_y, max_time)
+                self._draw_1bit_signal(sig, signal_top, signal_bottom, mid_y, changes, left_x, right_x)
             else:
-                self._draw_bus_signal(sig, top_y, bot_y, mid_y, max_time)
+                self._draw_bus_signal(sig, signal_top, signal_bottom, mid_y, changes, left_x, right_x)
 
-    def _draw_1bit_signal(self, sig: Signal, top_y: float, bot_y: float, mid_y: float, max_time: int) -> None:
-        if not sig.changes:
+    def _draw_1bit_signal(self, sig: Signal, top_y: float, bot_y: float, mid_y: float, changes, left_x: float, right_x: float) -> None:
+        if not changes or right_x <= left_x:
             return
 
-        points: list[tuple[float, float]] = []
-        # 初期状態から描画
-        changes = sig.changes
-        # 各区間ごとにポイントを生成
-        for idx, change in enumerate(changes):
-            t_curr = change.time
-            x_curr = t_curr * self.time_scale + 20
-            val_clean = change.value.strip().lower()
+        def level(value: str) -> float:
+            val = value.strip().lower()
+            return top_y if val == "1" else (bot_y if val == "0" else mid_y)
 
-            y_curr = top_y if val_clean == "1" else (bot_y if val_clean == "0" else mid_y)
+        first_x = max(left_x, changes[0].time * self.time_scale + 20)
+        current_y = level(changes[0].value)
+        points = [first_x, current_y]
+        for change in changes[1:]:
+            x = min(right_x, max(left_x, change.time * self.time_scale + 20))
+            next_y = level(change.value)
+            points.extend((x, current_y, x, next_y))
+            current_y = next_y
+        points.extend((right_x, current_y))
+        self.wave_canvas.create_line(*points, fill=THEME["signal_1bit"], width=2, tags=("waveform", f"signal:{sig.name}"))
 
-            # 次の区間終了時刻
-            if idx + 1 < len(changes):
-                t_next = changes[idx + 1].time
-            else:
-                t_next = max_time + 1
-            x_next = t_next * self.time_scale + 20
-
-            # 立ち上がり/立ち下がり線
-            if points:
-                last_x, last_y = points[-1]
-                if last_y != y_curr:
-                    points.append((x_curr, last_y))
-                    points.append((x_curr, y_curr))
-            else:
-                points.append((x_curr, y_curr))
-
-            points.append((x_next, y_curr))
-
-        # 連続線を描画
-        color = THEME["signal_1bit"]
-        if points:
-            coords = [coord for pt in points for coord in pt]
-            self.wave_canvas.create_line(*coords, fill=color, width=2)
-
-    def _draw_bus_signal(self, sig: Signal, top_y: float, bot_y: float, mid_y: float, max_time: int) -> None:
-        if not sig.changes:
+    def _draw_bus_signal(self, sig: Signal, top_y: float, bot_y: float, mid_y: float, changes, left_x: float, right_x: float) -> None:
+        if not changes or right_x <= left_x:
             return
 
         radix = self.get_signal_radix(sig.name)
-        changes = sig.changes
-
         for idx, change in enumerate(changes):
-            t_curr = change.time
-            x0 = t_curr * self.time_scale + 20
-
-            if idx + 1 < len(changes):
-                t_next = changes[idx + 1].time
-            else:
-                t_next = max_time + 1
-            x1 = t_next * self.time_scale + 20
+            x0 = max(left_x, change.time * self.time_scale + 20)
+            x1 = min(right_x, changes[idx + 1].time * self.time_scale + 20) if idx + 1 < len(changes) else right_x
+            if x1 <= x0:
+                continue
 
             val_str = change.value
             val_fmt = sig.format_value(val_str, radix)
@@ -646,20 +763,19 @@ class WaveformCanvas(tk.Frame):
                 fill=fill_color,
                 outline=outline_color,
                 width=1.5,
+                tags=("waveform", f"signal:{sig.name}"),
             )
 
-            # テキスト描画 (スペースがある場合)
-            if box_width > 24:
-                # 文字がはみ出さないように短縮
-                display_text = val_fmt
+            if box_width >= max(32, len(val_fmt) * 7 + 8):
                 text_x = (x0 + x1) / 2
                 self.wave_canvas.create_text(
                     text_x,
                     mid_y,
-                    text=display_text,
+                    text=val_fmt,
                     fill=THEME["text"],
                     font=("Consolas", 8, "bold"),
                     anchor=tk.CENTER,
+                    tags=("waveform", f"signal:{sig.name}"),
                 )
 
     def _draw_cursor(self) -> None:
