@@ -41,8 +41,19 @@ def save_json(name: str, data: object) -> None:
     )
 
 
+def scrub(value: object) -> object:
+    """実行環境の絶対パスを記録に残さない(ROOT配下は <workspace> に置換)。"""
+    if isinstance(value, str):
+        return value.replace(str(ROOT), "<workspace>")
+    if isinstance(value, (list, tuple)):
+        return [scrub(item) for item in value]
+    if isinstance(value, dict):
+        return {key: scrub(item) for key, item in value.items()}
+    return value
+
+
 def stamp(stage: str, **details: object) -> None:
-    entry = {"time": datetime.now().astimezone().isoformat(), "stage": stage, **details}
+    entry = scrub({"time": datetime.now().astimezone().isoformat(), "stage": stage, **details})
     with (OUT / "execution.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(entry, ensure_ascii=False) + "\n")
     print(stage, json.dumps(details, ensure_ascii=True), flush=True)
@@ -54,7 +65,7 @@ def command(label: str, args: list[str], expected_exit: int = 0) -> str:
         env={**os.environ, "PYTHONIOENCODING": "utf-8"},
         timeout=120, check=False,
     )
-    (OUT / f"{label}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+    (OUT / f"{label}.log").write_text(scrub(result.stdout + result.stderr), encoding="utf-8")
     stamp(label, command=args, exit_code=result.returncode)
     if result.returncode != expected_exit:
         raise RuntimeError(f"{label}: exit {result.returncode}, expected {expected_exit}")

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T11:41:34.431617+09:00",
+  "generated_at": "2026-11-25T13:18:17.643446+09:00",
   "scope": "picorv32 ports plus directly declared PC/state signals; no child hierarchy",
   "signals": [
     {

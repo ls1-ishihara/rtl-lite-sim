@@ -13,7 +13,7 @@ figure{margin:20px 0}figcaption{font-weight:bold;margin:8px 0}small{color:#526a8
 @media print{body{max-width:none;margin:0}.chart{overflow:visible}.chart svg{width:100%;height:auto;min-width:0}table{font-size:9pt}}
 </style>
 <h1>PicoRV32のCPU動作概略<br>CPU TOP直下の信号だけで「何をしているか」を読む</h1>
-<p>対象: <a href="wait0.vcd">待ちなしの同じ動作波形</a> ／ 観測範囲: リセット8＋動作160 tick ／ 2026-11-25T11:41:34.431617+09:00</p>
+<p>対象: <a href="wait0.vcd">待ちなしの同じ動作波形</a> ／ 観測範囲: リセット8＋動作160 tick ／ 2026-11-25T13:18:17.643446+09:00</p>
 <p class="lead"><strong>一言でいうと:</strong> このCPUはメモリのアドレス<strong>0x3fc</strong>をカウンタとして使い、
 <strong>0で初期化 → 読む → 1を足す → 書き戻す → 元の命令へ戻る</strong>というループを実行している。
 外部に現れる書込み値は<strong>0, 1, 2, …, 9</strong>と増加する。</p>
