@@ -1,0 +1,159 @@
+{
+  "signal": [
+    [
+      "POST samples",
+      {
+        "name": "cpu_state",
+        "wave": "23232..3...2",
+        "data": [
+          "20",
+          "8",
+          "40",
+          "20",
+          "2",
+          "40",
+          "20"
+        ]
+      },
+      {
+        "name": "reg_pc",
+        "wave": "2..3....23..",
+        "data": [
+          "c",
+          "10",
+          "14",
+          "8"
+        ]
+      },
+      {
+        "name": "reg_next_pc",
+        "wave": "2..3....2..3",
+        "data": [
+          "10",
+          "14",
+          "8",
+          "c"
+        ]
+      },
+      {
+        "name": "reg_op1",
+        "wave": "23..2.......",
+        "data": [
+          "3fc",
+          "0",
+          "3fc"
+        ]
+      },
+      {
+        "name": "reg_op2",
+        "wave": "23..........",
+        "data": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "alu_out",
+        "wave": "23.2...3...2",
+        "data": [
+          "3fc",
+          "1",
+          "0",
+          "3fd",
+          "0"
+        ]
+      },
+      {
+        "name": "alu_out_q",
+        "wave": "2.3.2...3...",
+        "data": [
+          "3fc",
+          "1",
+          "0",
+          "3fd"
+        ]
+      },
+      {
+        "name": "reg_out",
+        "wave": "2.32........",
+        "data": [
+          "0",
+          "d",
+          "0"
+        ]
+      },
+      {
+        "name": "decoded_rd",
+        "wave": "2.3.......2.",
+        "data": [
+          "2",
+          "0",
+          "2"
+        ]
+      },
+      {
+        "name": "latched_rd",
+        "wave": "2..3.......2",
+        "data": [
+          "2",
+          "0",
+          "2"
+        ]
+      },
+      {
+        "name": "decoded_imm_j",
+        "wave": "2.3..2....3.",
+        "data": [
+          "10800",
+          "a002",
+          "fffffff4",
+          "a000"
+        ]
+      },
+      {
+        "name": "latched_store",
+        "wave": "0.10........"
+      },
+      {
+        "name": "latched_stalu",
+        "wave": "0.10........"
+      },
+      {
+        "name": "latched_branch",
+        "wave": "0.......10.."
+      },
+      {
+        "name": "cpuregs_write",
+        "wave": "0.10....10.."
+      },
+      {
+        "name": "cpuregs_wrdata",
+        "wave": "2.32....32..",
+        "data": [
+          "0",
+          "1",
+          "0",
+          "18",
+          "0"
+        ]
+      }
+    ],
+    [
+      "Pre-edge event",
+      {
+        "name": "accepted (Cn)",
+        "wave": "0.10.1010.10"
+      }
+    ]
+  ],
+  "head": {
+    "text": "Addi / store / jal",
+    "tick": 25
+  },
+  "foot": {
+    "text": "POST; buses HEX; accepted=event at Cn; tick index, NOT physical ns"
+  },
+  "config": {
+    "hscale": 2
+  }
+}

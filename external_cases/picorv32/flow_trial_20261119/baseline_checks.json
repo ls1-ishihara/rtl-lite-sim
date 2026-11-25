@@ -1,0 +1,29 @@
+[
+  {
+    "cycle": 8,
+    "signal": "trap",
+    "expected": 0,
+    "actual": 0,
+    "passed": true,
+    "message": "reset中はtrapしない",
+    "step": 2
+  },
+  {
+    "step": 4,
+    "cycle": 88,
+    "signal": "memory_model.transactions",
+    "expected": ">0",
+    "actual": 30,
+    "passed": true,
+    "message": "writes=5"
+  },
+  {
+    "cycle": 88,
+    "signal": "trap",
+    "expected": 0,
+    "actual": 0,
+    "passed": true,
+    "message": "プログラム実行中にtrapしない",
+    "step": 5
+  }
+]

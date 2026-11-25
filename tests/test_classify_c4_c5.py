@@ -123,8 +123,53 @@ def test_c5_classification_dispatches_control_events():
     assert events["pulses"]["start"][0]["width"] == 1
 
 
+def test_template_sets_only_input_ports_and_runs():
+    from rtlsim import run_scenario
+
+    source = (
+        "module cpu(input clk, input mem_ready, input [31:0] mem_rdata, output reg mem_valid, "
+        "output [31:0] mem_addr, output [3:0] mem_wstrb, output [31:0] mem_wdata, output trap); "
+        "assign mem_addr = 0; assign mem_wstrb = 0; assign mem_wdata = 0; assign trap = 0; "
+        "always @(posedge clk) mem_valid <= !mem_ready; endmodule"
+    )
+    classification = classify_rtl(source)
+    template = recommend_scenario_template(classification)
+    outputs = {"mem_valid", "mem_addr", "mem_wstrb", "mem_wdata", "trap"}
+    assert not outputs & set(template["steps"][0]["set"])
+    assert run_scenario(source, template).passed
+
+    ports_only_in = recommend_scenario_template(
+        classify_rtl("module alu(input [7:0] a, input [7:0] b, output [7:0] y); assign y = a + b; endmodule")
+    )
+    assert all("expect" not in step for step in ports_only_in["steps"])
+    assert any("out_valid" in note for note in ports_only_in["notes"])
+
+
+def test_pre_edge_waveform_counts_accepted_transfers_missed_after_edge():
+    from rtlsim import run_scenario
+
+    source = (
+        "module cpu(input clk, input mem_ready, input [31:0] mem_rdata, output reg mem_valid, "
+        "output [31:0] mem_addr, output [3:0] mem_wstrb, output [31:0] mem_wdata, output trap); "
+        "assign mem_addr = 0; assign mem_wstrb = 0; assign mem_wdata = 0; assign trap = 0; "
+        "always @(posedge clk) mem_valid <= !mem_ready; endmodule"
+    )
+    result = run_scenario(source, {"schema_version": 1, "top": "cpu", "steps": [
+        {"memory_model": {"cycles": 6, "max_bytes": 1024, "words": {}}}]})
+    classification = classify_rtl(source)
+    legacy = extract_events_for_classification(classification, result.waveform)
+    fixed = extract_events_for_classification(classification, result.waveform, result.pre_edge_waveform)
+    assert legacy["transactions"] == [] and legacy["transaction_sampling"] == "post_edge"
+    assert legacy["warnings"]
+    assert fixed["transaction_sampling"] == "pre_edge"
+    assert len(fixed["transactions"]) == result.checks[0]["actual"] > 0
+    assert fixed["transactions"][0]["cycle"] >= 1
+
+
 if __name__ == "__main__":
     test_run_scenario_file_accepts_multiple_rtl_files()
+    test_template_sets_only_input_ports_and_runs()
+    test_pre_edge_waveform_counts_accepted_transfers_missed_after_edge()
     test_c4_template_for_datapath()
     test_c4_template_for_cpu_has_memory_model()
     test_c5_extracts_pulses_and_latency()

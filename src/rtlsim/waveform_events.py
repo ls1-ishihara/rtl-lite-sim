@@ -106,16 +106,33 @@ def extract_waveform_events(
     return result
 
 
-def extract_events_for_classification(classification, waveform: list[dict]) -> dict:
-    """ClassificationResultの推奨方針に従って、利用可能なイベントを抽出する。"""
+def extract_events_for_classification(
+    classification, waveform: list[dict], pre_edge_waveform: list[dict] | None = None
+) -> dict:
+    """ClassificationResultの推奨方針に従って、利用可能なイベントを抽出する。
+
+    CPUのvalid/ready転送はエッジ直前の値が必要なため、`pre_edge_waveform`
+    （`Simulator.pre_edge_waveform()`/`RunResult.pre_edge_waveform`）を渡すと正しく数えられる。
+    省略時はエッジ後の波形を使い、結果に`transaction_sampling: "post_edge"`と取りこぼし警告を付ける。
+    """
     features = classification.features
     names = {name.lower() for name in features.get("port_names", [])}
     if classification.primary_type == "cpu" and {"mem_valid", "mem_ready"} <= names:
-        return extract_waveform_events(
-            waveform,
+        events = extract_waveform_events(
+            pre_edge_waveform if pre_edge_waveform is not None else waveform,
             transaction_pair=("mem_valid", "mem_ready"),
-            pulse_signals=[name for name in ("resetn", "trap") if name in names],
         )
+        events["pulses"] = {
+            name: extract_pulses(waveform, name) for name in ("resetn", "trap") if name in names
+        }
+        if pre_edge_waveform is not None:
+            events["transaction_sampling"] = "pre_edge"
+        else:
+            events["transaction_sampling"] = "post_edge"
+            events["warnings"] = [
+                "post-edge samples can miss accepted valid/ready transfers; pass pre_edge_waveform"
+            ]
+        return events
     if classification.primary_type in {"control", "timing"}:
         candidates = [name for name in features.get("port_names", []) if name.lower() in {"start", "done", "busy", "enable", "hsync", "vsync"}]
         return extract_waveform_events(waveform, pulse_signals=candidates)

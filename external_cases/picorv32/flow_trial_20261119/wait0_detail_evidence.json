@@ -1,0 +1,1128 @@
+{
+  "generated_at": "2026-11-25T11:41:33.139790+09:00",
+  "source_sha256": {
+    "wait0.vcd": "c9771bd5d51703a81ea087284b3b96481a68b4e1198eda3edd1533c02fdea7d4",
+    "wait0_waveform.json": "453f8c94c51c9c5cc2b5d07f4abeb0d5e60e07b5a8df349c4be79517522fd155",
+    "wait0_pre_edge.json": "8af94db042f93fe2a7f41cc6d6ca20079a470891f89d6914a18c5e89c1321955",
+    "wait0_transactions.json": "9bd4bda32838e906c8264f0140a0030c35acee288e3393546dd494ab99edf551"
+  },
+  "rtl_sha256": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+  "vcd_json_comparisons": 45292,
+  "claim_checks": [
+    {
+      "claim": "P9.mem_la_read",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P9.mem_la_addr",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P10.mem_valid",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P10.mem_instr",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P11.decoder_trigger",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P11.decoded_rd",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P12.cpu_state",
+      "actual": 32,
+      "expected": 32,
+      "passed": true
+    },
+    {
+      "claim": "P12.decoded_imm",
+      "actual": 1020,
+      "expected": 1020,
+      "passed": true
+    },
+    {
+      "claim": "P12.latched_rd",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P13.reg_op1",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P13.reg_op2",
+      "actual": 1020,
+      "expected": 1020,
+      "passed": true
+    },
+    {
+      "claim": "P13.alu_out",
+      "actual": 1020,
+      "expected": 1020,
+      "passed": true
+    },
+    {
+      "claim": "P14.alu_out_q",
+      "actual": 1020,
+      "expected": 1020,
+      "passed": true
+    },
+    {
+      "claim": "P14.decoded_rd",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P14.latched_rd",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P14.cpuregs_write",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P17.cpu_state",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "claim": "P17.decoded_rd",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "claim": "P17.latched_rd",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P17.mem_do_wdata",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P18.instr_lw",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P18.mem_state",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "claim": "P19.decoder_trigger",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P19.decoder_pseudo_trigger",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P19.mem_rdata_q",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P20.instr_lw",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P20.latched_rd",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "claim": "P20.cpu_state",
+      "actual": 32,
+      "expected": 32,
+      "passed": true
+    },
+    {
+      "claim": "P23.decoded_imm",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P23.instr_addi",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P23.mem_do_rdata",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P24.reg_out",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P24.latched_store",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P24.latched_stalu",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P26.reg_op1",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P26.reg_op2",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P26.alu_out",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P27.alu_out_q",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P27.reg_out",
+      "actual": 13,
+      "expected": 13,
+      "passed": true
+    },
+    {
+      "claim": "P27.latched_stalu",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P27.decoded_rd",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P27.latched_rd",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "claim": "P29.reg_op1",
+      "actual": 1020,
+      "expected": 1020,
+      "passed": true
+    },
+    {
+      "claim": "P29.reg_op2",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P29.cpu_state",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "claim": "P30.decoded_imm_j",
+      "actual": 4294967284,
+      "expected": 4294967284,
+      "passed": true
+    },
+    {
+      "claim": "P30.decoded_rs1",
+      "actual": 31,
+      "expected": 31,
+      "passed": true
+    },
+    {
+      "claim": "P30.decoded_rs2",
+      "actual": 21,
+      "expected": 21,
+      "passed": true
+    },
+    {
+      "claim": "P33.reg_pc",
+      "actual": 20,
+      "expected": 20,
+      "passed": true
+    },
+    {
+      "claim": "P33.reg_next_pc",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "claim": "P33.latched_branch",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P33.cpuregs_wrdata",
+      "actual": 24,
+      "expected": 24,
+      "passed": true
+    },
+    {
+      "claim": "P34.reg_pc",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "claim": "P34.latched_rd",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "claim": "P34.cpu_state",
+      "actual": 64,
+      "expected": 64,
+      "passed": true
+    },
+    {
+      "claim": "P168.reg_out",
+      "actual": 9,
+      "expected": 9,
+      "passed": true
+    },
+    {
+      "claim": "P168.cpuregs_write",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "claim": "P168.latched_rd",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "claim": "P168.count_instr",
+      "actual": 39,
+      "expected": 39,
+      "passed": true
+    },
+    {
+      "claim": "P168.count_cycle",
+      "actual": 160,
+      "expected": 160,
+      "passed": true
+    },
+    {
+      "claim": "C15.write",
+      "actual": [
+        1,
+        1020,
+        true
+      ],
+      "expected": [
+        1,
+        1020,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "claim": "C25.write",
+      "actual": [
+        2,
+        0,
+        true
+      ],
+      "expected": [
+        2,
+        0,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "claim": "C28.write",
+      "actual": [
+        2,
+        1,
+        true
+      ],
+      "expected": [
+        2,
+        1,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "claim": "C34.write",
+      "actual": [
+        0,
+        24,
+        false
+      ],
+      "expected": [
+        0,
+        24,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "claim": "transfer_count",
+      "actual": 60,
+      "expected": 60,
+      "passed": true
+    },
+    {
+      "claim": "ifetch_count",
+      "actual": 40,
+      "expected": 40,
+      "passed": true
+    },
+    {
+      "claim": "load_values",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "passed": true
+    },
+    {
+      "claim": "store_values",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "passed": true
+    },
+    {
+      "claim": "steady_store_intervals",
+      "actual": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "expected": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "passed": true
+    },
+    {
+      "claim": "first_launches",
+      "actual": [
+        12,
+        15,
+        20,
+        25,
+        28,
+        33
+      ],
+      "expected": [
+        12,
+        15,
+        20,
+        25,
+        28,
+        33
+      ],
+      "passed": true
+    },
+    {
+      "claim": "launch_count",
+      "actual": 39,
+      "expected": 39,
+      "passed": true
+    },
+    {
+      "claim": "effective_gpr_writes",
+      "actual": 19,
+      "expected": 19,
+      "passed": true
+    },
+    {
+      "claim": "suppressed_x0_writes",
+      "actual": 9,
+      "expected": 9,
+      "passed": true
+    },
+    {
+      "claim": "mem_state_3_not_observed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "claim": "trap_entire_waveform",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "instruction_launches": [
+    {
+      "cycle": 12,
+      "pc": 0,
+      "instruction": "addi x1,x0,1020",
+      "fetch_cycle": 11,
+      "count_instr": 1,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 15,
+      "pc": 4,
+      "instruction": "sw x0,0(x1)",
+      "fetch_cycle": 14,
+      "count_instr": 2,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 20,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 17,
+      "count_instr": 3,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 25,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 22,
+      "count_instr": 4,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 28,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 27,
+      "count_instr": 5,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 33,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 30,
+      "count_instr": 6,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 36,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 35,
+      "count_instr": 7,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 41,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 38,
+      "count_instr": 8,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 44,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 43,
+      "count_instr": 9,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 49,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 46,
+      "count_instr": 10,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 52,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 51,
+      "count_instr": 11,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 57,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 54,
+      "count_instr": 12,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 60,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 59,
+      "count_instr": 13,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 65,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 62,
+      "count_instr": 14,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 68,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 67,
+      "count_instr": 15,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 73,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 70,
+      "count_instr": 16,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 76,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 75,
+      "count_instr": 17,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 81,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 78,
+      "count_instr": 18,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 84,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 83,
+      "count_instr": 19,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 89,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 86,
+      "count_instr": 20,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 92,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 91,
+      "count_instr": 21,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 97,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 94,
+      "count_instr": 22,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 100,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 99,
+      "count_instr": 23,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 105,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 102,
+      "count_instr": 24,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 108,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 107,
+      "count_instr": 25,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 113,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 110,
+      "count_instr": 26,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 116,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 115,
+      "count_instr": 27,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 121,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 118,
+      "count_instr": 28,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 124,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 123,
+      "count_instr": 29,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 129,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 126,
+      "count_instr": 30,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 132,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 131,
+      "count_instr": 31,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 137,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 134,
+      "count_instr": 32,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 140,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 139,
+      "count_instr": 33,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 145,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 142,
+      "count_instr": 34,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 148,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 147,
+      "count_instr": 35,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 153,
+      "pc": 12,
+      "instruction": "addi x2,x2,1",
+      "fetch_cycle": 150,
+      "count_instr": 36,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 156,
+      "pc": 16,
+      "instruction": "sw x2,0(x1)",
+      "fetch_cycle": 155,
+      "count_instr": 37,
+      "pseudo_before": 0
+    },
+    {
+      "cycle": 161,
+      "pc": 20,
+      "instruction": "jal x0,-12",
+      "fetch_cycle": 158,
+      "count_instr": 38,
+      "pseudo_before": 1
+    },
+    {
+      "cycle": 164,
+      "pc": 8,
+      "instruction": "lw x2,0(x1)",
+      "fetch_cycle": 163,
+      "count_instr": 39,
+      "pseudo_before": 0
+    }
+  ],
+  "gpr_write_edges": [
+    {
+      "cycle": 15,
+      "rd": 1,
+      "data": 1020,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 25,
+      "rd": 2,
+      "data": 0,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 28,
+      "rd": 2,
+      "data": 1,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 34,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 41,
+      "rd": 2,
+      "data": 1,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 44,
+      "rd": 2,
+      "data": 2,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 50,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 57,
+      "rd": 2,
+      "data": 2,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 60,
+      "rd": 2,
+      "data": 3,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 66,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 73,
+      "rd": 2,
+      "data": 3,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 76,
+      "rd": 2,
+      "data": 4,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 82,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 89,
+      "rd": 2,
+      "data": 4,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 92,
+      "rd": 2,
+      "data": 5,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 98,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 105,
+      "rd": 2,
+      "data": 5,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 108,
+      "rd": 2,
+      "data": 6,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 114,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 121,
+      "rd": 2,
+      "data": 6,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 124,
+      "rd": 2,
+      "data": 7,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 130,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 137,
+      "rd": 2,
+      "data": 7,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 140,
+      "rd": 2,
+      "data": 8,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 146,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    },
+    {
+      "cycle": 153,
+      "rd": 2,
+      "data": 8,
+      "effective": true,
+      "latched_stalu": 0,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 156,
+      "rd": 2,
+      "data": 9,
+      "effective": true,
+      "latched_stalu": 1,
+      "latched_branch": 0
+    },
+    {
+      "cycle": 162,
+      "rd": 0,
+      "data": 24,
+      "effective": false,
+      "latched_stalu": 0,
+      "latched_branch": 1
+    }
+  ],
+  "state_occupancy_P9_P168": {
+    "fetch": 60,
+    "ld_rs1": 30,
+    "exec": 10,
+    "stmem": 30,
+    "ldmem": 30
+  },
+  "steady_loop_store_period": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+  ]
+}

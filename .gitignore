@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 生成物（再生成可能）。サンプルとして waveform.vcd のみ管理する
+*.vcd
+!waveform.vcd
+*.log
+*.exe
+*.obj
+*.raw
+
+# 外部ケース: 実行ログ・波形ダンプ等の生成物は除外し、
+# スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果(JSON)を管理する
+external_cases/**/*.txt
+external_cases/**/*.jsonl
+external_cases/**/baseline.json
+external_cases/**/baseline_events*.json
+external_cases/**/*_waveform.json
+external_cases/**/*_pre_edge.json
+external_cases/**/*_transactions.json
+
+# 外部クローン（隣のディレクトリに置く: ../third_party/picorv32 など）
+third_party/
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.vscode/

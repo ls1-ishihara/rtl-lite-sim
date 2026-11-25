@@ -1,0 +1,1079 @@
+{
+  "clk": {
+    "kind": "input",
+    "width": 1
+  },
+  "resetn": {
+    "kind": "input",
+    "width": 1
+  },
+  "trap": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_valid": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_instr": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_ready": {
+    "kind": "input",
+    "width": 1
+  },
+  "mem_addr": {
+    "kind": "register",
+    "width": 32
+  },
+  "mem_wdata": {
+    "kind": "register",
+    "width": 32
+  },
+  "mem_wstrb": {
+    "kind": "register",
+    "width": 4
+  },
+  "mem_rdata": {
+    "kind": "input",
+    "width": 32
+  },
+  "mem_la_read": {
+    "kind": "output",
+    "width": 1
+  },
+  "mem_la_write": {
+    "kind": "output",
+    "width": 1
+  },
+  "mem_la_addr": {
+    "kind": "output",
+    "width": 32
+  },
+  "mem_la_wdata": {
+    "kind": "output",
+    "width": 32
+  },
+  "mem_la_wstrb": {
+    "kind": "output",
+    "width": 4
+  },
+  "pcpi_valid": {
+    "kind": "register",
+    "width": 1
+  },
+  "pcpi_insn": {
+    "kind": "register",
+    "width": 32
+  },
+  "pcpi_rs1": {
+    "kind": "output",
+    "width": 32
+  },
+  "pcpi_rs2": {
+    "kind": "output",
+    "width": 32
+  },
+  "pcpi_wr": {
+    "kind": "input",
+    "width": 1
+  },
+  "pcpi_rd": {
+    "kind": "input",
+    "width": 32
+  },
+  "pcpi_wait": {
+    "kind": "input",
+    "width": 1
+  },
+  "pcpi_ready": {
+    "kind": "input",
+    "width": 1
+  },
+  "irq": {
+    "kind": "input",
+    "width": 32
+  },
+  "eoi": {
+    "kind": "register",
+    "width": 32
+  },
+  "trace_valid": {
+    "kind": "register",
+    "width": 1
+  },
+  "trace_data": {
+    "kind": "register",
+    "width": 36
+  },
+  "ENABLE_COUNTERS": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_COUNTERS64": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_REGS_16_31": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_REGS_DUALPORT": {
+    "kind": "net",
+    "width": 32
+  },
+  "LATCHED_MEM_RDATA": {
+    "kind": "net",
+    "width": 32
+  },
+  "TWO_STAGE_SHIFT": {
+    "kind": "net",
+    "width": 32
+  },
+  "BARREL_SHIFTER": {
+    "kind": "net",
+    "width": 32
+  },
+  "TWO_CYCLE_COMPARE": {
+    "kind": "net",
+    "width": 32
+  },
+  "TWO_CYCLE_ALU": {
+    "kind": "net",
+    "width": 32
+  },
+  "COMPRESSED_ISA": {
+    "kind": "net",
+    "width": 32
+  },
+  "CATCH_MISALIGN": {
+    "kind": "net",
+    "width": 32
+  },
+  "CATCH_ILLINSN": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_PCPI": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_MUL": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_FAST_MUL": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_DIV": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_IRQ": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_IRQ_QREGS": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_IRQ_TIMER": {
+    "kind": "net",
+    "width": 32
+  },
+  "ENABLE_TRACE": {
+    "kind": "net",
+    "width": 32
+  },
+  "REGS_INIT_ZERO": {
+    "kind": "net",
+    "width": 32
+  },
+  "MASKED_IRQ": {
+    "kind": "net",
+    "width": 32
+  },
+  "LATCHED_IRQ": {
+    "kind": "net",
+    "width": 32
+  },
+  "PROGADDR_RESET": {
+    "kind": "net",
+    "width": 32
+  },
+  "PROGADDR_IRQ": {
+    "kind": "net",
+    "width": 32
+  },
+  "STACKADDR": {
+    "kind": "net",
+    "width": 32
+  },
+  "irq_timer": {
+    "kind": "net",
+    "width": 32
+  },
+  "irq_ebreak": {
+    "kind": "net",
+    "width": 32
+  },
+  "irq_buserror": {
+    "kind": "net",
+    "width": 32
+  },
+  "irqregs_offset": {
+    "kind": "net",
+    "width": 32
+  },
+  "regfile_size": {
+    "kind": "net",
+    "width": 32
+  },
+  "regindex_bits": {
+    "kind": "net",
+    "width": 32
+  },
+  "WITH_PCPI": {
+    "kind": "net",
+    "width": 32
+  },
+  "TRACE_BRANCH": {
+    "kind": "net",
+    "width": 32
+  },
+  "TRACE_ADDR": {
+    "kind": "net",
+    "width": 32
+  },
+  "TRACE_IRQ": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_trap": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_fetch": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_ld_rs1": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_ld_rs2": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_exec": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_shift": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_stmem": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpu_state_ldmem": {
+    "kind": "net",
+    "width": 32
+  },
+  "count_cycle": {
+    "kind": "register",
+    "width": 64
+  },
+  "count_instr": {
+    "kind": "register",
+    "width": 64
+  },
+  "reg_pc": {
+    "kind": "register",
+    "width": 32
+  },
+  "reg_next_pc": {
+    "kind": "register",
+    "width": 32
+  },
+  "reg_op1": {
+    "kind": "register",
+    "width": 32
+  },
+  "reg_op2": {
+    "kind": "register",
+    "width": 32
+  },
+  "reg_out": {
+    "kind": "register",
+    "width": 32
+  },
+  "reg_sh": {
+    "kind": "register",
+    "width": 5
+  },
+  "next_insn_opcode": {
+    "kind": "register",
+    "width": 32
+  },
+  "dbg_insn_opcode": {
+    "kind": "net",
+    "width": 32
+  },
+  "dbg_insn_addr": {
+    "kind": "register",
+    "width": 32
+  },
+  "dbg_mem_valid": {
+    "kind": "net",
+    "width": 1
+  },
+  "dbg_mem_instr": {
+    "kind": "net",
+    "width": 1
+  },
+  "dbg_mem_ready": {
+    "kind": "net",
+    "width": 1
+  },
+  "dbg_mem_addr": {
+    "kind": "net",
+    "width": 32
+  },
+  "dbg_mem_wdata": {
+    "kind": "net",
+    "width": 32
+  },
+  "dbg_mem_wstrb": {
+    "kind": "net",
+    "width": 4
+  },
+  "dbg_mem_rdata": {
+    "kind": "net",
+    "width": 32
+  },
+  "next_pc": {
+    "kind": "net",
+    "width": 32
+  },
+  "irq_delay": {
+    "kind": "register",
+    "width": 1
+  },
+  "irq_active": {
+    "kind": "register",
+    "width": 1
+  },
+  "irq_mask": {
+    "kind": "register",
+    "width": 32
+  },
+  "irq_pending": {
+    "kind": "register",
+    "width": 32
+  },
+  "timer": {
+    "kind": "register",
+    "width": 32
+  },
+  "i": {
+    "kind": "net",
+    "width": 32
+  },
+  "pcpi_mul_wr": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_mul_rd": {
+    "kind": "net",
+    "width": 32
+  },
+  "pcpi_mul_wait": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_mul_ready": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_div_wr": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_div_rd": {
+    "kind": "net",
+    "width": 32
+  },
+  "pcpi_div_wait": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_div_ready": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_int_wr": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_int_rd": {
+    "kind": "net",
+    "width": 32
+  },
+  "pcpi_int_wait": {
+    "kind": "net",
+    "width": 1
+  },
+  "pcpi_int_ready": {
+    "kind": "net",
+    "width": 1
+  },
+  "mem_state": {
+    "kind": "register",
+    "width": 2
+  },
+  "mem_wordsize": {
+    "kind": "register",
+    "width": 2
+  },
+  "mem_rdata_word": {
+    "kind": "net",
+    "width": 32
+  },
+  "mem_rdata_q": {
+    "kind": "register",
+    "width": 32
+  },
+  "mem_do_prefetch": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_do_rinst": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_do_rdata": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_do_wdata": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_xfer": {
+    "kind": "net",
+    "width": 1
+  },
+  "mem_la_secondword": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_la_firstword_reg": {
+    "kind": "register",
+    "width": 1
+  },
+  "last_mem_valid": {
+    "kind": "register",
+    "width": 1
+  },
+  "mem_la_firstword": {
+    "kind": "net",
+    "width": 1
+  },
+  "mem_la_firstword_xfer": {
+    "kind": "net",
+    "width": 1
+  },
+  "prefetched_high_word": {
+    "kind": "register",
+    "width": 1
+  },
+  "clear_prefetched_high_word": {
+    "kind": "net",
+    "width": 1
+  },
+  "mem_16bit_buffer": {
+    "kind": "register",
+    "width": 16
+  },
+  "mem_rdata_latched_noshuffle": {
+    "kind": "net",
+    "width": 32
+  },
+  "mem_rdata_latched": {
+    "kind": "net",
+    "width": 32
+  },
+  "mem_la_use_prefetched_high_word": {
+    "kind": "net",
+    "width": 1
+  },
+  "mem_busy": {
+    "kind": "net",
+    "width": 1
+  },
+  "mem_done": {
+    "kind": "net",
+    "width": 1
+  },
+  "instr_lui": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_auipc": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_jal": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_jalr": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_beq": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_bne": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_blt": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_bge": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_bltu": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_bgeu": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_lb": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_lh": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_lw": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_lbu": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_lhu": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sb": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sh": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sw": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_addi": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_slti": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sltiu": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_xori": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_ori": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_andi": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_slli": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_srli": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_srai": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_add": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sub": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sll": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_slt": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sltu": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_xor": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_srl": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_sra": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_or": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_and": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_rdcycle": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_rdcycleh": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_rdinstr": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_rdinstrh": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_ecall_ebreak": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_fence": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_getq": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_setq": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_retirq": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_maskirq": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_waitirq": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_timer": {
+    "kind": "register",
+    "width": 1
+  },
+  "instr_trap": {
+    "kind": "net",
+    "width": 1
+  },
+  "decoded_rd": {
+    "kind": "register",
+    "width": 5
+  },
+  "decoded_rs1": {
+    "kind": "register",
+    "width": 5
+  },
+  "decoded_rs2": {
+    "kind": "register",
+    "width": 5
+  },
+  "decoded_imm": {
+    "kind": "register",
+    "width": 32
+  },
+  "decoded_imm_j": {
+    "kind": "register",
+    "width": 32
+  },
+  "decoder_trigger": {
+    "kind": "register",
+    "width": 1
+  },
+  "decoder_trigger_q": {
+    "kind": "register",
+    "width": 1
+  },
+  "decoder_pseudo_trigger": {
+    "kind": "register",
+    "width": 1
+  },
+  "decoder_pseudo_trigger_q": {
+    "kind": "register",
+    "width": 1
+  },
+  "compressed_instr": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_lui_auipc_jal": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_lb_lh_lw_lbu_lhu": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_slli_srli_srai": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_jalr_addi_slti_sltiu_xori_ori_andi": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_sb_sh_sw": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_sll_srl_sra": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_lui_auipc_jal_jalr_addi_add_sub": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_slti_blt_slt": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_sltiu_bltu_sltu": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_beq_bne_blt_bge_bltu_bgeu": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_lbu_lhu_lw": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_alu_reg_imm": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_alu_reg_reg": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_compare": {
+    "kind": "register",
+    "width": 1
+  },
+  "is_rdcycle_rdcycleh_rdinstr_rdinstrh": {
+    "kind": "net",
+    "width": 1
+  },
+  "new_ascii_instr": {
+    "kind": "net",
+    "width": 64
+  },
+  "dbg_ascii_instr": {
+    "kind": "net",
+    "width": 64
+  },
+  "dbg_insn_imm": {
+    "kind": "net",
+    "width": 32
+  },
+  "dbg_insn_rs1": {
+    "kind": "net",
+    "width": 5
+  },
+  "dbg_insn_rs2": {
+    "kind": "net",
+    "width": 5
+  },
+  "dbg_insn_rd": {
+    "kind": "net",
+    "width": 5
+  },
+  "dbg_rs1val": {
+    "kind": "register",
+    "width": 32
+  },
+  "dbg_rs2val": {
+    "kind": "register",
+    "width": 32
+  },
+  "dbg_rs1val_valid": {
+    "kind": "register",
+    "width": 1
+  },
+  "dbg_rs2val_valid": {
+    "kind": "register",
+    "width": 1
+  },
+  "q_ascii_instr": {
+    "kind": "register",
+    "width": 64
+  },
+  "q_insn_imm": {
+    "kind": "register",
+    "width": 32
+  },
+  "q_insn_opcode": {
+    "kind": "register",
+    "width": 32
+  },
+  "q_insn_rs1": {
+    "kind": "register",
+    "width": 5
+  },
+  "q_insn_rs2": {
+    "kind": "register",
+    "width": 5
+  },
+  "q_insn_rd": {
+    "kind": "register",
+    "width": 5
+  },
+  "dbg_next": {
+    "kind": "register",
+    "width": 1
+  },
+  "launch_next_insn": {
+    "kind": "net",
+    "width": 1
+  },
+  "dbg_valid_insn": {
+    "kind": "register",
+    "width": 1
+  },
+  "cached_ascii_instr": {
+    "kind": "register",
+    "width": 64
+  },
+  "cached_insn_imm": {
+    "kind": "register",
+    "width": 32
+  },
+  "cached_insn_opcode": {
+    "kind": "register",
+    "width": 32
+  },
+  "cached_insn_rs1": {
+    "kind": "register",
+    "width": 5
+  },
+  "cached_insn_rs2": {
+    "kind": "register",
+    "width": 5
+  },
+  "cached_insn_rd": {
+    "kind": "register",
+    "width": 5
+  },
+  "cpu_state": {
+    "kind": "register",
+    "width": 8
+  },
+  "irq_state": {
+    "kind": "register",
+    "width": 2
+  },
+  "dbg_ascii_state": {
+    "kind": "net",
+    "width": 128
+  },
+  "set_mem_do_rinst": {
+    "kind": "register",
+    "width": 1
+  },
+  "set_mem_do_rdata": {
+    "kind": "register",
+    "width": 1
+  },
+  "set_mem_do_wdata": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_store": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_stalu": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_branch": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_compr": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_trace": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_is_lu": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_is_lh": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_is_lb": {
+    "kind": "register",
+    "width": 1
+  },
+  "latched_rd": {
+    "kind": "register",
+    "width": 5
+  },
+  "current_pc": {
+    "kind": "register",
+    "width": 32
+  },
+  "pcpi_timeout_counter": {
+    "kind": "register",
+    "width": 4
+  },
+  "pcpi_timeout": {
+    "kind": "register",
+    "width": 1
+  },
+  "next_irq_pending": {
+    "kind": "register",
+    "width": 32
+  },
+  "do_waitirq": {
+    "kind": "register",
+    "width": 1
+  },
+  "alu_out": {
+    "kind": "net",
+    "width": 32
+  },
+  "alu_out_q": {
+    "kind": "register",
+    "width": 32
+  },
+  "alu_out_0": {
+    "kind": "net",
+    "width": 1
+  },
+  "alu_out_0_q": {
+    "kind": "register",
+    "width": 1
+  },
+  "alu_wait": {
+    "kind": "register",
+    "width": 1
+  },
+  "alu_wait_2": {
+    "kind": "register",
+    "width": 1
+  },
+  "alu_add_sub": {
+    "kind": "net",
+    "width": 32
+  },
+  "alu_shl": {
+    "kind": "net",
+    "width": 32
+  },
+  "alu_shr": {
+    "kind": "net",
+    "width": 32
+  },
+  "alu_eq": {
+    "kind": "net",
+    "width": 1
+  },
+  "alu_ltu": {
+    "kind": "net",
+    "width": 1
+  },
+  "alu_lts": {
+    "kind": "net",
+    "width": 1
+  },
+  "clear_prefetched_high_word_q": {
+    "kind": "register",
+    "width": 1
+  },
+  "cpuregs_write": {
+    "kind": "net",
+    "width": 1
+  },
+  "cpuregs_wrdata": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpuregs_rs1": {
+    "kind": "net",
+    "width": 32
+  },
+  "cpuregs_rs2": {
+    "kind": "net",
+    "width": 32
+  },
+  "decoded_rs": {
+    "kind": "net",
+    "width": 5
+  },
+  "cpuregs": {
+    "kind": "memory",
+    "width": 32,
+    "depth": 32
+  }
+}

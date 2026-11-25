@@ -37,6 +37,8 @@ class Simulator:
         self._memory_widths: dict[str, int] = {}
         self._cycle: int = 0
         self._waveform: list[dict] = []
+        self._pre_edge_waveform: list[dict] = []
+        self._last_pre_edge: dict[str, int] = {}
         self._last_snapshot: dict[str, int] = {}
 
     def load(self, source: str, top: str | None = None) -> None:
@@ -101,6 +103,8 @@ class Simulator:
         self._cycle = 0
         self._last_snapshot = self._full_state()
         self._waveform = [{"cycle": 0, "changes": dict(self._last_snapshot)}]
+        self._pre_edge_waveform = []
+        self._last_pre_edge = {}
 
     def set(self, name: str, value: int) -> None:
         if name not in self._inputs:
@@ -118,6 +122,7 @@ class Simulator:
         """
         for _ in range(n):
             full_env = self._eval_combinational()
+            self._record_pre_edge(full_env)
             pending: dict[str, int] = {}
             for block in self._always_blocks:
                 exec_stmts(block.body, full_env, self._widths, pending)
@@ -179,6 +184,21 @@ class Simulator:
     def waveform(self) -> list[dict]:
         """サイクルごとの信号変化差分のリストを返す（[{"cycle": int, "changes": {信号名: 値}}]）。"""
         return [dict(entry, changes=dict(entry["changes"])) for entry in self._waveform]
+
+    def _record_pre_edge(self, env: dict) -> None:
+        state = {**self._inputs, **self._regs, **env}
+        state = {name: value for name, value in state.items() if isinstance(value, int)}
+        changes = {name: value for name, value in state.items() if self._last_pre_edge.get(name) != value}
+        self._pre_edge_waveform.append({"cycle": self._cycle + 1, "changes": changes})
+        self._last_pre_edge = state
+
+    def pre_edge_waveform(self) -> list[dict]:
+        """各tickのクロックエッジ直前（入力設定後・レジスタ更新前）の値を、waveform()と同形式の差分で返す。
+
+        cycleは「これから来るエッジ番号」。edge直前のvalid/ready成立（受理）はここでのみ観測できる。
+        waveform()はエッジ後の値なので、応答readyが立つ周期でvalidが既に落ち、受理を取りこぼす。
+        """
+        return [dict(entry, changes=dict(entry["changes"])) for entry in self._pre_edge_waveform]
 
     def export_waveform_json(self, *, indent: int | None = None) -> str:
         """波形ログをJSON文字列として返す。AIエージェントの解析入力用。"""

@@ -1,0 +1,5 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.vcd -text
+external_cases/**/wavedrom_vendor/** -text

@@ -1,0 +1,110 @@
+{
+  "signal": [
+    [
+      "PRE samples",
+      {
+        "name": "mem_valid",
+        "wave": "0.1..0.1..0.1..0"
+      },
+      {
+        "name": "mem_ready",
+        "wave": "0...10...10...10"
+      },
+      {
+        "name": "mem_xfer",
+        "wave": "0...10...10...10"
+      },
+      {
+        "name": "mem_instr",
+        "wave": "0.1............."
+      },
+      {
+        "name": "mem_wstrb",
+        "wave": "2...............",
+        "data": [
+          "0"
+        ]
+      },
+      {
+        "name": "mem_addr",
+        "wave": "2......3....2...",
+        "data": [
+          "0",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "name": "mem_wdata",
+        "wave": "2...............",
+        "data": [
+          "0"
+        ]
+      },
+      {
+        "name": "mem_rdata",
+        "wave": "2...3....2....3.",
+        "data": [
+          "0",
+          "3fc00093",
+          "a023",
+          "a103"
+        ]
+      },
+      {
+        "name": "cpu_state",
+        "wave": "2.....323..23...",
+        "data": [
+          "40",
+          "20",
+          "8",
+          "40",
+          "20",
+          "2"
+        ]
+      },
+      {
+        "name": "reg_pc",
+        "wave": "2........3......",
+        "data": [
+          "0",
+          "4"
+        ]
+      },
+      {
+        "name": "cpuregs_write",
+        "wave": "0.......10......"
+      },
+      {
+        "name": "cpuregs_wrdata",
+        "wave": "2.......32......",
+        "data": [
+          "0",
+          "3fc",
+          "0"
+        ]
+      },
+      {
+        "name": "trap",
+        "wave": "0..............."
+      }
+    ],
+    [
+      "Pre-edge event",
+      {
+        "name": "accepted (Cn)",
+        "wave": "0...10...10...10"
+      }
+    ]
+  ],
+  "head": {
+    "text": "PicoRV32 trial-wait",
+    "tick": 9
+  },
+  "foot": {
+    "text": "PRE; buses HEX; accepted=event at Cn; tick index, NOT physical ns"
+  },
+  "config": {
+    "hscale": 2
+  }
+}

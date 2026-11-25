@@ -1,0 +1,135 @@
+{
+  "signal": [
+    [
+      "POST samples",
+      {
+        "name": "cpu_state",
+        "wave": "23..232..32",
+        "data": [
+          "20",
+          "2",
+          "40",
+          "20",
+          "1",
+          "40",
+          "20"
+        ]
+      },
+      {
+        "name": "reg_pc",
+        "wave": "2....3....2",
+        "data": [
+          "4",
+          "8",
+          "c"
+        ]
+      },
+      {
+        "name": "mem_state",
+        "wave": "23232.3232.",
+        "data": [
+          "0",
+          "1",
+          "0",
+          "2",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "name": "mem_do_prefetch",
+        "wave": "1.0..1.0..1"
+      },
+      {
+        "name": "mem_do_rinst",
+        "wave": "010...10..."
+      },
+      {
+        "name": "mem_do_wdata",
+        "wave": "0.1.0......"
+      },
+      {
+        "name": "mem_do_rdata",
+        "wave": "0......1.0."
+      },
+      {
+        "name": "decoder_trigger",
+        "wave": "0.1010.1010"
+      },
+      {
+        "name": "decoder_pseudo_trigger",
+        "wave": "0...10...10"
+      },
+      {
+        "name": "mem_rdata_q",
+        "wave": "2.3.2..3.2.",
+        "data": [
+          "a023",
+          "a103",
+          "0",
+          "110113",
+          "0"
+        ]
+      },
+      {
+        "name": "decoded_rd",
+        "wave": "2.3........",
+        "data": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "name": "latched_rd",
+        "wave": "2....3.....",
+        "data": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "name": "decoded_imm",
+        "wave": "2.......3..",
+        "data": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "reg_out",
+        "wave": "2..........",
+        "data": [
+          "0"
+        ]
+      },
+      {
+        "name": "latched_store",
+        "wave": "0......1..0"
+      },
+      {
+        "name": "latched_stalu",
+        "wave": "0.........."
+      }
+    ],
+    [
+      "Pre-edge event",
+      {
+        "name": "accepted (Cn)",
+        "wave": "0.1010.1010"
+      }
+    ]
+  ],
+  "head": {
+    "text": "Prefetch / store / load",
+    "tick": 15
+  },
+  "foot": {
+    "text": "POST; buses HEX; accepted=event at Cn; tick index, NOT physical ns"
+  },
+  "config": {
+    "hscale": 2
+  }
+}

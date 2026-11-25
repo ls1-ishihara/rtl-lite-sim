@@ -73,8 +73,13 @@ Python APIでは、分類結果に応じたイベント抽出を利用できま�
 from rtlsim import classify_rtl, extract_events_for_classification
 
 classification = classify_rtl(open("rtl/top.sv", encoding="utf-8").read(), top="top")
-events = extract_events_for_classification(classification, waveform)
+events = extract_events_for_classification(classification, result.waveform, result.pre_edge_waveform)
 ```
+
+CPUのvalid/ready転送はクロックエッジ直前の値でのみ判定できるため、`RunResult.pre_edge_waveform`
+（`Simulator.pre_edge_waveform()`）を渡してください。省略するとエッジ後の波形で数え、
+取りこぼしの可能性を示す警告が結果に付きます。`--template`の雛形は入力ポートのみを設定し、
+active-lowリセットを解除します。
 
 刺激シナリオのスキーマ（`set`/`tick`/`expect`/`expect_all`/`table`）は
 [docs/design.md](docs/design.md)の「フェーズ5で確定した刺激シナリオスキーマ」を参照。
@@ -102,8 +107,23 @@ events = extract_events_for_classification(classification, waveform)
 
 ## 外部RTLケース: PicoRV32
 
-PicoRV32フルコアはまだ未対応構文が残るため未実行。ただし、PicoRV32内の実モジュール
-`picorv32_regs`を抽出したケースは実行・波形取得まで確認済み。
+PicoRV32フルコアは、既定構成の小プログラムについて実行・VCD取得・ロード/加算/ストアの
+期待値照合まで確認済みです。標準Verilogシミュレータとの等価性や全構成の対応は未検証です。
+分類からテストベンチ生成、待ち時間あり/なしの実行、内部信号のタイミングチャート作成までの
+[試行記録（2026-11-19、図を内包したHTML）](external_cases/picorv32/flow_trial_20261119/REPORT.html)には、
+既存雛形の停止原因、イベント抽出の観測位相の問題、再現手順と改善案をまとめています。
+待ちなしの1波形を命令・信号・サイクルごとに追う
+[内部挙動の詳細解説](external_cases/picorv32/flow_trial_20261119/WAVEFORM_DETAIL_WAIT0.html)も参照できます。
+短時間でCPU全体の動きを把握するには、PC・状態・通常メモリIFに絞った
+[CPU TOP信号から読む動作概略](external_cases/picorv32/flow_trial_20261119/CPU_TOP_OVERVIEW_WAIT0.html)を参照してください。
+上記3資料の全11図はWaveJSONを内包し、同梱の公式WaveDrom 3.8.0で描画します。
+HTML単体でオフライン閲覧できます（JavaScript有効が必要）。
+[ローカルWaveDrom viewer](external_cases/picorv32/flow_trial_20261119/WAVEDROM_VIEWER.html)では、
+図の選択、標準JSONの編集・読込み、再描画、SVG保存が可能です。
+元JSONは各図の展開欄および[wavejson/](external_cases/picorv32/flow_trial_20261119/wavejson/)から参照できます。
+PRE/POST観測位相と受理イベントを分離して保持します。カウンター図のみ等時間間隔ではなくstoreイベント順です。
+再生成は同フォルダーの`run_trial.py`、`explain_wait0.py`、`overview_wait0.py`をこの順で実行します。
+PicoRV32内の実モジュール`picorv32_regs`を抽出したケースも実行・波形取得まで確認済みです。
 
 ```powershell
 .venv\Scripts\python.exe -m rtlsim run external_cases\picorv32\picorv32_regs_only.v `
@@ -184,3 +204,13 @@ print(classification.evidence)
 ```
 
 
+
+## リポジトリ構成と外部RTL
+
+- 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
+- 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, 外部ケースの生成ログ・波形ダンプ。再生成は `external_cases/picorv32/flow_trial_20261119/run_trial.py` で可能です。
+- PicoRV32 など外部RTLは同梱しません。PicoRV32関連のテストと試行スクリプトは、このリポジトリの親ディレクトリに `third_party/picorv32` を置いたときだけ実行されます（無い場合、テストはスキップ扱いで通過します）。
+
+```powershell
+git clone https://github.com/YosysHQ/picorv32 ..\third_party\picorv32
+```

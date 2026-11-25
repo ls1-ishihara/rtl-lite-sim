@@ -1,0 +1,68 @@
+{
+  "baseline_passed": true,
+  "cases": [
+    {
+      "wait_cycles": 0,
+      "cycles": 168,
+      "transactions": 60,
+      "ifetches": 40,
+      "loads": 10,
+      "stores": 10,
+      "store_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "store_cycles": [
+        19,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144,
+        160
+      ],
+      "final_memory_0x3fc": 9,
+      "checks": 13,
+      "passed": true
+    },
+    {
+      "wait_cycles": 2,
+      "cycles": 168,
+      "transactions": 34,
+      "ifetches": 23,
+      "loads": 5,
+      "stores": 6,
+      "store_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "store_cycles": [
+        27,
+        50,
+        78,
+        106,
+        134,
+        162
+      ],
+      "final_memory_0x3fc": 5,
+      "checks": 13,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

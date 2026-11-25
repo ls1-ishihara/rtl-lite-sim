@@ -1,0 +1,9 @@
+{
+  "package": "wavedrom",
+  "version": "3.8.0",
+  "registry_metadata": "https://registry.npmjs.org/wavedrom/3.8.0",
+  "archive": "https://registry.npmjs.org/wavedrom/-/wavedrom-3.8.0.tgz",
+  "verified_archive_integrity": "sha512-nwYKmpoeRAvtkbVb7bstjzW+fxjLnaHM6tYjex41o5Tew1VLf0dN/gUcKGJGfPS3uDkbLdXRas3BKiDZ32GLkA==",
+  "license": "MIT; original LICENSE retained",
+  "usage": "Browser bundle embedded locally in generated HTML; no CDN, uploads or remote rendering."
+}

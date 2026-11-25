@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-11-25T11:41:34.431617+09:00",
+  "scope": "picorv32 ports plus directly declared PC/state signals; no child hierarchy",
+  "signals": [
+    {
+      "name": "resetn",
+      "scope": "input",
+      "width": 1
+    },
+    {
+      "name": "trap",
+      "scope": "output",
+      "width": 1
+    },
+    {
+      "name": "cpu_state",
+      "scope": "TOP internal",
+      "width": 8
+    },
+    {
+      "name": "reg_pc",
+      "scope": "TOP internal",
+      "width": 32
+    },
+    {
+      "name": "reg_next_pc",
+      "scope": "TOP internal",
+      "width": 32
+    },
+    {
+      "name": "mem_valid",
+      "scope": "output",
+      "width": 1
+    },
+    {
+      "name": "mem_ready",
+      "scope": "input",
+      "width": 1
+    },
+    {
+      "name": "mem_instr",
+      "scope": "output",
+      "width": 1
+    },
+    {
+      "name": "mem_addr",
+      "scope": "output",
+      "width": 32
+    },
+    {
+      "name": "mem_wstrb",
+      "scope": "output",
+      "width": 4
+    },
+    {
+      "name": "mem_wdata",
+      "scope": "output",
+      "width": 32
+    },
+    {
+      "name": "mem_rdata",
+      "scope": "input",
+      "width": 32
+    }
+  ],
+  "vcd_sha256": "c9771bd5d51703a81ea087284b3b96481a68b4e1198eda3edd1533c02fdea7d4",
+  "rtl_sha256": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+  "vcd_json_comparisons": 2028,
+  "claims": {
+    "reset_through_P8": true,
+    "reset_released_P9": true,
+    "store_values": true,
+    "store_address_mask": true,
+    "load_values": true,
+    "first_store_C19": true,
+    "first_load_C24": true,
+    "increment_store_C32": true,
+    "add_state_P26": true,
+    "jump_P33": true,
+    "target_P34": true,
+    "target_fetch_C35": true,
+    "steady_period_16": true,
+    "last_store_C160": true,
+    "last_load_C168": true,
+    "trap_always_zero": true
+  }
+}

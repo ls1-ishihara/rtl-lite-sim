@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="991" height="604" viewBox="0 0 991 604">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Consolas,monospace" font-size="12">
+<text x="12" y="22">PicoRV32: PRE-edge samples; HEX buses; cycle is upcoming tick (not ns)</text>
+<text x="12" y="43">Green column: accepted transfer. No physical clock waveform is implied.</text>
+<text x="163" y="67">C25</text>
+<path d="M155 72 V569" stroke="#ddd"/>
+<text x="231" y="67">C26</text>
+<path d="M223 72 V569" stroke="#ddd"/>
+<rect x="291" y="52" width="68" height="517" fill="#e1f4e3"/>
+<text x="299" y="67">C27</text>
+<path d="M291 72 V569" stroke="#ddd"/>
+<text x="367" y="67">C28</text>
+<path d="M359 72 V569" stroke="#ddd"/>
+<text x="435" y="67">C29</text>
+<path d="M427 72 V569" stroke="#ddd"/>
+<rect x="495" y="52" width="68" height="517" fill="#e1f4e3"/>
+<text x="503" y="67">C30</text>
+<path d="M495 72 V569" stroke="#ddd"/>
+<text x="571" y="67">C31</text>
+<path d="M563 72 V569" stroke="#ddd"/>
+<rect x="631" y="52" width="68" height="517" fill="#e1f4e3"/>
+<text x="639" y="67">C32</text>
+<path d="M631 72 V569" stroke="#ddd"/>
+<text x="707" y="67">C33</text>
+<path d="M699 72 V569" stroke="#ddd"/>
+<text x="775" y="67">C34</text>
+<path d="M767 72 V569" stroke="#ddd"/>
+<rect x="835" y="52" width="68" height="517" fill="#e1f4e3"/>
+<text x="843" y="67">C35</text>
+<path d="M835 72 V569" stroke="#ddd"/>
+<text x="911" y="67">C36</text>
+<path d="M903 72 V569" stroke="#ddd"/>
+<text x="8" y="97">mem_valid</text>
+<path d="M155 104 H223" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M223 104 H291 M223 104 V104" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M291 83 H359 M291 104 V83" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M359 104 H427 M359 83 V104" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M427 104 H495 M427 104 V104" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M495 83 H563 M495 104 V83" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M563 104 H631 M563 83 V104" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M631 83 H699 M631 104 V83" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M699 104 H767 M699 83 V104" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M767 104 H835 M767 104 V104" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M835 83 H903 M835 104 V83" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M903 104 H971 M903 83 V104" stroke="#175bb5" fill="none" stroke-width="2"/>
+<text x="8" y="135">mem_ready</text>
+<path d="M155 142 H223" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M223 142 H291 M223 142 V142" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M291 121 H359 M291 142 V121" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M359 142 H427 M359 121 V142" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M427 142 H495 M427 142 V142" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M495 121 H563 M495 142 V121" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M563 142 H631 M563 121 V142" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M631 121 H699 M631 142 V121" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M699 142 H767 M699 121 V142" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M767 142 H835 M767 142 V142" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M835 121 H903 M835 142 V121" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M903 142 H971 M903 121 V142" stroke="#175bb5" fill="none" stroke-width="2"/>
+<text x="8" y="173">mem_xfer</text>
+<path d="M155 180 H223" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M223 180 H291 M223 180 V180" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M291 159 H359 M291 180 V159" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M359 180 H427 M359 159 V180" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M427 180 H495 M427 180 V180" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M495 159 H563 M495 180 V159" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M563 180 H631 M563 159 V180" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M631 159 H699 M631 180 V159" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M699 180 H767 M699 159 V180" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M767 180 H835 M767 180 V180" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M835 159 H903 M835 180 V159" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M903 180 H971 M903 159 V180" stroke="#175bb5" fill="none" stroke-width="2"/>
+<text x="8" y="211">mem_instr</text>
+<path d="M155 218 H223" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M223 218 H291 M223 218 V218" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M291 197 H359 M291 218 V197" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M359 197 H427 M359 197 V197" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M427 197 H495 M427 197 V197" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M495 197 H563 M495 197 V197" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M563 197 H631 M563 197 V197" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M631 218 H699 M631 197 V218" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M699 218 H767 M699 218 V218" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M767 218 H835 M767 218 V218" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M835 197 H903 M835 218 V197" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M903 197 H971 M903 197 V197" stroke="#175bb5" fill="none" stroke-width="2"/>
+<text x="8" y="249">mem_wstrb</text>
+<rect x="155" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="159" y="250">0</text>
+<rect x="223" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="227" y="250">0</text>
+<rect x="291" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="295" y="250">0</text>
+<rect x="359" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="363" y="250">0</text>
+<rect x="427" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="431" y="250">0</text>
+<rect x="495" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="499" y="250">0</text>
+<rect x="563" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="567" y="250">0</text>
+<rect x="631" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="635" y="250">f</text>
+<rect x="699" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="703" y="250">f</text>
+<rect x="767" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="771" y="250">f</text>
+<rect x="835" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="839" y="250">0</text>
+<rect x="903" y="231" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="907" y="250">0</text>
+<text x="8" y="287">mem_addr</text>
+<rect x="155" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="159" y="288">3fc</text>
+<rect x="223" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="227" y="288">3fc</text>
+<rect x="291" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="295" y="288">10</text>
+<rect x="359" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="363" y="288">10</text>
+<rect x="427" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="431" y="288">10</text>
+<rect x="495" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="499" y="288">14</text>
+<rect x="563" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="567" y="288">14</text>
+<rect x="631" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="635" y="288">3fc</text>
+<rect x="699" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="703" y="288">3fc</text>
+<rect x="767" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="771" y="288">3fc</text>
+<rect x="835" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="839" y="288">8</text>
+<rect x="903" y="269" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="907" y="288">8</text>
+<text x="8" y="325">mem_wdata</text>
+<rect x="155" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="159" y="326">0</text>
+<rect x="223" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="227" y="326">0</text>
+<rect x="291" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="295" y="326">0</text>
+<rect x="359" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="363" y="326">0</text>
+<rect x="427" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="431" y="326">0</text>
+<rect x="495" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="499" y="326">0</text>
+<rect x="563" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="567" y="326">0</text>
+<rect x="631" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="635" y="326">1</text>
+<rect x="699" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="703" y="326">1</text>
+<rect x="767" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="771" y="326">1</text>
+<rect x="835" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="839" y="326">1</text>
+<rect x="903" y="307" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="907" y="326">1</text>
+<text x="8" y="363">mem_rdata</text>
+<rect x="155" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="159" y="364">0</text>
+<rect x="223" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="227" y="364">0</text>
+<rect x="291" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="295" y="364">20a023</text>
+<rect x="359" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="363" y="364">20a023</text>
+<rect x="427" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="431" y="364">20a023</text>
+<rect x="495" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="499" y="364">ff5ff06f</text>
+<rect x="563" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="567" y="364">ff5ff06f</text>
+<rect x="631" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="635" y="364">0</text>
+<rect x="699" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="703" y="364">0</text>
+<rect x="767" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="771" y="364">0</text>
+<rect x="835" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="839" y="364">a103</text>
+<rect x="903" y="345" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="907" y="364">a103</text>
+<text x="8" y="401">cpu_state</text>
+<rect x="155" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="159" y="402">40</text>
+<rect x="223" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="227" y="402">20</text>
+<rect x="291" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="295" y="402">8</text>
+<rect x="359" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="363" y="402">40</text>
+<rect x="427" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="431" y="402">20</text>
+<rect x="495" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="499" y="402">2</text>
+<rect x="563" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="567" y="402">2</text>
+<rect x="631" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="635" y="402">2</text>
+<rect x="699" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="703" y="402">40</text>
+<rect x="767" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="771" y="402">40</text>
+<rect x="835" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="839" y="402">40</text>
+<rect x="903" y="383" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="907" y="402">40</text>
+<text x="8" y="439">reg_pc</text>
+<rect x="155" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="159" y="440">8</text>
+<rect x="223" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="227" y="440">c</text>
+<rect x="291" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="295" y="440">c</text>
+<rect x="359" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="363" y="440">c</text>
+<rect x="427" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="431" y="440">10</text>
+<rect x="495" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="499" y="440">10</text>
+<rect x="563" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="567" y="440">10</text>
+<rect x="631" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="635" y="440">10</text>
+<rect x="699" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="703" y="440">10</text>
+<rect x="767" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="771" y="440">14</text>
+<rect x="835" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="839" y="440">8</text>
+<rect x="903" y="421" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="907" y="440">8</text>
+<text x="8" y="477">cpuregs_write</text>
+<path d="M155 463 H223" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M223 484 H291 M223 463 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M291 484 H359 M291 484 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M359 463 H427 M359 484 V463" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M427 484 H495 M427 463 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M495 484 H563 M495 484 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M563 484 H631 M563 484 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M631 484 H699 M631 484 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M699 484 H767 M699 484 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M767 463 H835 M767 484 V463" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M835 484 H903 M835 463 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M903 484 H971 M903 484 V484" stroke="#175bb5" fill="none" stroke-width="2"/>
+<text x="8" y="515">cpuregs_wrdata</text>
+<rect x="155" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="159" y="516">0</text>
+<rect x="223" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="227" y="516">0</text>
+<rect x="291" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="295" y="516">0</text>
+<rect x="359" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="363" y="516">1</text>
+<rect x="427" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="431" y="516">0</text>
+<rect x="495" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="499" y="516">0</text>
+<rect x="563" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="567" y="516">0</text>
+<rect x="631" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="635" y="516">0</text>
+<rect x="699" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="703" y="516">0</text>
+<rect x="767" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="771" y="516">18</text>
+<rect x="835" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="839" y="516">0</text>
+<rect x="903" y="497" width="68" height="28" fill="none" stroke="#aaa"/>
+<text x="907" y="516">0</text>
+<text x="8" y="553">trap</text>
+<path d="M155 560 H223" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M223 560 H291 M223 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M291 560 H359 M291 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M359 560 H427 M359 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M427 560 H495 M427 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M495 560 H563 M495 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M563 560 H631 M563 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M631 560 H699 M631 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M699 560 H767 M699 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M767 560 H835 M767 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M835 560 H903 M835 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+<path d="M903 560 H971 M903 560 V560" stroke="#175bb5" fill="none" stroke-width="2"/>
+</g></svg>
