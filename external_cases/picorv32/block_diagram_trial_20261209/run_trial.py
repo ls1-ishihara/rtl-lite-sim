@@ -362,10 +362,13 @@ def main() -> None:
     ]
     tables = ["# 自動生成: ブロック/エッジ表（run_trial.py）", ""]
     graph_summary = {}
+    ortho_stats = {}
     for step, name, scope_name, cfg in figures:
         t = time.perf_counter()
         graph = blockdiag.build_graph(route_a[scope_name], cfg)
-        svg, stats = blockdiag.render_svg(graph, cfg)
+        started = time.perf_counter()
+        svg, stats = blockdiag.render_svg(graph, cfg, style="ortho")
+        ortho_stats[name] = {**stats, "render_seconds": round(time.perf_counter() - started, 3)}
         (FIGURES / f"{name}.svg").write_text(svg, encoding="utf-8")
         same_as_b = None
         if route_b:
@@ -374,12 +377,39 @@ def main() -> None:
                 {b["title"] for b in graph["blocks"]} == {b["title"] for b in graph_b["blocks"]}
         dump(f"graph_{name}.json", {"stats": stats, "edges_identical_to_routeB": same_as_b, **graph})
         tables.append(md_tables(f"{name}（{scope_name}）", graph))
-        graph_summary[name] = {**{k: v for k, v in stats.items() if k != "layer_of"},
-                               "edges_identical_to_routeB": same_as_b}
-        stamp(step, f"作図: figures/{name}.svg", "OK", t, **graph_summary[name])
+        graph_summary[name] = {**{k: v for k, v in stats.items() if k not in ("layer_of", "ortho")},
+                               "ortho_trials": stats["ortho"]["trials"], "edges_identical_to_routeB": same_as_b}
+        stamp(step, f"作図: figures/{name}.svg（直交配線）", "OK", t, **graph_summary[name])
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
     if crosscheck:
         dump("crosscheck.json", crosscheck)
+
+    # T7 直交化の後処理の効果: 後処理前（曲線）の図を figures/curved/ に出し、経路の計測値を比べる
+    t = time.perf_counter()
+    curved_dir = FIGURES / "curved"
+    curved_dir.mkdir(exist_ok=True)
+    metrics = {}
+    for _, name, scope_name, cfg in figures:
+        graph = blockdiag.build_graph(route_a[scope_name], cfg)
+        started = time.perf_counter()
+        svg, curved = blockdiag.render_svg(graph, cfg, style="curved")
+        curved_seconds = time.perf_counter() - started
+        (curved_dir / f"{name}.svg").write_text(svg, encoding="utf-8")
+        ortho = ortho_stats[name]
+        metrics[name] = {
+            "curved": {"figure": f"figures/curved/{name}.svg", "width": curved["width"], "height": curved["height"],
+                       "render_seconds": round(curved_seconds, 3), **curved["route"]},
+            "ortho": {"figure": f"figures/{name}.svg", "width": ortho["width"], "height": ortho["height"],
+                      "render_seconds": ortho["render_seconds"], **ortho["route"],
+                      "trials": ortho["ortho"]["trials"], "tracks": ortho["ortho"]["tracks"]},
+            "ortho_bends_by_edge": ortho["ortho"]["bends_by_edge"],
+        }
+    dump("ortho_metrics.json", {"params": {k: getattr(blockdiag, k) for k in dir(blockdiag) if k.startswith("ORTHO_")},
+                                "figures": metrics})
+    stamp("T7", "直交化の後処理の効果（後処理前の曲線版 figures/curved/ と比較）", "OK", t,
+          **{name: {key: f"{m['curved'][key]} → {m['ortho'][key]}" for key in (
+              "bends_total", "bends_max", "straight_edges", "edges_over_2_bends", "edge_crossings",
+              "line_overlaps", "edges_through_blocks", "height")} for name, m in metrics.items()})
 
     dump("trial_log.json", TIMELINE)
     scripts = ["run_trial.py", "frontend_rtlsim.py", "frontend_pyslang.py", "blockdiag.py"]
@@ -393,6 +423,7 @@ def main() -> None:
         "rtl_lite_sim_sha256": {name: sha256(rtlsim_src / name) for name in (
             "parser.py", "grammar.lark", "ast_nodes.py", "literals.py", "elaborate.py", "evaluator.py", "api.py")},
         "script_sha256": {s: sha256(OUT / s) for s in scripts},
+        "ortho_params": {k: getattr(blockdiag, k) for k in dir(blockdiag) if k.startswith("ORTHO_")},
         "python": sys.version,
         "lark": lark.__version__,
         "pyslang": (json.loads((RESULTS / "routeB_scopes.json").read_text(encoding="utf-8"))["tool"]["pyslang"]

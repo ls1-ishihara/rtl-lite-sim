@@ -1,12 +1,47 @@
 {
  "stats": {
+  "style": "ortho",
   "layers": 6,
   "crossings": 6,
   "edges": 19,
   "backward_edges": 4,
   "blocks": 13,
-  "width": 2452,
-  "height": 950,
+  "width": 2402,
+  "height": 975,
+  "route": {
+   "bends_total": 8,
+   "bends_max": 2,
+   "straight_edges": 15,
+   "edges_over_2_bends": 0,
+   "edge_crossings": 6,
+   "line_overlaps": 0,
+   "edges_through_blocks": 0
+  },
+  "ortho": {
+   "trials": 64,
+   "tracks": 4,
+   "bends_by_edge": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 2,
+    "7": 0,
+    "8": 0,
+    "9": 2,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 2,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 2,
+    "19": 0
+   }
+  },
   "layer_of": {
    "out:iomem": 5,
    "in:iomem": 0,
