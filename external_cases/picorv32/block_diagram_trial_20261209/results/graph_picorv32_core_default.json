@@ -1,0 +1,2753 @@
+{
+ "stats": {
+  "layers": 7,
+  "crossings": 3,
+  "edges": 24,
+  "backward_edges": 4,
+  "blocks": 16,
+  "width": 2569,
+  "height": 1316,
+  "layer_of": {
+   "out:trap": 6,
+   "out:mem": 6,
+   "in:mem": 0,
+   "out:mem_la": 6,
+   "out:pcpi": 6,
+   "in:pcpi": 0,
+   "in:irq": 0,
+   "out:irq": 6,
+   "out:trace": 6,
+   "sec:header": 5,
+   "sec:Internal PCPI Cores": 3,
+   "sec:Memory Interface": 1,
+   "sec:Instruction Decoder": 2,
+   "sec:Main State Machine": 4,
+   "rule:alu": 5,
+   "rule:regif": 3
+  }
+ },
+ "edges_identical_to_routeB": true,
+ "scope": "picorv32",
+ "module": "picorv32",
+ "blocks": [
+  {
+   "id": "out:trap",
+   "kind": "port_out",
+   "title": "トラップ（出力）",
+   "sub": [
+    "trap"
+   ],
+   "members": [
+    {
+     "id": "port trap",
+     "reads": [
+      "trap"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "trap"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "trap",
+     "dir": "output",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "out:mem",
+   "kind": "port_out",
+   "title": "メモリI/F（出力）",
+   "sub": [
+    "mem_addr",
+    "mem_instr",
+    "mem_valid",
+    "mem_wdata",
+    "mem_wstrb"
+   ],
+   "members": [
+    {
+     "id": "port mem_valid",
+     "reads": [
+      "mem_valid"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_instr",
+     "reads": [
+      "mem_instr"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_addr",
+     "reads": [
+      "mem_addr"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_wdata",
+     "reads": [
+      "mem_wdata"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_wstrb",
+     "reads": [
+      "mem_wstrb"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "mem_addr",
+    "mem_instr",
+    "mem_valid",
+    "mem_wdata",
+    "mem_wstrb"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "mem_valid",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "mem_instr",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "mem_addr",
+     "dir": "output",
+     "width": 32
+    },
+    {
+     "name": "mem_wdata",
+     "dir": "output",
+     "width": 32
+    },
+    {
+     "name": "mem_wstrb",
+     "dir": "output",
+     "width": 4
+    }
+   ]
+  },
+  {
+   "id": "in:mem",
+   "kind": "port_in",
+   "title": "メモリI/F（入力）",
+   "sub": [
+    "mem_rdata",
+    "mem_ready"
+   ],
+   "members": [
+    {
+     "id": "port mem_ready",
+     "reads": [],
+     "writes": [
+      "mem_ready"
+     ]
+    },
+    {
+     "id": "port mem_rdata",
+     "reads": [],
+     "writes": [
+      "mem_rdata"
+     ]
+    }
+   ],
+   "reads": [],
+   "writes": [
+    "mem_rdata",
+    "mem_ready"
+   ],
+   "ports": [
+    {
+     "name": "mem_ready",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "mem_rdata",
+     "dir": "input",
+     "width": 32
+    }
+   ]
+  },
+  {
+   "id": "out:mem_la",
+   "kind": "port_out",
+   "title": "先読みメモリI/F（出力）",
+   "sub": [
+    "mem_la_addr",
+    "mem_la_read",
+    "mem_la_wdata",
+    "mem_la_write",
+    "mem_la_wstrb"
+   ],
+   "members": [
+    {
+     "id": "port mem_la_read",
+     "reads": [
+      "mem_la_read"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_la_write",
+     "reads": [
+      "mem_la_write"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_la_addr",
+     "reads": [
+      "mem_la_addr"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_la_wdata",
+     "reads": [
+      "mem_la_wdata"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port mem_la_wstrb",
+     "reads": [
+      "mem_la_wstrb"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "mem_la_addr",
+    "mem_la_read",
+    "mem_la_wdata",
+    "mem_la_write",
+    "mem_la_wstrb"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "mem_la_read",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "mem_la_write",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "mem_la_addr",
+     "dir": "output",
+     "width": 32
+    },
+    {
+     "name": "mem_la_wdata",
+     "dir": "output",
+     "width": 32
+    },
+    {
+     "name": "mem_la_wstrb",
+     "dir": "output",
+     "width": 4
+    }
+   ]
+  },
+  {
+   "id": "out:pcpi",
+   "kind": "port_out",
+   "title": "PCPI（出力）",
+   "sub": [
+    "pcpi_insn",
+    "pcpi_rs[1-2]",
+    "pcpi_valid"
+   ],
+   "members": [
+    {
+     "id": "port pcpi_valid",
+     "reads": [
+      "pcpi_valid"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port pcpi_insn",
+     "reads": [
+      "pcpi_insn"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port pcpi_rs1",
+     "reads": [
+      "pcpi_rs1"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port pcpi_rs2",
+     "reads": [
+      "pcpi_rs2"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "pcpi_insn",
+    "pcpi_rs1",
+    "pcpi_rs2",
+    "pcpi_valid"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "pcpi_valid",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "pcpi_insn",
+     "dir": "output",
+     "width": 32
+    },
+    {
+     "name": "pcpi_rs1",
+     "dir": "output",
+     "width": 32
+    },
+    {
+     "name": "pcpi_rs2",
+     "dir": "output",
+     "width": 32
+    }
+   ]
+  },
+  {
+   "id": "in:pcpi",
+   "kind": "port_in",
+   "title": "PCPI（入力）",
+   "sub": [
+    "pcpi_rd",
+    "pcpi_ready",
+    "pcpi_wait",
+    "pcpi_wr"
+   ],
+   "members": [
+    {
+     "id": "port pcpi_wr",
+     "reads": [],
+     "writes": [
+      "pcpi_wr"
+     ]
+    },
+    {
+     "id": "port pcpi_rd",
+     "reads": [],
+     "writes": [
+      "pcpi_rd"
+     ]
+    },
+    {
+     "id": "port pcpi_wait",
+     "reads": [],
+     "writes": [
+      "pcpi_wait"
+     ]
+    },
+    {
+     "id": "port pcpi_ready",
+     "reads": [],
+     "writes": [
+      "pcpi_ready"
+     ]
+    }
+   ],
+   "reads": [],
+   "writes": [
+    "pcpi_rd",
+    "pcpi_ready",
+    "pcpi_wait",
+    "pcpi_wr"
+   ],
+   "ports": [
+    {
+     "name": "pcpi_wr",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "pcpi_rd",
+     "dir": "input",
+     "width": 32
+    },
+    {
+     "name": "pcpi_wait",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "pcpi_ready",
+     "dir": "input",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "in:irq",
+   "kind": "port_in",
+   "title": "割込み（入力）",
+   "sub": [
+    "irq"
+   ],
+   "members": [
+    {
+     "id": "port irq",
+     "reads": [],
+     "writes": [
+      "irq"
+     ]
+    }
+   ],
+   "reads": [],
+   "writes": [
+    "irq"
+   ],
+   "ports": [
+    {
+     "name": "irq",
+     "dir": "input",
+     "width": 32
+    }
+   ]
+  },
+  {
+   "id": "out:irq",
+   "kind": "port_out",
+   "title": "割込み（出力）",
+   "sub": [
+    "eoi"
+   ],
+   "members": [
+    {
+     "id": "port eoi",
+     "reads": [
+      "eoi"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "eoi"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "eoi",
+     "dir": "output",
+     "width": 32
+    }
+   ]
+  },
+  {
+   "id": "out:trace",
+   "kind": "port_out",
+   "title": "トレース（出力）",
+   "sub": [
+    "trace_data",
+    "trace_valid"
+   ],
+   "members": [
+    {
+     "id": "port trace_valid",
+     "reads": [
+      "trace_valid"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port trace_data",
+     "reads": [
+      "trace_data"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "trace_data",
+    "trace_valid"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "trace_valid",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "trace_data",
+     "dir": "output",
+     "width": 36
+    }
+   ]
+  },
+  {
+   "id": "sec:header",
+   "kind": "section",
+   "title": "冒頭部（最初の節見出しより前）",
+   "sub": [
+    "書込み: pcpi_rs[1-2]",
+    "assign×2",
+    "picorv32.v:191–192"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picorv32.v:191",
+     "reads": [
+      "reg_op1"
+     ],
+     "writes": [
+      "pcpi_rs1"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:192",
+     "reads": [
+      "reg_op2"
+     ],
+     "writes": [
+      "pcpi_rs2"
+     ],
+     "kind": "assign",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "reg_op1",
+    "reg_op2"
+   ],
+   "writes": [
+    "pcpi_rs1",
+    "pcpi_rs2"
+   ],
+   "gloss": "書込み: pcpi_rs[1-2]",
+   "evidence": "picorv32.v:191–192"
+  },
+  {
+   "id": "sec:Internal PCPI Cores",
+   "kind": "section",
+   "title": "Internal PCPI Cores",
+   "sub": [
+    "内部PCPIコア応答の選択",
+    "assign×8 / always@*×1",
+    "picorv32.v:299–325"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picorv32.v:299",
+     "reads": [],
+     "writes": [
+      "pcpi_mul_wr"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:300",
+     "reads": [],
+     "writes": [
+      "pcpi_mul_rd"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:301",
+     "reads": [],
+     "writes": [
+      "pcpi_mul_wait"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:302",
+     "reads": [],
+     "writes": [
+      "pcpi_mul_ready"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:319",
+     "reads": [],
+     "writes": [
+      "pcpi_div_wr"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:320",
+     "reads": [],
+     "writes": [
+      "pcpi_div_rd"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:321",
+     "reads": [],
+     "writes": [
+      "pcpi_div_wait"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:322",
+     "reads": [],
+     "writes": [
+      "pcpi_div_ready"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:325",
+     "reads": [
+      "pcpi_div_rd",
+      "pcpi_div_ready",
+      "pcpi_div_wait",
+      "pcpi_div_wr",
+      "pcpi_mul_rd",
+      "pcpi_mul_ready",
+      "pcpi_mul_wait",
+      "pcpi_mul_wr",
+      "pcpi_rd",
+      "pcpi_ready",
+      "pcpi_wait",
+      "pcpi_wr"
+     ],
+     "writes": [
+      "pcpi_int_rd",
+      "pcpi_int_ready",
+      "pcpi_int_wait",
+      "pcpi_int_wr"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "pcpi_div_rd",
+    "pcpi_div_ready",
+    "pcpi_div_wait",
+    "pcpi_div_wr",
+    "pcpi_mul_rd",
+    "pcpi_mul_ready",
+    "pcpi_mul_wait",
+    "pcpi_mul_wr",
+    "pcpi_rd",
+    "pcpi_ready",
+    "pcpi_wait",
+    "pcpi_wr"
+   ],
+   "writes": [
+    "pcpi_div_rd",
+    "pcpi_div_ready",
+    "pcpi_div_wait",
+    "pcpi_div_wr",
+    "pcpi_int_rd",
+    "pcpi_int_ready",
+    "pcpi_int_wait",
+    "pcpi_int_wr",
+    "pcpi_mul_rd",
+    "pcpi_mul_ready",
+    "pcpi_mul_wait",
+    "pcpi_mul_wr"
+   ],
+   "gloss": "内部PCPIコア応答の選択",
+   "evidence": "picorv32.v:299–325"
+  },
+  {
+   "id": "sec:Memory Interface",
+   "kind": "section",
+   "title": "Memory Interface",
+   "sub": [
+    "メモリインタフェース",
+    "wire初期化×4 / assign×6 / always(FF)×3 / always@*×1",
+    "picorv32.v:362–565"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picorv32.v:362",
+     "reads": [
+      "mem_do_prefetch",
+      "mem_do_rinst",
+      "mem_la_secondword",
+      "next_pc"
+     ],
+     "writes": [
+      "mem_la_firstword"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:363",
+     "reads": [
+      "last_mem_valid",
+      "mem_la_firstword",
+      "mem_la_firstword_reg",
+      "mem_xfer"
+     ],
+     "writes": [
+      "mem_la_firstword_xfer"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:372",
+     "reads": [
+      "clear_prefetched_high_word",
+      "mem_la_firstword",
+      "prefetched_high_word"
+     ],
+     "writes": [
+      "mem_la_use_prefetched_high_word"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:373",
+     "reads": [
+      "mem_do_rinst",
+      "mem_la_use_prefetched_high_word",
+      "mem_ready",
+      "mem_valid"
+     ],
+     "writes": [
+      "mem_xfer"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:376",
+     "reads": [
+      "mem_do_rdata",
+      "mem_do_rinst",
+      "mem_do_wdata",
+      "mem_la_firstword",
+      "mem_rdata_latched",
+      "mem_state",
+      "mem_xfer"
+     ],
+     "writes": [
+      "mem_done"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:379",
+     "reads": [
+      "mem_do_wdata",
+      "mem_state"
+     ],
+     "writes": [
+      "mem_la_write"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:380",
+     "reads": [
+      "last_mem_valid",
+      "mem_do_prefetch",
+      "mem_do_rdata",
+      "mem_do_rinst",
+      "mem_la_firstword",
+      "mem_la_firstword_reg",
+      "mem_la_secondword",
+      "mem_la_use_prefetched_high_word",
+      "mem_rdata_latched",
+      "mem_state",
+      "mem_xfer"
+     ],
+     "writes": [
+      "mem_la_read"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:382",
+     "reads": [
+      "mem_do_prefetch",
+      "mem_do_rinst",
+      "mem_la_firstword_xfer",
+      "next_pc",
+      "reg_op1"
+     ],
+     "writes": [
+      "mem_la_addr"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:384",
+     "reads": [
+      "mem_rdata",
+      "mem_rdata_q",
+      "mem_xfer"
+     ],
+     "writes": [
+      "mem_rdata_latched_noshuffle"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:386",
+     "reads": [
+      "mem_16bit_buffer",
+      "mem_la_firstword",
+      "mem_la_secondword",
+      "mem_la_use_prefetched_high_word",
+      "mem_rdata_latched_noshuffle"
+     ],
+     "writes": [
+      "mem_rdata_latched"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:390",
+     "reads": [
+      "last_mem_valid",
+      "mem_la_firstword",
+      "mem_ready",
+      "mem_valid"
+     ],
+     "writes": [
+      "last_mem_valid",
+      "mem_la_firstword_reg"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:401",
+     "reads": [
+      "mem_rdata",
+      "mem_wordsize",
+      "reg_op1",
+      "reg_op2"
+     ],
+     "writes": [
+      "mem_la_wdata",
+      "mem_la_wstrb",
+      "mem_rdata_word"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:430",
+     "reads": [
+      "mem_do_prefetch",
+      "mem_do_rinst",
+      "mem_done",
+      "mem_rdata",
+      "mem_rdata_latched",
+      "mem_xfer"
+     ],
+     "writes": [
+      "mem_rdata_q",
+      "next_insn_opcode"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:565",
+     "reads": [
+      "clear_prefetched_high_word",
+      "mem_do_prefetch",
+      "mem_do_rdata",
+      "mem_do_rinst",
+      "mem_do_wdata",
+      "mem_la_addr",
+      "mem_la_read",
+      "mem_la_secondword",
+      "mem_la_use_prefetched_high_word",
+      "mem_la_wdata",
+      "mem_la_write",
+      "mem_la_wstrb",
+      "mem_rdata",
+      "mem_ready",
+      "mem_state",
+      "mem_xfer",
+      "trap"
+     ],
+     "writes": [
+      "mem_16bit_buffer",
+      "mem_addr",
+      "mem_instr",
+      "mem_la_secondword",
+      "mem_state",
+      "mem_valid",
+      "mem_wdata",
+      "mem_wstrb",
+      "prefetched_high_word"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "clear_prefetched_high_word",
+    "last_mem_valid",
+    "mem_16bit_buffer",
+    "mem_do_prefetch",
+    "mem_do_rdata",
+    "mem_do_rinst",
+    "mem_do_wdata",
+    "mem_done",
+    "mem_la_addr",
+    "mem_la_firstword",
+    "mem_la_firstword_reg",
+    "mem_la_firstword_xfer",
+    "mem_la_read",
+    "mem_la_secondword",
+    "mem_la_use_prefetched_high_word",
+    "mem_la_wdata",
+    "mem_la_write",
+    "mem_la_wstrb",
+    "mem_rdata",
+    "mem_rdata_latched",
+    "mem_rdata_latched_noshuffle",
+    "mem_rdata_q",
+    "mem_ready",
+    "mem_state",
+    "mem_valid",
+    "mem_wordsize",
+    "mem_xfer",
+    "next_pc",
+    "prefetched_high_word",
+    "reg_op1",
+    "reg_op2",
+    "trap"
+   ],
+   "writes": [
+    "last_mem_valid",
+    "mem_16bit_buffer",
+    "mem_addr",
+    "mem_done",
+    "mem_instr",
+    "mem_la_addr",
+    "mem_la_firstword",
+    "mem_la_firstword_reg",
+    "mem_la_firstword_xfer",
+    "mem_la_read",
+    "mem_la_secondword",
+    "mem_la_use_prefetched_high_word",
+    "mem_la_wdata",
+    "mem_la_write",
+    "mem_la_wstrb",
+    "mem_rdata_latched",
+    "mem_rdata_latched_noshuffle",
+    "mem_rdata_q",
+    "mem_rdata_word",
+    "mem_state",
+    "mem_valid",
+    "mem_wdata",
+    "mem_wstrb",
+    "mem_xfer",
+    "next_insn_opcode",
+    "prefetched_high_word"
+   ],
+   "gloss": "メモリインタフェース",
+   "evidence": "picorv32.v:362–565"
+  },
+  {
+   "id": "sec:Instruction Decoder",
+   "kind": "section",
+   "title": "Instruction Decoder",
+   "sub": [
+    "命令デコーダ",
+    "assign×2 / always@*×2 / always(FF)×2",
+    "picorv32.v:679–858"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picorv32.v:679",
+     "reads": [
+      "instr_add",
+      "instr_addi",
+      "instr_and",
+      "instr_andi",
+      "instr_auipc",
+      "instr_beq",
+      "instr_bge",
+      "instr_bgeu",
+      "instr_blt",
+      "instr_bltu",
+      "instr_bne",
+      "instr_fence",
+      "instr_getq",
+      "instr_jal",
+      "instr_jalr",
+      "instr_lb",
+      "instr_lbu",
+      "instr_lh",
+      "instr_lhu",
+      "instr_lui",
+      "instr_lw",
+      "instr_maskirq",
+      "instr_or",
+      "instr_ori",
+      "instr_rdcycle",
+      "instr_rdcycleh",
+      "instr_rdinstr",
+      "instr_rdinstrh",
+      "instr_retirq",
+      "instr_sb",
+      "instr_setq",
+      "instr_sh",
+      "instr_sll",
+      "instr_slli",
+      "instr_slt",
+      "instr_slti",
+      "instr_sltiu",
+      "instr_sltu",
+      "instr_sra",
+      "instr_srai",
+      "instr_srl",
+      "instr_srli",
+      "instr_sub",
+      "instr_sw",
+      "instr_timer",
+      "instr_waitirq",
+      "instr_xor",
+      "instr_xori"
+     ],
+     "writes": [
+      "instr_trap"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:688",
+     "reads": [
+      "instr_rdcycle",
+      "instr_rdcycleh",
+      "instr_rdinstr",
+      "instr_rdinstrh"
+     ],
+     "writes": [
+      "is_rdcycle_rdcycleh_rdinstr_rdinstrh"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:701",
+     "reads": [
+      "instr_add",
+      "instr_addi",
+      "instr_and",
+      "instr_andi",
+      "instr_auipc",
+      "instr_beq",
+      "instr_bge",
+      "instr_bgeu",
+      "instr_blt",
+      "instr_bltu",
+      "instr_bne",
+      "instr_fence",
+      "instr_getq",
+      "instr_jal",
+      "instr_jalr",
+      "instr_lb",
+      "instr_lbu",
+      "instr_lh",
+      "instr_lhu",
+      "instr_lui",
+      "instr_lw",
+      "instr_maskirq",
+      "instr_or",
+      "instr_ori",
+      "instr_rdcycle",
+      "instr_rdcycleh",
+      "instr_rdinstr",
+      "instr_rdinstrh",
+      "instr_retirq",
+      "instr_sb",
+      "instr_setq",
+      "instr_sh",
+      "instr_sll",
+      "instr_slli",
+      "instr_slt",
+      "instr_slti",
+      "instr_sltiu",
+      "instr_sltu",
+      "instr_sra",
+      "instr_srai",
+      "instr_srl",
+      "instr_srli",
+      "instr_sub",
+      "instr_sw",
+      "instr_timer",
+      "instr_waitirq",
+      "instr_xor",
+      "instr_xori"
+     ],
+     "writes": [
+      "new_ascii_instr"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:778",
+     "reads": [
+      "dbg_ascii_instr",
+      "dbg_insn_imm",
+      "dbg_insn_opcode",
+      "dbg_insn_rd",
+      "dbg_insn_rs1",
+      "dbg_insn_rs2",
+      "decoded_imm",
+      "decoded_rd",
+      "decoded_rs1",
+      "decoded_rs2",
+      "decoder_trigger_q",
+      "launch_next_insn",
+      "new_ascii_instr",
+      "next_insn_opcode",
+      "next_pc",
+      "trap"
+     ],
+     "writes": [
+      "cached_ascii_instr",
+      "cached_insn_imm",
+      "cached_insn_opcode",
+      "cached_insn_rd",
+      "cached_insn_rs1",
+      "cached_insn_rs2",
+      "dbg_insn_addr",
+      "dbg_next",
+      "dbg_valid_insn",
+      "q_ascii_instr",
+      "q_insn_imm",
+      "q_insn_opcode",
+      "q_insn_rd",
+      "q_insn_rs1",
+      "q_insn_rs2"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:809",
+     "reads": [
+      "cached_ascii_instr",
+      "cached_insn_imm",
+      "cached_insn_opcode",
+      "cached_insn_rd",
+      "cached_insn_rs1",
+      "cached_insn_rs2",
+      "dbg_next",
+      "decoded_imm",
+      "decoded_rd",
+      "decoded_rs1",
+      "decoded_rs2",
+      "decoder_pseudo_trigger_q",
+      "new_ascii_instr",
+      "next_insn_opcode",
+      "q_ascii_instr",
+      "q_insn_imm",
+      "q_insn_opcode",
+      "q_insn_rd",
+      "q_insn_rs1",
+      "q_insn_rs2"
+     ],
+     "writes": [
+      "dbg_ascii_instr",
+      "dbg_insn_imm",
+      "dbg_insn_opcode",
+      "dbg_insn_rd",
+      "dbg_insn_rs1",
+      "dbg_insn_rs2"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:858",
+     "reads": [
+      "decoded_imm_j",
+      "decoder_pseudo_trigger",
+      "decoder_trigger",
+      "instr_add",
+      "instr_addi",
+      "instr_auipc",
+      "instr_blt",
+      "instr_bltu",
+      "instr_jal",
+      "instr_jalr",
+      "instr_lbu",
+      "instr_lhu",
+      "instr_lui",
+      "instr_lw",
+      "instr_slt",
+      "instr_slti",
+      "instr_sltiu",
+      "instr_sltu",
+      "instr_sub",
+      "is_alu_reg_imm",
+      "is_alu_reg_reg",
+      "is_beq_bne_blt_bge_bltu_bgeu",
+      "is_lb_lh_lw_lbu_lhu",
+      "is_sb_sh_sw",
+      "mem_do_rinst",
+      "mem_done",
+      "mem_rdata_latched",
+      "mem_rdata_q"
+     ],
+     "writes": [
+      "compressed_instr",
+      "decoded_imm",
+      "decoded_imm_j",
+      "decoded_rd",
+      "decoded_rs1",
+      "decoded_rs2",
+      "instr_add",
+      "instr_addi",
+      "instr_and",
+      "instr_andi",
+      "instr_auipc",
+      "instr_beq",
+      "instr_bge",
+      "instr_bgeu",
+      "instr_blt",
+      "instr_bltu",
+      "instr_bne",
+      "instr_ecall_ebreak",
+      "instr_fence",
+      "instr_getq",
+      "instr_jal",
+      "instr_jalr",
+      "instr_lb",
+      "instr_lbu",
+      "instr_lh",
+      "instr_lhu",
+      "instr_lui",
+      "instr_lw",
+      "instr_maskirq",
+      "instr_or",
+      "instr_ori",
+      "instr_rdcycle",
+      "instr_rdcycleh",
+      "instr_rdinstr",
+      "instr_rdinstrh",
+      "instr_retirq",
+      "instr_sb",
+      "instr_setq",
+      "instr_sh",
+      "instr_sll",
+      "instr_slli",
+      "instr_slt",
+      "instr_slti",
+      "instr_sltiu",
+      "instr_sltu",
+      "instr_sra",
+      "instr_srai",
+      "instr_srl",
+      "instr_srli",
+      "instr_sub",
+      "instr_sw",
+      "instr_timer",
+      "instr_waitirq",
+      "instr_xor",
+      "instr_xori",
+      "is_alu_reg_imm",
+      "is_alu_reg_reg",
+      "is_beq_bne_blt_bge_bltu_bgeu",
+      "is_compare",
+      "is_jalr_addi_slti_sltiu_xori_ori_andi",
+      "is_lb_lh_lw_lbu_lhu",
+      "is_lbu_lhu_lw",
+      "is_lui_auipc_jal",
+      "is_lui_auipc_jal_jalr_addi_add_sub",
+      "is_sb_sh_sw",
+      "is_sll_srl_sra",
+      "is_slli_srli_srai",
+      "is_slti_blt_slt",
+      "is_sltiu_bltu_sltu",
+      "pcpi_insn"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "cached_ascii_instr",
+    "cached_insn_imm",
+    "cached_insn_opcode",
+    "cached_insn_rd",
+    "cached_insn_rs1",
+    "cached_insn_rs2",
+    "dbg_ascii_instr",
+    "dbg_insn_imm",
+    "dbg_insn_opcode",
+    "dbg_insn_rd",
+    "dbg_insn_rs1",
+    "dbg_insn_rs2",
+    "dbg_next",
+    "decoded_imm",
+    "decoded_imm_j",
+    "decoded_rd",
+    "decoded_rs1",
+    "decoded_rs2",
+    "decoder_pseudo_trigger",
+    "decoder_pseudo_trigger_q",
+    "decoder_trigger",
+    "decoder_trigger_q",
+    "instr_add",
+    "instr_addi",
+    "instr_and",
+    "instr_andi",
+    "instr_auipc",
+    "instr_beq",
+    "instr_bge",
+    "instr_bgeu",
+    "instr_blt",
+    "instr_bltu",
+    "instr_bne",
+    "instr_fence",
+    "instr_getq",
+    "instr_jal",
+    "instr_jalr",
+    "instr_lb",
+    "instr_lbu",
+    "instr_lh",
+    "instr_lhu",
+    "instr_lui",
+    "instr_lw",
+    "instr_maskirq",
+    "instr_or",
+    "instr_ori",
+    "instr_rdcycle",
+    "instr_rdcycleh",
+    "instr_rdinstr",
+    "instr_rdinstrh",
+    "instr_retirq",
+    "instr_sb",
+    "instr_setq",
+    "instr_sh",
+    "instr_sll",
+    "instr_slli",
+    "instr_slt",
+    "instr_slti",
+    "instr_sltiu",
+    "instr_sltu",
+    "instr_sra",
+    "instr_srai",
+    "instr_srl",
+    "instr_srli",
+    "instr_sub",
+    "instr_sw",
+    "instr_timer",
+    "instr_waitirq",
+    "instr_xor",
+    "instr_xori",
+    "is_alu_reg_imm",
+    "is_alu_reg_reg",
+    "is_beq_bne_blt_bge_bltu_bgeu",
+    "is_lb_lh_lw_lbu_lhu",
+    "is_sb_sh_sw",
+    "launch_next_insn",
+    "mem_do_rinst",
+    "mem_done",
+    "mem_rdata_latched",
+    "mem_rdata_q",
+    "new_ascii_instr",
+    "next_insn_opcode",
+    "next_pc",
+    "q_ascii_instr",
+    "q_insn_imm",
+    "q_insn_opcode",
+    "q_insn_rd",
+    "q_insn_rs1",
+    "q_insn_rs2",
+    "trap"
+   ],
+   "writes": [
+    "cached_ascii_instr",
+    "cached_insn_imm",
+    "cached_insn_opcode",
+    "cached_insn_rd",
+    "cached_insn_rs1",
+    "cached_insn_rs2",
+    "compressed_instr",
+    "dbg_ascii_instr",
+    "dbg_insn_addr",
+    "dbg_insn_imm",
+    "dbg_insn_opcode",
+    "dbg_insn_rd",
+    "dbg_insn_rs1",
+    "dbg_insn_rs2",
+    "dbg_next",
+    "dbg_valid_insn",
+    "decoded_imm",
+    "decoded_imm_j",
+    "decoded_rd",
+    "decoded_rs1",
+    "decoded_rs2",
+    "instr_add",
+    "instr_addi",
+    "instr_and",
+    "instr_andi",
+    "instr_auipc",
+    "instr_beq",
+    "instr_bge",
+    "instr_bgeu",
+    "instr_blt",
+    "instr_bltu",
+    "instr_bne",
+    "instr_ecall_ebreak",
+    "instr_fence",
+    "instr_getq",
+    "instr_jal",
+    "instr_jalr",
+    "instr_lb",
+    "instr_lbu",
+    "instr_lh",
+    "instr_lhu",
+    "instr_lui",
+    "instr_lw",
+    "instr_maskirq",
+    "instr_or",
+    "instr_ori",
+    "instr_rdcycle",
+    "instr_rdcycleh",
+    "instr_rdinstr",
+    "instr_rdinstrh",
+    "instr_retirq",
+    "instr_sb",
+    "instr_setq",
+    "instr_sh",
+    "instr_sll",
+    "instr_slli",
+    "instr_slt",
+    "instr_slti",
+    "instr_sltiu",
+    "instr_sltu",
+    "instr_sra",
+    "instr_srai",
+    "instr_srl",
+    "instr_srli",
+    "instr_sub",
+    "instr_sw",
+    "instr_timer",
+    "instr_trap",
+    "instr_waitirq",
+    "instr_xor",
+    "instr_xori",
+    "is_alu_reg_imm",
+    "is_alu_reg_reg",
+    "is_beq_bne_blt_bge_bltu_bgeu",
+    "is_compare",
+    "is_jalr_addi_slti_sltiu_xori_ori_andi",
+    "is_lb_lh_lw_lbu_lhu",
+    "is_lbu_lhu_lw",
+    "is_lui_auipc_jal",
+    "is_lui_auipc_jal_jalr_addi_add_sub",
+    "is_rdcycle_rdcycleh_rdinstr_rdinstrh",
+    "is_sb_sh_sw",
+    "is_sll_srl_sra",
+    "is_slli_srli_srai",
+    "is_slti_blt_slt",
+    "is_sltiu_bltu_sltu",
+    "new_ascii_instr",
+    "pcpi_insn",
+    "q_ascii_instr",
+    "q_insn_imm",
+    "q_insn_opcode",
+    "q_insn_rd",
+    "q_insn_rs1",
+    "q_insn_rs2"
+   ],
+   "gloss": "命令デコーダ",
+   "evidence": "picorv32.v:679–858"
+  },
+  {
+   "id": "sec:Main State Machine",
+   "kind": "section",
+   "title": "Main State Machine",
+   "sub": [
+    "メインステートマシン",
+    "assign×2 / always(FF)×2 / always@*×1",
+    "picorv32.v:1213–1402"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picorv32.v:1213",
+     "reads": [
+      "latched_branch",
+      "latched_store",
+      "reg_next_pc",
+      "reg_out"
+     ],
+     "writes": [
+      "next_pc"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:1293",
+     "reads": [
+      "clear_prefetched_high_word"
+     ],
+     "writes": [
+      "clear_prefetched_high_word_q"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:1295",
+     "reads": [
+      "clear_prefetched_high_word_q",
+      "irq_state",
+      "latched_branch",
+      "prefetched_high_word"
+     ],
+     "writes": [
+      "clear_prefetched_high_word"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:1400",
+     "reads": [
+      "cpu_state",
+      "decoder_trigger",
+      "irq_active",
+      "irq_delay",
+      "irq_mask",
+      "irq_pending"
+     ],
+     "writes": [
+      "launch_next_insn"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:1402",
+     "reads": [
+      "alu_out",
+      "alu_out_0",
+      "alu_out_0_q",
+      "alu_out_q",
+      "alu_wait",
+      "alu_wait_2",
+      "compressed_instr",
+      "count_cycle",
+      "count_instr",
+      "cpu_state",
+      "cpuregs_rs1",
+      "cpuregs_rs2",
+      "current_pc",
+      "decoded_imm",
+      "decoded_imm_j",
+      "decoded_rd",
+      "decoded_rs2",
+      "decoder_pseudo_trigger",
+      "decoder_pseudo_trigger_q",
+      "decoder_trigger",
+      "decoder_trigger_q",
+      "do_waitirq",
+      "instr_ecall_ebreak",
+      "instr_getq",
+      "instr_jal",
+      "instr_jalr",
+      "instr_lb",
+      "instr_lbu",
+      "instr_lh",
+      "instr_lhu",
+      "instr_lui",
+      "instr_lw",
+      "instr_maskirq",
+      "instr_rdcycle",
+      "instr_rdcycleh",
+      "instr_rdinstr",
+      "instr_rdinstrh",
+      "instr_retirq",
+      "instr_sb",
+      "instr_setq",
+      "instr_sh",
+      "instr_sll",
+      "instr_slli",
+      "instr_sra",
+      "instr_srai",
+      "instr_srl",
+      "instr_srli",
+      "instr_sw",
+      "instr_timer",
+      "instr_trap",
+      "instr_waitirq",
+      "irq",
+      "irq_active",
+      "irq_delay",
+      "irq_mask",
+      "irq_pending",
+      "irq_state",
+      "is_beq_bne_blt_bge_bltu_bgeu",
+      "is_jalr_addi_slti_sltiu_xori_ori_andi",
+      "is_lb_lh_lw_lbu_lhu",
+      "is_lbu_lhu_lw",
+      "is_lui_auipc_jal",
+      "is_rdcycle_rdcycleh_rdinstr_rdinstrh",
+      "is_sb_sh_sw",
+      "is_sll_srl_sra",
+      "is_slli_srli_srai",
+      "latched_branch",
+      "latched_compr",
+      "latched_is_lb",
+      "latched_is_lh",
+      "latched_is_lu",
+      "latched_rd",
+      "latched_stalu",
+      "latched_store",
+      "latched_trace",
+      "launch_next_insn",
+      "mem_do_prefetch",
+      "mem_do_rdata",
+      "mem_do_rinst",
+      "mem_do_wdata",
+      "mem_done",
+      "mem_rdata_word",
+      "mem_wordsize",
+      "next_irq_pending",
+      "pcpi_int_rd",
+      "pcpi_int_ready",
+      "pcpi_int_wait",
+      "pcpi_int_wr",
+      "pcpi_timeout",
+      "pcpi_timeout_counter",
+      "pcpi_valid",
+      "reg_next_pc",
+      "reg_op1",
+      "reg_op2",
+      "reg_out",
+      "reg_pc",
+      "reg_sh",
+      "set_mem_do_rdata",
+      "set_mem_do_rinst",
+      "set_mem_do_wdata",
+      "timer"
+     ],
+     "writes": [
+      "alu_out_0_q",
+      "alu_out_q",
+      "alu_wait",
+      "alu_wait_2",
+      "count_cycle",
+      "count_instr",
+      "cpu_state",
+      "current_pc",
+      "dbg_rs1val",
+      "dbg_rs1val_valid",
+      "dbg_rs2val",
+      "dbg_rs2val_valid",
+      "decoder_pseudo_trigger",
+      "decoder_pseudo_trigger_q",
+      "decoder_trigger",
+      "decoder_trigger_q",
+      "do_waitirq",
+      "eoi",
+      "irq_active",
+      "irq_delay",
+      "irq_mask",
+      "irq_pending",
+      "irq_state",
+      "latched_branch",
+      "latched_compr",
+      "latched_is_lb",
+      "latched_is_lh",
+      "latched_is_lu",
+      "latched_rd",
+      "latched_stalu",
+      "latched_store",
+      "latched_trace",
+      "mem_do_prefetch",
+      "mem_do_rdata",
+      "mem_do_rinst",
+      "mem_do_wdata",
+      "mem_wordsize",
+      "next_irq_pending",
+      "pcpi_timeout",
+      "pcpi_timeout_counter",
+      "pcpi_valid",
+      "reg_next_pc",
+      "reg_op1",
+      "reg_op2",
+      "reg_out",
+      "reg_pc",
+      "reg_sh",
+      "set_mem_do_rdata",
+      "set_mem_do_rinst",
+      "set_mem_do_wdata",
+      "timer",
+      "trace_data",
+      "trace_valid",
+      "trap"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "alu_out",
+    "alu_out_0",
+    "alu_out_0_q",
+    "alu_out_q",
+    "alu_wait",
+    "alu_wait_2",
+    "clear_prefetched_high_word",
+    "clear_prefetched_high_word_q",
+    "compressed_instr",
+    "count_cycle",
+    "count_instr",
+    "cpu_state",
+    "cpuregs_rs1",
+    "cpuregs_rs2",
+    "current_pc",
+    "decoded_imm",
+    "decoded_imm_j",
+    "decoded_rd",
+    "decoded_rs2",
+    "decoder_pseudo_trigger",
+    "decoder_pseudo_trigger_q",
+    "decoder_trigger",
+    "decoder_trigger_q",
+    "do_waitirq",
+    "instr_ecall_ebreak",
+    "instr_getq",
+    "instr_jal",
+    "instr_jalr",
+    "instr_lb",
+    "instr_lbu",
+    "instr_lh",
+    "instr_lhu",
+    "instr_lui",
+    "instr_lw",
+    "instr_maskirq",
+    "instr_rdcycle",
+    "instr_rdcycleh",
+    "instr_rdinstr",
+    "instr_rdinstrh",
+    "instr_retirq",
+    "instr_sb",
+    "instr_setq",
+    "instr_sh",
+    "instr_sll",
+    "instr_slli",
+    "instr_sra",
+    "instr_srai",
+    "instr_srl",
+    "instr_srli",
+    "instr_sw",
+    "instr_timer",
+    "instr_trap",
+    "instr_waitirq",
+    "irq",
+    "irq_active",
+    "irq_delay",
+    "irq_mask",
+    "irq_pending",
+    "irq_state",
+    "is_beq_bne_blt_bge_bltu_bgeu",
+    "is_jalr_addi_slti_sltiu_xori_ori_andi",
+    "is_lb_lh_lw_lbu_lhu",
+    "is_lbu_lhu_lw",
+    "is_lui_auipc_jal",
+    "is_rdcycle_rdcycleh_rdinstr_rdinstrh",
+    "is_sb_sh_sw",
+    "is_sll_srl_sra",
+    "is_slli_srli_srai",
+    "latched_branch",
+    "latched_compr",
+    "latched_is_lb",
+    "latched_is_lh",
+    "latched_is_lu",
+    "latched_rd",
+    "latched_stalu",
+    "latched_store",
+    "latched_trace",
+    "launch_next_insn",
+    "mem_do_prefetch",
+    "mem_do_rdata",
+    "mem_do_rinst",
+    "mem_do_wdata",
+    "mem_done",
+    "mem_rdata_word",
+    "mem_wordsize",
+    "next_irq_pending",
+    "pcpi_int_rd",
+    "pcpi_int_ready",
+    "pcpi_int_wait",
+    "pcpi_int_wr",
+    "pcpi_timeout",
+    "pcpi_timeout_counter",
+    "pcpi_valid",
+    "prefetched_high_word",
+    "reg_next_pc",
+    "reg_op1",
+    "reg_op2",
+    "reg_out",
+    "reg_pc",
+    "reg_sh",
+    "set_mem_do_rdata",
+    "set_mem_do_rinst",
+    "set_mem_do_wdata",
+    "timer"
+   ],
+   "writes": [
+    "alu_out_0_q",
+    "alu_out_q",
+    "alu_wait",
+    "alu_wait_2",
+    "clear_prefetched_high_word",
+    "clear_prefetched_high_word_q",
+    "count_cycle",
+    "count_instr",
+    "cpu_state",
+    "current_pc",
+    "dbg_rs1val",
+    "dbg_rs1val_valid",
+    "dbg_rs2val",
+    "dbg_rs2val_valid",
+    "decoder_pseudo_trigger",
+    "decoder_pseudo_trigger_q",
+    "decoder_trigger",
+    "decoder_trigger_q",
+    "do_waitirq",
+    "eoi",
+    "irq_active",
+    "irq_delay",
+    "irq_mask",
+    "irq_pending",
+    "irq_state",
+    "latched_branch",
+    "latched_compr",
+    "latched_is_lb",
+    "latched_is_lh",
+    "latched_is_lu",
+    "latched_rd",
+    "latched_stalu",
+    "latched_store",
+    "latched_trace",
+    "launch_next_insn",
+    "mem_do_prefetch",
+    "mem_do_rdata",
+    "mem_do_rinst",
+    "mem_do_wdata",
+    "mem_wordsize",
+    "next_irq_pending",
+    "next_pc",
+    "pcpi_timeout",
+    "pcpi_timeout_counter",
+    "pcpi_valid",
+    "reg_next_pc",
+    "reg_op1",
+    "reg_op2",
+    "reg_out",
+    "reg_pc",
+    "reg_sh",
+    "set_mem_do_rdata",
+    "set_mem_do_rinst",
+    "set_mem_do_wdata",
+    "timer",
+    "trace_data",
+    "trace_valid",
+    "trap"
+   ],
+   "gloss": "メインステートマシン",
+   "evidence": "picorv32.v:1213–1402"
+  },
+  {
+   "id": "rule:alu",
+   "kind": "section",
+   "title": "ALU",
+   "sub": [
+    "alu_* を書く文",
+    "always@*×2",
+    "picorv32.v:1239–1249"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picorv32.v:1239",
+     "reads": [
+      "instr_sra",
+      "instr_srai",
+      "instr_sub",
+      "reg_op1",
+      "reg_op2"
+     ],
+     "writes": [
+      "alu_add_sub",
+      "alu_eq",
+      "alu_lts",
+      "alu_ltu",
+      "alu_shl",
+      "alu_shr"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:1249",
+     "reads": [
+      "alu_add_sub",
+      "alu_eq",
+      "alu_lts",
+      "alu_ltu",
+      "alu_out_0",
+      "alu_shl",
+      "alu_shr",
+      "instr_and",
+      "instr_andi",
+      "instr_beq",
+      "instr_bge",
+      "instr_bgeu",
+      "instr_bne",
+      "instr_or",
+      "instr_ori",
+      "instr_sll",
+      "instr_slli",
+      "instr_sra",
+      "instr_srai",
+      "instr_srl",
+      "instr_srli",
+      "instr_xor",
+      "instr_xori",
+      "is_compare",
+      "is_lui_auipc_jal_jalr_addi_add_sub",
+      "is_slti_blt_slt",
+      "is_sltiu_bltu_sltu",
+      "reg_op1",
+      "reg_op2"
+     ],
+     "writes": [
+      "alu_out",
+      "alu_out_0"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "alu_add_sub",
+    "alu_eq",
+    "alu_lts",
+    "alu_ltu",
+    "alu_out_0",
+    "alu_shl",
+    "alu_shr",
+    "instr_and",
+    "instr_andi",
+    "instr_beq",
+    "instr_bge",
+    "instr_bgeu",
+    "instr_bne",
+    "instr_or",
+    "instr_ori",
+    "instr_sll",
+    "instr_slli",
+    "instr_sra",
+    "instr_srai",
+    "instr_srl",
+    "instr_srli",
+    "instr_sub",
+    "instr_xor",
+    "instr_xori",
+    "is_compare",
+    "is_lui_auipc_jal_jalr_addi_add_sub",
+    "is_slti_blt_slt",
+    "is_sltiu_bltu_sltu",
+    "reg_op1",
+    "reg_op2"
+   ],
+   "writes": [
+    "alu_add_sub",
+    "alu_eq",
+    "alu_lts",
+    "alu_ltu",
+    "alu_out",
+    "alu_out_0",
+    "alu_shl",
+    "alu_shr"
+   ],
+   "gloss": "alu_* を書く文",
+   "evidence": "picorv32.v:1239–1249"
+  },
+  {
+   "id": "rule:regif",
+   "kind": "section",
+   "title": "Register File I/F",
+   "sub": [
+    "cpuregs* を書く文",
+    "always@*×2 / always(FF)×1",
+    "picorv32.v:1309–1348"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picorv32.v:1309",
+     "reads": [
+      "alu_out_q",
+      "cpu_state",
+      "irq_mask",
+      "irq_pending",
+      "irq_state",
+      "latched_branch",
+      "latched_compr",
+      "latched_stalu",
+      "latched_store",
+      "reg_next_pc",
+      "reg_out",
+      "reg_pc"
+     ],
+     "writes": [
+      "cpuregs_wrdata",
+      "cpuregs_write"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:1337",
+     "reads": [
+      "cpuregs_wrdata",
+      "cpuregs_write",
+      "latched_rd"
+     ],
+     "writes": [
+      "cpuregs"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picorv32.v:1348",
+     "reads": [
+      "cpu_state",
+      "cpuregs",
+      "cpuregs_rs1",
+      "decoded_rs",
+      "decoded_rs1",
+      "decoded_rs2"
+     ],
+     "writes": [
+      "cpuregs_rs1",
+      "cpuregs_rs2",
+      "decoded_rs"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "alu_out_q",
+    "cpu_state",
+    "cpuregs",
+    "cpuregs_rs1",
+    "cpuregs_wrdata",
+    "cpuregs_write",
+    "decoded_rs",
+    "decoded_rs1",
+    "decoded_rs2",
+    "irq_mask",
+    "irq_pending",
+    "irq_state",
+    "latched_branch",
+    "latched_compr",
+    "latched_rd",
+    "latched_stalu",
+    "latched_store",
+    "reg_next_pc",
+    "reg_out",
+    "reg_pc"
+   ],
+   "writes": [
+    "cpuregs",
+    "cpuregs_rs1",
+    "cpuregs_rs2",
+    "cpuregs_wrdata",
+    "cpuregs_write",
+    "decoded_rs"
+   ],
+   "gloss": "cpuregs* を書く文",
+   "evidence": "picorv32.v:1309–1348"
+  }
+ ],
+ "edges": [
+  {
+   "src": "in:irq",
+   "dst": "sec:Main State Machine",
+   "signals": [
+    "irq"
+   ],
+   "bits": 32,
+   "src_evidence": [
+    "port irq"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "no": 3,
+   "direction": "forward"
+  },
+  {
+   "src": "in:mem",
+   "dst": "sec:Memory Interface",
+   "signals": [
+    "mem_rdata",
+    "mem_ready"
+   ],
+   "bits": 33,
+   "src_evidence": [
+    "port mem_rdata",
+    "port mem_ready"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:373",
+    "third_party/picorv32/picorv32.v:384",
+    "third_party/picorv32/picorv32.v:390",
+    "third_party/picorv32/picorv32.v:401",
+    "third_party/picorv32/picorv32.v:430",
+    "third_party/picorv32/picorv32.v:565"
+   ],
+   "no": 1,
+   "direction": "forward"
+  },
+  {
+   "src": "in:pcpi",
+   "dst": "sec:Internal PCPI Cores",
+   "signals": [
+    "pcpi_rd",
+    "pcpi_ready",
+    "pcpi_wait",
+    "pcpi_wr"
+   ],
+   "bits": 35,
+   "src_evidence": [
+    "port pcpi_rd",
+    "port pcpi_ready",
+    "port pcpi_wait",
+    "port pcpi_wr"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:325"
+   ],
+   "no": 2,
+   "direction": "forward"
+  },
+  {
+   "src": "rule:alu",
+   "dst": "sec:Main State Machine",
+   "signals": [
+    "alu_out",
+    "alu_out_0"
+   ],
+   "bits": 33,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1249"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "no": 23,
+   "direction": "backward"
+  },
+  {
+   "src": "rule:regif",
+   "dst": "sec:Main State Machine",
+   "signals": [
+    "cpuregs_rs1",
+    "cpuregs_rs2"
+   ],
+   "bits": 64,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1348"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "no": 12,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Instruction Decoder",
+   "dst": "out:pcpi",
+   "signals": [
+    "pcpi_insn"
+   ],
+   "bits": 32,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:858"
+   ],
+   "dst_evidence": [
+    "port pcpi_insn"
+   ],
+   "no": 8,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Instruction Decoder",
+   "dst": "rule:alu",
+   "signals": [
+    "instr_and",
+    "instr_andi",
+    "instr_beq",
+    "instr_bge",
+    "instr_bgeu",
+    "instr_bne",
+    "instr_or",
+    "instr_ori",
+    "instr_sll",
+    "instr_slli",
+    "instr_sra",
+    "instr_srai",
+    "instr_srl",
+    "instr_srli",
+    "instr_sub",
+    "instr_xor",
+    "instr_xori",
+    "is_compare",
+    "is_lui_auipc_jal_jalr_addi_add_sub",
+    "is_slti_blt_slt",
+    "is_sltiu_bltu_sltu"
+   ],
+   "bits": 21,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:858"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1239",
+    "third_party/picorv32/picorv32.v:1249"
+   ],
+   "no": 9,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Instruction Decoder",
+   "dst": "rule:regif",
+   "signals": [
+    "decoded_rs1",
+    "decoded_rs2"
+   ],
+   "bits": 10,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:858"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1348"
+   ],
+   "no": 11,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Instruction Decoder",
+   "dst": "sec:Main State Machine",
+   "signals": [
+    "compressed_instr",
+    "decoded_imm",
+    "decoded_imm_j",
+    "decoded_rd",
+    "decoded_rs2",
+    "instr_ecall_ebreak",
+    "instr_getq",
+    "instr_jal",
+    "instr_jalr",
+    "instr_lb",
+    "instr_lbu",
+    "instr_lh",
+    "instr_lhu",
+    "instr_lui",
+    "instr_lw",
+    "instr_maskirq",
+    "instr_rdcycle",
+    "instr_rdcycleh",
+    "instr_rdinstr",
+    "instr_rdinstrh",
+    "instr_retirq",
+    "instr_sb",
+    "instr_setq",
+    "instr_sh",
+    "instr_sll",
+    "instr_slli",
+    "instr_sra",
+    "instr_srai",
+    "instr_srl",
+    "instr_srli",
+    "instr_sw",
+    "instr_timer",
+    "instr_trap",
+    "instr_waitirq",
+    "is_beq_bne_blt_bge_bltu_bgeu",
+    "is_jalr_addi_slti_sltiu_xori_ori_andi",
+    "is_lb_lh_lw_lbu_lhu",
+    "is_lbu_lhu_lw",
+    "is_lui_auipc_jal",
+    "is_rdcycle_rdcycleh_rdinstr_rdinstrh",
+    "is_sb_sh_sw",
+    "is_sll_srl_sra",
+    "is_slli_srli_srai"
+   ],
+   "bits": 113,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:679",
+    "third_party/picorv32/picorv32.v:688",
+    "third_party/picorv32/picorv32.v:858"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "no": 10,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Internal PCPI Cores",
+   "dst": "sec:Main State Machine",
+   "signals": [
+    "pcpi_int_rd",
+    "pcpi_int_ready",
+    "pcpi_int_wait",
+    "pcpi_int_wr"
+   ],
+   "bits": 35,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:325"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "no": 13,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "out:irq",
+   "signals": [
+    "eoi"
+   ],
+   "bits": 32,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "port eoi"
+   ],
+   "no": 15,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "out:pcpi",
+   "signals": [
+    "pcpi_valid"
+   ],
+   "bits": 1,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "port pcpi_valid"
+   ],
+   "no": 17,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "out:trace",
+   "signals": [
+    "trace_data",
+    "trace_valid"
+   ],
+   "bits": 37,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "port trace_data",
+    "port trace_valid"
+   ],
+   "no": 21,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "out:trap",
+   "signals": [
+    "trap"
+   ],
+   "bits": 1,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "port trap"
+   ],
+   "no": 22,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "rule:alu",
+   "signals": [
+    "reg_op1",
+    "reg_op2"
+   ],
+   "bits": 64,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1239",
+    "third_party/picorv32/picorv32.v:1249"
+   ],
+   "no": 14,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "rule:regif",
+   "signals": [
+    "alu_out_q",
+    "cpu_state",
+    "irq_mask",
+    "irq_pending",
+    "irq_state",
+    "latched_branch",
+    "latched_compr",
+    "latched_rd",
+    "latched_stalu",
+    "latched_store",
+    "reg_next_pc",
+    "reg_out",
+    "reg_pc"
+   ],
+   "bits": 211,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1309",
+    "third_party/picorv32/picorv32.v:1337",
+    "third_party/picorv32/picorv32.v:1348"
+   ],
+   "no": 16,
+   "direction": "backward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "sec:Instruction Decoder",
+   "signals": [
+    "decoder_pseudo_trigger",
+    "decoder_pseudo_trigger_q",
+    "decoder_trigger",
+    "decoder_trigger_q",
+    "launch_next_insn",
+    "mem_do_rinst",
+    "next_pc",
+    "trap"
+   ],
+   "bits": 39,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1213",
+    "third_party/picorv32/picorv32.v:1400",
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:778",
+    "third_party/picorv32/picorv32.v:809",
+    "third_party/picorv32/picorv32.v:858"
+   ],
+   "no": 18,
+   "direction": "backward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "sec:Memory Interface",
+   "signals": [
+    "clear_prefetched_high_word",
+    "mem_do_prefetch",
+    "mem_do_rdata",
+    "mem_do_rinst",
+    "mem_do_wdata",
+    "mem_wordsize",
+    "next_pc",
+    "reg_op1",
+    "reg_op2",
+    "trap"
+   ],
+   "bits": 104,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1213",
+    "third_party/picorv32/picorv32.v:1295",
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:362",
+    "third_party/picorv32/picorv32.v:372",
+    "third_party/picorv32/picorv32.v:373",
+    "third_party/picorv32/picorv32.v:376",
+    "third_party/picorv32/picorv32.v:379",
+    "third_party/picorv32/picorv32.v:380",
+    "third_party/picorv32/picorv32.v:382",
+    "third_party/picorv32/picorv32.v:401",
+    "third_party/picorv32/picorv32.v:430",
+    "third_party/picorv32/picorv32.v:565"
+   ],
+   "no": 20,
+   "direction": "backward"
+  },
+  {
+   "src": "sec:Main State Machine",
+   "dst": "sec:header",
+   "signals": [
+    "reg_op1",
+    "reg_op2"
+   ],
+   "bits": 64,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:191",
+    "third_party/picorv32/picorv32.v:192"
+   ],
+   "no": 19,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Memory Interface",
+   "dst": "out:mem",
+   "signals": [
+    "mem_addr",
+    "mem_instr",
+    "mem_valid",
+    "mem_wdata",
+    "mem_wstrb"
+   ],
+   "bits": 70,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:565"
+   ],
+   "dst_evidence": [
+    "port mem_addr",
+    "port mem_instr",
+    "port mem_valid",
+    "port mem_wdata",
+    "port mem_wstrb"
+   ],
+   "no": 4,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Memory Interface",
+   "dst": "out:mem_la",
+   "signals": [
+    "mem_la_addr",
+    "mem_la_read",
+    "mem_la_wdata",
+    "mem_la_write",
+    "mem_la_wstrb"
+   ],
+   "bits": 70,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:379",
+    "third_party/picorv32/picorv32.v:380",
+    "third_party/picorv32/picorv32.v:382",
+    "third_party/picorv32/picorv32.v:401"
+   ],
+   "dst_evidence": [
+    "port mem_la_addr",
+    "port mem_la_read",
+    "port mem_la_wdata",
+    "port mem_la_write",
+    "port mem_la_wstrb"
+   ],
+   "no": 5,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Memory Interface",
+   "dst": "sec:Instruction Decoder",
+   "signals": [
+    "mem_done",
+    "mem_rdata_latched",
+    "mem_rdata_q",
+    "next_insn_opcode"
+   ],
+   "bits": 97,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:376",
+    "third_party/picorv32/picorv32.v:386",
+    "third_party/picorv32/picorv32.v:430"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:778",
+    "third_party/picorv32/picorv32.v:809",
+    "third_party/picorv32/picorv32.v:858"
+   ],
+   "no": 7,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:Memory Interface",
+   "dst": "sec:Main State Machine",
+   "signals": [
+    "mem_done",
+    "mem_rdata_word",
+    "prefetched_high_word"
+   ],
+   "bits": 34,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:376",
+    "third_party/picorv32/picorv32.v:401",
+    "third_party/picorv32/picorv32.v:565"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picorv32.v:1295",
+    "third_party/picorv32/picorv32.v:1402"
+   ],
+   "no": 6,
+   "direction": "forward"
+  },
+  {
+   "src": "sec:header",
+   "dst": "out:pcpi",
+   "signals": [
+    "pcpi_rs1",
+    "pcpi_rs2"
+   ],
+   "bits": 64,
+   "src_evidence": [
+    "third_party/picorv32/picorv32.v:191",
+    "third_party/picorv32/picorv32.v:192"
+   ],
+   "dst_evidence": [
+    "port pcpi_rs1",
+    "port pcpi_rs2"
+   ],
+   "no": 24,
+   "direction": "forward"
+  }
+ ],
+ "notes": {
+  "dropped_no_write": [
+   "third_party/picorv32/picorv32.v:546"
+  ],
+  "dropped_dead": [
+   {
+    "id": "third_party/picorv32/picorv32.v:183",
+    "writes": [
+     "dbg_mem_valid"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:184",
+    "writes": [
+     "dbg_mem_instr"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:185",
+    "writes": [
+     "dbg_mem_ready"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:186",
+    "writes": [
+     "dbg_mem_addr"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:187",
+    "writes": [
+     "dbg_mem_wdata"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:188",
+    "writes": [
+     "dbg_mem_wstrb"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:189",
+    "writes": [
+     "dbg_mem_rdata"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:375",
+    "writes": [
+     "mem_busy"
+    ]
+   },
+   {
+    "id": "third_party/picorv32/picorv32.v:1186",
+    "writes": [
+     "dbg_ascii_state"
+    ]
+   }
+  ],
+  "unconnected_instance_ports": [],
+  "unused_signals": [
+   "dbg_insn_addr",
+   "dbg_rs1val",
+   "dbg_rs1val_valid",
+   "dbg_rs2val",
+   "dbg_rs2val_valid",
+   "dbg_valid_insn"
+  ],
+  "undriven_signals": [],
+  "isolated_blocks": []
+ }
+}

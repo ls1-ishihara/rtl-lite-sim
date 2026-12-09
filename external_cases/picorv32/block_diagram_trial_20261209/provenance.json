@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-09T18:25:09",
+  "rtl_commit": "ef203c2b0a3fb793280f5114941416c425c5b461",
+  "rtl_dirty": "",
+  "workspace_commit": "c5f25843c805529a78aae4dc12da8fbe8661fc06",
+  "rtl_sha256": {
+    "third_party/picorv32/picosoc/picosoc.v": "6b49cdeed008354633e2ad54d4ba9d880dec8907de9efeeef113696bc44df663",
+    "third_party/picorv32/picorv32.v": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+    "third_party/picorv32/picosoc/spimemio.v": "d95de3da003a2d7bed75131651844b29f9ba29ec725efe42141a1933ce00fc1e",
+    "third_party/picorv32/picosoc/simpleuart.v": "52859894bfe1025131b44b987d09bb8bdfd04b6c2e2ef89ccc727cf09ad2caf1"
+  },
+  "rtl_lite_sim_sha256": {
+    "parser.py": "c7708eb1c3f3b4916387374a97dcb60e953b2372e563fe68c372a77678fd4532",
+    "grammar.lark": "9112e1a1b8a13d67c10450b70e40d2968ca3d22a8ee11b3db3e2c26245283ef9",
+    "ast_nodes.py": "44d5d17e8485c6f06923b6845576e565fbb1fc8ac4bd537e15e5d0628d3716ae"
+  },
+  "script_sha256": {
+    "run_trial.py": "5ef6a78ae9c13ff8704ed890ac3e5c508a9c6a78cd81a483f41be4738bc97601",
+    "frontend_rtlsim.py": "3e71798b6397acfb87e126a2a524a7aec8e8ffd5083a4fe4c264758f7fc420ed",
+    "frontend_pyslang.py": "746fdceb811a0297a046ce9ee3bc8783cfd8e8f255a6088fda2c4a14629ff99b",
+    "blockdiag.py": "56b385641c703598b64c81078a9f4537f78fdc017b598572736d23109e2049bd"
+  },
+  "python": "3.14.6 (main, Jul 18 2026, 17:08:46) [MSC v.1944 64 bit (AMD64)]",
+  "lark": "1.3.1",
+  "pyslang": "12.2.0",
+  "figures": {
+    "picosoc_level1": {
+      "layers": 6,
+      "crossings": 6,
+      "edges": 19,
+      "backward_edges": 4,
+      "blocks": 13,
+      "width": 2452,
+      "height": 950,
+      "edges_identical_to_routeB": true
+    },
+    "picorv32_core_picosoc_cfg": {
+      "layers": 9,
+      "crossings": 16,
+      "edges": 34,
+      "backward_edges": 6,
+      "blocks": 19,
+      "width": 3304,
+      "height": 1616,
+      "edges_identical_to_routeB": true
+    },
+    "picorv32_core_default": {
+      "layers": 7,
+      "crossings": 3,
+      "edges": 24,
+      "backward_edges": 4,
+      "blocks": 16,
+      "width": 2569,
+      "height": 1316,
+      "edges_identical_to_routeB": true
+    }
+  }
+}

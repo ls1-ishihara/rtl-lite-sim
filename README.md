@@ -123,6 +123,9 @@ HTML単体でオフライン閲覧できます（JavaScript有効が必要）。
 元JSONは各図の展開欄および[wavejson/](external_cases/picorv32/flow_trial_20261119/wavejson/)から参照できます。
 PRE/POST観測位相と受理イベントを分離して保持します。カウンター図のみ等時間間隔ではなくstoreイベント順です。
 再生成は同フォルダーの`run_trial.py`、`explain_wait0.py`、`overview_wait0.py`をこの順で実行します。
+RTLからPicoSoC第一階層・PicoRV32コア内部のブロック図（SVG）を自動生成できるかを検討した
+[ブロック図作図の試行記録（2026-12-09）](external_cases/picorv32/block_diagram_trial_20261209/REPORT.md)もあります。
+rtl_lite_simの文法＋前処理シムとpyslangの2経路で構造を抽出し、両者の一致を確認しています（rtl_lite_sim本体は無改変）。
 PicoRV32内の実モジュール`picorv32_regs`を抽出したケースも実行・波形取得まで確認済みです。
 
 ```powershell

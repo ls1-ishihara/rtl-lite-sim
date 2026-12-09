@@ -1,0 +1,1757 @@
+{
+ "stats": {
+  "layers": 6,
+  "crossings": 6,
+  "edges": 19,
+  "backward_edges": 4,
+  "blocks": 13,
+  "width": 2452,
+  "height": 950,
+  "layer_of": {
+   "out:iomem": 5,
+   "in:iomem": 0,
+   "in:irq": 0,
+   "out:ser": 5,
+   "in:ser": 0,
+   "out:flash": 5,
+   "in:flash": 0,
+   "inst:cpu": 2,
+   "inst:spimemio": 4,
+   "inst:simpleuart": 4,
+   "inst:memory": 4,
+   "glue:2": 1,
+   "glue:16": 3
+  }
+ },
+ "edges_identical_to_routeB": true,
+ "scope": "picosoc",
+ "module": "picosoc",
+ "blocks": [
+  {
+   "id": "out:iomem",
+   "kind": "port_out",
+   "title": "iomem ユーザ回路I/F（出力）",
+   "sub": [
+    "iomem_addr",
+    "iomem_valid",
+    "iomem_wdata",
+    "iomem_wstrb"
+   ],
+   "members": [
+    {
+     "id": "port iomem_valid",
+     "reads": [
+      "iomem_valid"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port iomem_wstrb",
+     "reads": [
+      "iomem_wstrb"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port iomem_addr",
+     "reads": [
+      "iomem_addr"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port iomem_wdata",
+     "reads": [
+      "iomem_wdata"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "iomem_addr",
+    "iomem_valid",
+    "iomem_wdata",
+    "iomem_wstrb"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "iomem_valid",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "iomem_wstrb",
+     "dir": "output",
+     "width": 4
+    },
+    {
+     "name": "iomem_addr",
+     "dir": "output",
+     "width": 32
+    },
+    {
+     "name": "iomem_wdata",
+     "dir": "output",
+     "width": 32
+    }
+   ]
+  },
+  {
+   "id": "in:iomem",
+   "kind": "port_in",
+   "title": "iomem ユーザ回路I/F（入力）",
+   "sub": [
+    "iomem_rdata",
+    "iomem_ready"
+   ],
+   "members": [
+    {
+     "id": "port iomem_ready",
+     "reads": [],
+     "writes": [
+      "iomem_ready"
+     ]
+    },
+    {
+     "id": "port iomem_rdata",
+     "reads": [],
+     "writes": [
+      "iomem_rdata"
+     ]
+    }
+   ],
+   "reads": [],
+   "writes": [
+    "iomem_rdata",
+    "iomem_ready"
+   ],
+   "ports": [
+    {
+     "name": "iomem_ready",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "iomem_rdata",
+     "dir": "input",
+     "width": 32
+    }
+   ]
+  },
+  {
+   "id": "in:irq",
+   "kind": "port_in",
+   "title": "外部割込み（入力）",
+   "sub": [
+    "irq_[5-7]"
+   ],
+   "members": [
+    {
+     "id": "port irq_5",
+     "reads": [],
+     "writes": [
+      "irq_5"
+     ]
+    },
+    {
+     "id": "port irq_6",
+     "reads": [],
+     "writes": [
+      "irq_6"
+     ]
+    },
+    {
+     "id": "port irq_7",
+     "reads": [],
+     "writes": [
+      "irq_7"
+     ]
+    }
+   ],
+   "reads": [],
+   "writes": [
+    "irq_5",
+    "irq_6",
+    "irq_7"
+   ],
+   "ports": [
+    {
+     "name": "irq_5",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "irq_6",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "irq_7",
+     "dir": "input",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "out:ser",
+   "kind": "port_out",
+   "title": "シリアル端子（出力）",
+   "sub": [
+    "ser_tx"
+   ],
+   "members": [
+    {
+     "id": "port ser_tx",
+     "reads": [
+      "ser_tx"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "ser_tx"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "ser_tx",
+     "dir": "output",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "in:ser",
+   "kind": "port_in",
+   "title": "シリアル端子（入力）",
+   "sub": [
+    "ser_rx"
+   ],
+   "members": [
+    {
+     "id": "port ser_rx",
+     "reads": [],
+     "writes": [
+      "ser_rx"
+     ]
+    }
+   ],
+   "reads": [],
+   "writes": [
+    "ser_rx"
+   ],
+   "ports": [
+    {
+     "name": "ser_rx",
+     "dir": "input",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "out:flash",
+   "kind": "port_out",
+   "title": "SPI Flash 端子（出力）",
+   "sub": [
+    "flash_clk",
+    "flash_csb",
+    "flash_io[0-3]_do",
+    "flash_io[0-3]_oe"
+   ],
+   "members": [
+    {
+     "id": "port flash_csb",
+     "reads": [
+      "flash_csb"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_clk",
+     "reads": [
+      "flash_clk"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io0_oe",
+     "reads": [
+      "flash_io0_oe"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io1_oe",
+     "reads": [
+      "flash_io1_oe"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io2_oe",
+     "reads": [
+      "flash_io2_oe"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io3_oe",
+     "reads": [
+      "flash_io3_oe"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io0_do",
+     "reads": [
+      "flash_io0_do"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io1_do",
+     "reads": [
+      "flash_io1_do"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io2_do",
+     "reads": [
+      "flash_io2_do"
+     ],
+     "writes": []
+    },
+    {
+     "id": "port flash_io3_do",
+     "reads": [
+      "flash_io3_do"
+     ],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "flash_clk",
+    "flash_csb",
+    "flash_io0_do",
+    "flash_io0_oe",
+    "flash_io1_do",
+    "flash_io1_oe",
+    "flash_io2_do",
+    "flash_io2_oe",
+    "flash_io3_do",
+    "flash_io3_oe"
+   ],
+   "writes": [],
+   "ports": [
+    {
+     "name": "flash_csb",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_clk",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io0_oe",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io1_oe",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io2_oe",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io3_oe",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io0_do",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io1_do",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io2_do",
+     "dir": "output",
+     "width": 1
+    },
+    {
+     "name": "flash_io3_do",
+     "dir": "output",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "in:flash",
+   "kind": "port_in",
+   "title": "SPI Flash 端子（入力）",
+   "sub": [
+    "flash_io[0-3]_di"
+   ],
+   "members": [
+    {
+     "id": "port flash_io0_di",
+     "reads": [],
+     "writes": [
+      "flash_io0_di"
+     ]
+    },
+    {
+     "id": "port flash_io1_di",
+     "reads": [],
+     "writes": [
+      "flash_io1_di"
+     ]
+    },
+    {
+     "id": "port flash_io2_di",
+     "reads": [],
+     "writes": [
+      "flash_io2_di"
+     ]
+    },
+    {
+     "id": "port flash_io3_di",
+     "reads": [],
+     "writes": [
+      "flash_io3_di"
+     ]
+    }
+   ],
+   "reads": [],
+   "writes": [
+    "flash_io0_di",
+    "flash_io1_di",
+    "flash_io2_di",
+    "flash_io3_di"
+   ],
+   "ports": [
+    {
+     "name": "flash_io0_di",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "flash_io1_di",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "flash_io2_di",
+     "dir": "input",
+     "width": 1
+    },
+    {
+     "name": "flash_io3_di",
+     "dir": "input",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "inst:cpu",
+   "kind": "instance",
+   "title": "PicoRV32 CPU",
+   "sub": [
+    "cpu : picorv32",
+    "COMPRESSED_ISA=1, ENABLE_MUL=1, ENABLE_DIV=1, ENABLE_IRQ=1",
+    "picosoc.v:134"
+   ],
+   "members": [
+    {
+     "id": "cpu.clk (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.resetn (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.trap (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.mem_valid (picosoc.v:134)",
+     "reads": [],
+     "writes": [
+      "mem_valid"
+     ]
+    },
+    {
+     "id": "cpu.mem_instr (picosoc.v:134)",
+     "reads": [],
+     "writes": [
+      "mem_instr"
+     ]
+    },
+    {
+     "id": "cpu.mem_ready (picosoc.v:134)",
+     "reads": [
+      "mem_ready"
+     ],
+     "writes": []
+    },
+    {
+     "id": "cpu.mem_addr (picosoc.v:134)",
+     "reads": [],
+     "writes": [
+      "mem_addr"
+     ]
+    },
+    {
+     "id": "cpu.mem_wdata (picosoc.v:134)",
+     "reads": [],
+     "writes": [
+      "mem_wdata"
+     ]
+    },
+    {
+     "id": "cpu.mem_wstrb (picosoc.v:134)",
+     "reads": [],
+     "writes": [
+      "mem_wstrb"
+     ]
+    },
+    {
+     "id": "cpu.mem_rdata (picosoc.v:134)",
+     "reads": [
+      "mem_rdata"
+     ],
+     "writes": []
+    },
+    {
+     "id": "cpu.mem_la_read (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.mem_la_write (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.mem_la_addr (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.mem_la_wdata (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.mem_la_wstrb (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_valid (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_insn (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_rs1 (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_rs2 (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_wr (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_rd (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_wait (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.pcpi_ready (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.irq (picosoc.v:134)",
+     "reads": [
+      "irq"
+     ],
+     "writes": []
+    },
+    {
+     "id": "cpu.eoi (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.trace_valid (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "cpu.trace_data (picosoc.v:134)",
+     "reads": [],
+     "writes": []
+    }
+   ],
+   "reads": [
+    "irq",
+    "mem_rdata",
+    "mem_ready"
+   ],
+   "writes": [
+    "mem_addr",
+    "mem_instr",
+    "mem_valid",
+    "mem_wdata",
+    "mem_wstrb"
+   ],
+   "evidence": "third_party/picorv32/picosoc/picosoc.v:134"
+  },
+  {
+   "id": "inst:spimemio",
+   "kind": "instance",
+   "title": "XIP SPI Flash コントローラ",
+   "sub": [
+    "spimemio : spimemio",
+    "picosoc.v:159"
+   ],
+   "members": [
+    {
+     "id": "spimemio.clk (picosoc.v:159)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "spimemio.resetn (picosoc.v:159)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "spimemio.valid (picosoc.v:159)",
+     "reads": [
+      "spimemio.valid"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.ready (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "spimem_ready"
+     ]
+    },
+    {
+     "id": "spimemio.addr (picosoc.v:159)",
+     "reads": [
+      "mem_addr"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.rdata (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "spimem_rdata"
+     ]
+    },
+    {
+     "id": "spimemio.flash_csb (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_csb"
+     ]
+    },
+    {
+     "id": "spimemio.flash_clk (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_clk"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io0_oe (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io0_oe"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io1_oe (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io1_oe"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io2_oe (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io2_oe"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io3_oe (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io3_oe"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io0_do (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io0_do"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io1_do (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io1_do"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io2_do (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io2_do"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io3_do (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "flash_io3_do"
+     ]
+    },
+    {
+     "id": "spimemio.flash_io0_di (picosoc.v:159)",
+     "reads": [
+      "flash_io0_di"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.flash_io1_di (picosoc.v:159)",
+     "reads": [
+      "flash_io1_di"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.flash_io2_di (picosoc.v:159)",
+     "reads": [
+      "flash_io2_di"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.flash_io3_di (picosoc.v:159)",
+     "reads": [
+      "flash_io3_di"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.cfgreg_we (picosoc.v:159)",
+     "reads": [
+      "spimemio.cfgreg_we"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.cfgreg_di (picosoc.v:159)",
+     "reads": [
+      "mem_wdata"
+     ],
+     "writes": []
+    },
+    {
+     "id": "spimemio.cfgreg_do (picosoc.v:159)",
+     "reads": [],
+     "writes": [
+      "spimemio_cfgreg_do"
+     ]
+    }
+   ],
+   "reads": [
+    "flash_io0_di",
+    "flash_io1_di",
+    "flash_io2_di",
+    "flash_io3_di",
+    "mem_addr",
+    "mem_wdata",
+    "spimemio.cfgreg_we",
+    "spimemio.valid"
+   ],
+   "writes": [
+    "flash_clk",
+    "flash_csb",
+    "flash_io0_do",
+    "flash_io0_oe",
+    "flash_io1_do",
+    "flash_io1_oe",
+    "flash_io2_do",
+    "flash_io2_oe",
+    "flash_io3_do",
+    "flash_io3_oe",
+    "spimem_rdata",
+    "spimem_ready",
+    "spimemio_cfgreg_do"
+   ],
+   "evidence": "third_party/picorv32/picosoc/picosoc.v:159"
+  },
+  {
+   "id": "inst:simpleuart",
+   "kind": "instance",
+   "title": "UART",
+   "sub": [
+    "simpleuart : simpleuart",
+    "picosoc.v:190"
+   ],
+   "members": [
+    {
+     "id": "simpleuart.clk (picosoc.v:190)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.resetn (picosoc.v:190)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.ser_tx (picosoc.v:190)",
+     "reads": [],
+     "writes": [
+      "ser_tx"
+     ]
+    },
+    {
+     "id": "simpleuart.ser_rx (picosoc.v:190)",
+     "reads": [
+      "ser_rx"
+     ],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.reg_div_we (picosoc.v:190)",
+     "reads": [
+      "simpleuart.reg_div_we"
+     ],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.reg_div_di (picosoc.v:190)",
+     "reads": [
+      "mem_wdata"
+     ],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.reg_div_do (picosoc.v:190)",
+     "reads": [],
+     "writes": [
+      "simpleuart_reg_div_do"
+     ]
+    },
+    {
+     "id": "simpleuart.reg_dat_we (picosoc.v:190)",
+     "reads": [
+      "simpleuart.reg_dat_we"
+     ],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.reg_dat_re (picosoc.v:190)",
+     "reads": [
+      "simpleuart.reg_dat_re"
+     ],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.reg_dat_di (picosoc.v:190)",
+     "reads": [
+      "mem_wdata"
+     ],
+     "writes": []
+    },
+    {
+     "id": "simpleuart.reg_dat_do (picosoc.v:190)",
+     "reads": [],
+     "writes": [
+      "simpleuart_reg_dat_do"
+     ]
+    },
+    {
+     "id": "simpleuart.reg_dat_wait (picosoc.v:190)",
+     "reads": [],
+     "writes": [
+      "simpleuart_reg_dat_wait"
+     ]
+    }
+   ],
+   "reads": [
+    "mem_wdata",
+    "ser_rx",
+    "simpleuart.reg_dat_re",
+    "simpleuart.reg_dat_we",
+    "simpleuart.reg_div_we"
+   ],
+   "writes": [
+    "ser_tx",
+    "simpleuart_reg_dat_do",
+    "simpleuart_reg_dat_wait",
+    "simpleuart_reg_div_do"
+   ],
+   "evidence": "third_party/picorv32/picosoc/picosoc.v:190"
+  },
+  {
+   "id": "inst:memory",
+   "kind": "instance",
+   "title": "オンチップ SRAM",
+   "sub": [
+    "memory : picosoc_mem",
+    "WORDS=256（256×32bit = 1024 B）",
+    "picosoc.v:211"
+   ],
+   "members": [
+    {
+     "id": "memory.clk (picosoc.v:211)",
+     "reads": [],
+     "writes": []
+    },
+    {
+     "id": "memory.wen (picosoc.v:211)",
+     "reads": [
+      "memory.wen"
+     ],
+     "writes": []
+    },
+    {
+     "id": "memory.addr (picosoc.v:211)",
+     "reads": [
+      "mem_addr"
+     ],
+     "writes": []
+    },
+    {
+     "id": "memory.wdata (picosoc.v:211)",
+     "reads": [
+      "mem_wdata"
+     ],
+     "writes": []
+    },
+    {
+     "id": "memory.rdata (picosoc.v:211)",
+     "reads": [],
+     "writes": [
+      "ram_rdata"
+     ]
+    }
+   ],
+   "reads": [
+    "mem_addr",
+    "mem_wdata",
+    "memory.wen"
+   ],
+   "writes": [
+    "ram_rdata"
+   ],
+   "evidence": "third_party/picorv32/picosoc/picosoc.v:211"
+  },
+  {
+   "id": "glue:2",
+   "kind": "glue",
+   "title": "IRQ ベクタ組立",
+   "sub": [
+    "irq[31:0] の組立",
+    "wire初期化×2 / always@*×1",
+    "picosoc.v:86–89"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:86",
+     "reads": [],
+     "writes": [
+      "irq_stall"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:87",
+     "reads": [],
+     "writes": [
+      "irq_uart"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:89",
+     "reads": [
+      "irq_5",
+      "irq_6",
+      "irq_7",
+      "irq_stall",
+      "irq_uart"
+     ],
+     "writes": [
+      "irq"
+     ],
+     "kind": "always_comb",
+     "expr": null
+    }
+   ],
+   "reads": [
+    "irq_5",
+    "irq_6",
+    "irq_7",
+    "irq_stall",
+    "irq_uart"
+   ],
+   "writes": [
+    "irq",
+    "irq_stall",
+    "irq_uart"
+   ],
+   "gloss": "irq[31:0] の組立",
+   "evidence": "picosoc.v:86–89"
+  },
+  {
+   "id": "glue:16",
+   "kind": "glue",
+   "title": "システムバス制御",
+   "sub": [
+    "アドレスデコード・ready/rdata 選択",
+    "assign×6 / wire初期化×3 / 接続式×6 / always(FF)×1",
+    "picosoc.v:112–215"
+   ],
+   "members": [
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:112",
+     "reads": [
+      "mem_addr",
+      "mem_valid"
+     ],
+     "writes": [
+      "iomem_valid"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:113",
+     "reads": [
+      "mem_wstrb"
+     ],
+     "writes": [
+      "iomem_wstrb"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:114",
+     "reads": [
+      "mem_addr"
+     ],
+     "writes": [
+      "iomem_addr"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:115",
+     "reads": [
+      "mem_wdata"
+     ],
+     "writes": [
+      "iomem_wdata"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:117",
+     "reads": [
+      "mem_addr",
+      "mem_valid"
+     ],
+     "writes": [
+      "spimemio_cfgreg_sel"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:120",
+     "reads": [
+      "mem_addr",
+      "mem_valid"
+     ],
+     "writes": [
+      "simpleuart_reg_div_sel"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:123",
+     "reads": [
+      "mem_addr",
+      "mem_valid"
+     ],
+     "writes": [
+      "simpleuart_reg_dat_sel"
+     ],
+     "kind": "decl_assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:127",
+     "reads": [
+      "iomem_ready",
+      "iomem_valid",
+      "ram_ready",
+      "simpleuart_reg_dat_sel",
+      "simpleuart_reg_dat_wait",
+      "simpleuart_reg_div_sel",
+      "spimem_ready",
+      "spimemio_cfgreg_sel"
+     ],
+     "writes": [
+      "mem_ready"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:130",
+     "reads": [
+      "iomem_rdata",
+      "iomem_ready",
+      "iomem_valid",
+      "ram_rdata",
+      "ram_ready",
+      "simpleuart_reg_dat_do",
+      "simpleuart_reg_dat_sel",
+      "simpleuart_reg_div_do",
+      "simpleuart_reg_div_sel",
+      "spimem_rdata",
+      "spimem_ready",
+      "spimemio_cfgreg_do",
+      "spimemio_cfgreg_sel"
+     ],
+     "writes": [
+      "mem_rdata"
+     ],
+     "kind": "assign",
+     "expr": null
+    },
+    {
+     "id": "conn:spimemio.valid",
+     "reads": [
+      "mem_addr",
+      "mem_valid"
+     ],
+     "writes": [
+      "spimemio.valid"
+     ],
+     "kind": "conn_logic",
+     "expr": "mem_valid && mem_addr >= 4*MEM_WORDS && mem_addr < 32'h 0200_0000"
+    },
+    {
+     "id": "conn:spimemio.cfgreg_we",
+     "reads": [
+      "mem_wstrb",
+      "spimemio_cfgreg_sel"
+     ],
+     "writes": [
+      "spimemio.cfgreg_we"
+     ],
+     "kind": "conn_logic",
+     "expr": "spimemio_cfgreg_sel ? mem_wstrb : 4'b 0000"
+    },
+    {
+     "id": "conn:simpleuart.reg_div_we",
+     "reads": [
+      "mem_wstrb",
+      "simpleuart_reg_div_sel"
+     ],
+     "writes": [
+      "simpleuart.reg_div_we"
+     ],
+     "kind": "conn_logic",
+     "expr": "simpleuart_reg_div_sel ? mem_wstrb : 4'b 0000"
+    },
+    {
+     "id": "conn:simpleuart.reg_dat_we",
+     "reads": [
+      "mem_wstrb",
+      "simpleuart_reg_dat_sel"
+     ],
+     "writes": [
+      "simpleuart.reg_dat_we"
+     ],
+     "kind": "conn_logic",
+     "expr": "simpleuart_reg_dat_sel ? mem_wstrb[0] : 1'b 0"
+    },
+    {
+     "id": "conn:simpleuart.reg_dat_re",
+     "reads": [
+      "mem_wstrb",
+      "simpleuart_reg_dat_sel"
+     ],
+     "writes": [
+      "simpleuart.reg_dat_re"
+     ],
+     "kind": "conn_logic",
+     "expr": "simpleuart_reg_dat_sel && !mem_wstrb"
+    },
+    {
+     "id": "third_party/picorv32/picosoc/picosoc.v:208",
+     "reads": [
+      "mem_addr",
+      "mem_ready",
+      "mem_valid"
+     ],
+     "writes": [
+      "ram_ready"
+     ],
+     "kind": "always_ff",
+     "expr": null
+    },
+    {
+     "id": "conn:memory.wen",
+     "reads": [
+      "mem_addr",
+      "mem_ready",
+      "mem_valid",
+      "mem_wstrb"
+     ],
+     "writes": [
+      "memory.wen"
+     ],
+     "kind": "conn_logic",
+     "expr": "(mem_valid && !mem_ready && mem_addr < 4*MEM_WORDS) ? mem_wstrb : 4'b0"
+    }
+   ],
+   "reads": [
+    "iomem_rdata",
+    "iomem_ready",
+    "iomem_valid",
+    "mem_addr",
+    "mem_ready",
+    "mem_valid",
+    "mem_wdata",
+    "mem_wstrb",
+    "ram_rdata",
+    "ram_ready",
+    "simpleuart_reg_dat_do",
+    "simpleuart_reg_dat_sel",
+    "simpleuart_reg_dat_wait",
+    "simpleuart_reg_div_do",
+    "simpleuart_reg_div_sel",
+    "spimem_rdata",
+    "spimem_ready",
+    "spimemio_cfgreg_do",
+    "spimemio_cfgreg_sel"
+   ],
+   "writes": [
+    "iomem_addr",
+    "iomem_valid",
+    "iomem_wdata",
+    "iomem_wstrb",
+    "mem_rdata",
+    "mem_ready",
+    "memory.wen",
+    "ram_ready",
+    "simpleuart.reg_dat_re",
+    "simpleuart.reg_dat_we",
+    "simpleuart.reg_div_we",
+    "simpleuart_reg_dat_sel",
+    "simpleuart_reg_div_sel",
+    "spimemio.cfgreg_we",
+    "spimemio.valid",
+    "spimemio_cfgreg_sel"
+   ],
+   "gloss": "アドレスデコード・ready/rdata 選択",
+   "evidence": "picosoc.v:112–215"
+  }
+ ],
+ "edges": [
+  {
+   "src": "glue:16",
+   "dst": "inst:cpu",
+   "signals": [
+    "mem_rdata",
+    "mem_ready"
+   ],
+   "bits": 33,
+   "src_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:127",
+    "third_party/picorv32/picosoc/picosoc.v:130"
+   ],
+   "dst_evidence": [
+    "cpu.mem_rdata (picosoc.v:134)",
+    "cpu.mem_ready (picosoc.v:134)"
+   ],
+   "no": 12,
+   "direction": "backward"
+  },
+  {
+   "src": "glue:16",
+   "dst": "inst:memory",
+   "signals": [
+    "memory.wen"
+   ],
+   "bits": 4,
+   "src_evidence": [
+    "conn:memory.wen"
+   ],
+   "dst_evidence": [
+    "memory.wen (picosoc.v:211)"
+   ],
+   "no": 10,
+   "direction": "forward"
+  },
+  {
+   "src": "glue:16",
+   "dst": "inst:simpleuart",
+   "signals": [
+    "simpleuart.reg_dat_re",
+    "simpleuart.reg_dat_we",
+    "simpleuart.reg_div_we"
+   ],
+   "bits": 6,
+   "src_evidence": [
+    "conn:simpleuart.reg_dat_re",
+    "conn:simpleuart.reg_dat_we",
+    "conn:simpleuart.reg_div_we"
+   ],
+   "dst_evidence": [
+    "simpleuart.reg_dat_re (picosoc.v:190)",
+    "simpleuart.reg_dat_we (picosoc.v:190)",
+    "simpleuart.reg_div_we (picosoc.v:190)"
+   ],
+   "no": 14,
+   "direction": "forward"
+  },
+  {
+   "src": "glue:16",
+   "dst": "inst:spimemio",
+   "signals": [
+    "spimemio.cfgreg_we",
+    "spimemio.valid"
+   ],
+   "bits": 5,
+   "src_evidence": [
+    "conn:spimemio.cfgreg_we",
+    "conn:spimemio.valid"
+   ],
+   "dst_evidence": [
+    "spimemio.cfgreg_we (picosoc.v:159)",
+    "spimemio.valid (picosoc.v:159)"
+   ],
+   "no": 13,
+   "direction": "forward"
+  },
+  {
+   "src": "glue:16",
+   "dst": "out:iomem",
+   "signals": [
+    "iomem_addr",
+    "iomem_valid",
+    "iomem_wdata",
+    "iomem_wstrb"
+   ],
+   "bits": 69,
+   "src_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:112",
+    "third_party/picorv32/picosoc/picosoc.v:113",
+    "third_party/picorv32/picosoc/picosoc.v:114",
+    "third_party/picorv32/picosoc/picosoc.v:115"
+   ],
+   "dst_evidence": [
+    "port iomem_addr",
+    "port iomem_valid",
+    "port iomem_wdata",
+    "port iomem_wstrb"
+   ],
+   "no": 11,
+   "direction": "forward"
+  },
+  {
+   "src": "glue:2",
+   "dst": "inst:cpu",
+   "signals": [
+    "irq"
+   ],
+   "bits": 32,
+   "src_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:89"
+   ],
+   "dst_evidence": [
+    "cpu.irq (picosoc.v:134)"
+   ],
+   "no": 5,
+   "direction": "forward"
+  },
+  {
+   "src": "in:flash",
+   "dst": "inst:spimemio",
+   "signals": [
+    "flash_io0_di",
+    "flash_io1_di",
+    "flash_io2_di",
+    "flash_io3_di"
+   ],
+   "bits": 4,
+   "src_evidence": [
+    "port flash_io0_di",
+    "port flash_io1_di",
+    "port flash_io2_di",
+    "port flash_io3_di"
+   ],
+   "dst_evidence": [
+    "spimemio.flash_io0_di (picosoc.v:159)",
+    "spimemio.flash_io1_di (picosoc.v:159)",
+    "spimemio.flash_io2_di (picosoc.v:159)",
+    "spimemio.flash_io3_di (picosoc.v:159)"
+   ],
+   "no": 3,
+   "direction": "forward"
+  },
+  {
+   "src": "in:iomem",
+   "dst": "glue:16",
+   "signals": [
+    "iomem_rdata",
+    "iomem_ready"
+   ],
+   "bits": 33,
+   "src_evidence": [
+    "port iomem_rdata",
+    "port iomem_ready"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:127",
+    "third_party/picorv32/picosoc/picosoc.v:130"
+   ],
+   "no": 1,
+   "direction": "forward"
+  },
+  {
+   "src": "in:irq",
+   "dst": "glue:2",
+   "signals": [
+    "irq_5",
+    "irq_6",
+    "irq_7"
+   ],
+   "bits": 3,
+   "src_evidence": [
+    "port irq_5",
+    "port irq_6",
+    "port irq_7"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:89"
+   ],
+   "no": 2,
+   "direction": "forward"
+  },
+  {
+   "src": "in:ser",
+   "dst": "inst:simpleuart",
+   "signals": [
+    "ser_rx"
+   ],
+   "bits": 1,
+   "src_evidence": [
+    "port ser_rx"
+   ],
+   "dst_evidence": [
+    "simpleuart.ser_rx (picosoc.v:190)"
+   ],
+   "no": 4,
+   "direction": "forward"
+  },
+  {
+   "src": "inst:cpu",
+   "dst": "glue:16",
+   "signals": [
+    "mem_addr",
+    "mem_valid",
+    "mem_wdata",
+    "mem_wstrb"
+   ],
+   "bits": 69,
+   "src_evidence": [
+    "cpu.mem_addr (picosoc.v:134)",
+    "cpu.mem_valid (picosoc.v:134)",
+    "cpu.mem_wdata (picosoc.v:134)",
+    "cpu.mem_wstrb (picosoc.v:134)"
+   ],
+   "dst_evidence": [
+    "conn:memory.wen",
+    "conn:simpleuart.reg_dat_re",
+    "conn:simpleuart.reg_dat_we",
+    "conn:simpleuart.reg_div_we",
+    "conn:spimemio.cfgreg_we",
+    "conn:spimemio.valid",
+    "third_party/picorv32/picosoc/picosoc.v:112",
+    "third_party/picorv32/picosoc/picosoc.v:113",
+    "third_party/picorv32/picosoc/picosoc.v:114",
+    "third_party/picorv32/picosoc/picosoc.v:115",
+    "third_party/picorv32/picosoc/picosoc.v:117",
+    "third_party/picorv32/picosoc/picosoc.v:120",
+    "third_party/picorv32/picosoc/picosoc.v:123",
+    "third_party/picorv32/picosoc/picosoc.v:208"
+   ],
+   "no": 7,
+   "direction": "forward"
+  },
+  {
+   "src": "inst:cpu",
+   "dst": "inst:memory",
+   "signals": [
+    "mem_addr",
+    "mem_wdata"
+   ],
+   "bits": 64,
+   "src_evidence": [
+    "cpu.mem_addr (picosoc.v:134)",
+    "cpu.mem_wdata (picosoc.v:134)"
+   ],
+   "dst_evidence": [
+    "memory.addr (picosoc.v:211)",
+    "memory.wdata (picosoc.v:211)"
+   ],
+   "no": 6,
+   "direction": "forward"
+  },
+  {
+   "src": "inst:cpu",
+   "dst": "inst:simpleuart",
+   "signals": [
+    "mem_wdata"
+   ],
+   "bits": 32,
+   "src_evidence": [
+    "cpu.mem_wdata (picosoc.v:134)"
+   ],
+   "dst_evidence": [
+    "simpleuart.reg_dat_di (picosoc.v:190)",
+    "simpleuart.reg_div_di (picosoc.v:190)"
+   ],
+   "no": 9,
+   "direction": "forward"
+  },
+  {
+   "src": "inst:cpu",
+   "dst": "inst:spimemio",
+   "signals": [
+    "mem_addr",
+    "mem_wdata"
+   ],
+   "bits": 64,
+   "src_evidence": [
+    "cpu.mem_addr (picosoc.v:134)",
+    "cpu.mem_wdata (picosoc.v:134)"
+   ],
+   "dst_evidence": [
+    "spimemio.addr (picosoc.v:159)",
+    "spimemio.cfgreg_di (picosoc.v:159)"
+   ],
+   "no": 8,
+   "direction": "forward"
+  },
+  {
+   "src": "inst:memory",
+   "dst": "glue:16",
+   "signals": [
+    "ram_rdata"
+   ],
+   "bits": 32,
+   "src_evidence": [
+    "memory.rdata (picosoc.v:211)"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:130"
+   ],
+   "no": 15,
+   "direction": "backward"
+  },
+  {
+   "src": "inst:simpleuart",
+   "dst": "glue:16",
+   "signals": [
+    "simpleuart_reg_dat_do",
+    "simpleuart_reg_dat_wait",
+    "simpleuart_reg_div_do"
+   ],
+   "bits": 65,
+   "src_evidence": [
+    "simpleuart.reg_dat_do (picosoc.v:190)",
+    "simpleuart.reg_dat_wait (picosoc.v:190)",
+    "simpleuart.reg_div_do (picosoc.v:190)"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:127",
+    "third_party/picorv32/picosoc/picosoc.v:130"
+   ],
+   "no": 18,
+   "direction": "backward"
+  },
+  {
+   "src": "inst:simpleuart",
+   "dst": "out:ser",
+   "signals": [
+    "ser_tx"
+   ],
+   "bits": 1,
+   "src_evidence": [
+    "simpleuart.ser_tx (picosoc.v:190)"
+   ],
+   "dst_evidence": [
+    "port ser_tx"
+   ],
+   "no": 19,
+   "direction": "forward"
+  },
+  {
+   "src": "inst:spimemio",
+   "dst": "glue:16",
+   "signals": [
+    "spimem_rdata",
+    "spimem_ready",
+    "spimemio_cfgreg_do"
+   ],
+   "bits": 65,
+   "src_evidence": [
+    "spimemio.cfgreg_do (picosoc.v:159)",
+    "spimemio.rdata (picosoc.v:159)",
+    "spimemio.ready (picosoc.v:159)"
+   ],
+   "dst_evidence": [
+    "third_party/picorv32/picosoc/picosoc.v:127",
+    "third_party/picorv32/picosoc/picosoc.v:130"
+   ],
+   "no": 16,
+   "direction": "backward"
+  },
+  {
+   "src": "inst:spimemio",
+   "dst": "out:flash",
+   "signals": [
+    "flash_clk",
+    "flash_csb",
+    "flash_io0_do",
+    "flash_io0_oe",
+    "flash_io1_do",
+    "flash_io1_oe",
+    "flash_io2_do",
+    "flash_io2_oe",
+    "flash_io3_do",
+    "flash_io3_oe"
+   ],
+   "bits": 10,
+   "src_evidence": [
+    "spimemio.flash_clk (picosoc.v:159)",
+    "spimemio.flash_csb (picosoc.v:159)",
+    "spimemio.flash_io0_do (picosoc.v:159)",
+    "spimemio.flash_io0_oe (picosoc.v:159)",
+    "spimemio.flash_io1_do (picosoc.v:159)",
+    "spimemio.flash_io1_oe (picosoc.v:159)",
+    "spimemio.flash_io2_do (picosoc.v:159)",
+    "spimemio.flash_io2_oe (picosoc.v:159)",
+    "spimemio.flash_io3_do (picosoc.v:159)",
+    "spimemio.flash_io3_oe (picosoc.v:159)"
+   ],
+   "dst_evidence": [
+    "port flash_clk",
+    "port flash_csb",
+    "port flash_io0_do",
+    "port flash_io0_oe",
+    "port flash_io1_do",
+    "port flash_io1_oe",
+    "port flash_io2_do",
+    "port flash_io2_oe",
+    "port flash_io3_do",
+    "port flash_io3_oe"
+   ],
+   "no": 17,
+   "direction": "forward"
+  }
+ ],
+ "notes": {
+  "dropped_no_write": [],
+  "dropped_dead": [],
+  "unconnected_instance_ports": [
+   {
+    "instance": "cpu",
+    "ports": [
+     "trap",
+     "mem_la_read",
+     "mem_la_write",
+     "mem_la_addr",
+     "mem_la_wdata",
+     "mem_la_wstrb",
+     "pcpi_valid",
+     "pcpi_insn",
+     "pcpi_rs1",
+     "pcpi_rs2",
+     "pcpi_wr",
+     "pcpi_rd",
+     "pcpi_wait",
+     "pcpi_ready",
+     "eoi",
+     "trace_valid",
+     "trace_data"
+    ]
+   }
+  ],
+  "unused_signals": [
+   "mem_instr"
+  ],
+  "undriven_signals": [],
+  "isolated_blocks": []
+ }
+}
