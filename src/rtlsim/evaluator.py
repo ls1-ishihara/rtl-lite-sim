@@ -239,6 +239,79 @@ def _eval_binop(op: str, left: int, right: int) -> int:
     raise ValueError(f"unknown binary operator: {op}")
 
 
+def _case_item_matches(kind: str, item_expr: Expr, selector: int, env: dict, widths: dict[str, int]) -> bool:
+    """case項目の一致判定。casezはz/?桁、casexはさらにx桁を比較対象から外す（リテラル項目のみ）。"""
+    value = eval_expr(item_expr, env, widths)
+    if kind != "case" and isinstance(item_expr, Number):
+        ignore = item_expr.zmask | (item_expr.xmask if kind == "casex" else 0)
+        return (value & ~ignore) == (selector & ~ignore)
+    return value == selector
+
+
+def _lhs_slices(lhs, widths: dict[str, int]) -> list[tuple[str, int, int]]:
+    """定数添字の左辺を (信号名, msb, lsb) の並び（MSB側から）へ展開する。"""
+    if isinstance(lhs, ConcatLValue):
+        slices: list[tuple[str, int, int]] = []
+        for part in lhs.parts:
+            slices.extend(_lhs_slices(part, widths))
+        return slices
+    if lhs.name not in widths:
+        raise KeyError(f"未宣言の信号がassignの左辺にあります: {lhs.name}")
+    if not lhs.indexes:
+        return [(lhs.name, widths[lhs.name] - 1, 0)]
+    if len(lhs.indexes) != 1:
+        raise ValueError(f"assignの左辺は1段のビット/部分選択のみサポートします: {lhs.name}")
+    index = lhs.indexes[0]
+    if isinstance(index, tuple) and index[0] == "part" and isinstance(index[1], Number) and isinstance(index[2], Number):
+        return [(lhs.name, index[1].value, index[2].value)]
+    if isinstance(index, Number):
+        return [(lhs.name, index.value, index.value)]
+    raise ValueError(f"assignの左辺の添字は定数である必要があります: {lhs.name}")
+
+
+def merge_assigns(assigns: list[Assign], widths: dict[str, int]) -> dict[str, Assign]:
+    """assign文を駆動先信号ごとに1つへまとめる（ターゲット信号名 -> Assign）。
+
+    左辺がビット選択・部分選択・連結のassignは信号ごとの部分代入に分解し、
+    `{未駆動ビット(0), 部分の右辺, ...}` の連結式へ合成する。部分代入どうしの重なりや、
+    同じ信号への全体代入との併用は多重駆動として MultipleDriversError にする。
+    全体代入どうしの重複は従来どおり後勝ちとする。
+    """
+    full: dict[str, Assign] = {}
+    pieces: dict[str, list[tuple[int, int, Expr]]] = {}
+    for assign in assigns:
+        if assign.lhs is None:
+            full[assign.target] = assign
+            continue
+        slices = _lhs_slices(assign.lhs, widths)
+        offset = 0
+        for name, msb, lsb in reversed(slices):
+            width = msb - lsb + 1
+            if lsb < 0 or msb >= widths[name] or width <= 0:
+                raise ValueError(f"assignの左辺 {name}[{msb}:{lsb}] が信号の範囲外です（幅{widths[name]}）")
+            pieces.setdefault(name, []).append((msb, lsb, PartSelect(base=assign.expr, msb=offset + width - 1, lsb=offset)))
+            offset += width
+
+    merged: dict[str, Assign] = dict(full)
+    for name, parts in pieces.items():
+        if name in full:
+            raise MultipleDriversError(f"信号 '{name}' が全体のassignと部分のassignの両方から駆動されています")
+        parts.sort(key=lambda piece: piece[0], reverse=True)
+        concat_parts: list[Expr] = []
+        next_msb = widths[name] - 1
+        for msb, lsb, expr in parts:
+            if msb > next_msb:
+                raise MultipleDriversError(f"信号 '{name}' のビット[{msb}:{lsb}]が複数のassignから駆動されています")
+            if msb < next_msb:
+                concat_parts.append(Number(value=0, width=next_msb - msb))
+            concat_parts.append(expr)
+            next_msb = lsb - 1
+        if next_msb >= 0:
+            concat_parts.append(Number(value=0, width=next_msb + 1))
+        merged[name] = Assign(target=name, expr=concat_parts[0] if len(concat_parts) == 1 else Concat(parts=concat_parts))
+    return merged
+
+
 def topo_sort(assigns: dict[str, Assign]) -> list[str]:
     """assignのターゲット間の依存関係をトポロジカルソートする。循環は例外にする。"""
     graph = {
@@ -328,7 +401,7 @@ def exec_stmts(
                 if item.values is None:
                     default_item = item
                     continue
-                if any(eval_expr(v, env, widths) == selector for v in item.values):
+                if any(_case_item_matches(stmt.kind, v, selector, env, widths) for v in item.values):
                     exec_stmts(item.stmts, env, widths, pending)
                     matched = True
                     break
@@ -494,7 +567,7 @@ def exec_comb_stmts(stmts: list[Stmt], env: dict, widths: dict[str, int]) -> Non
                 if item.values is None:
                     default_item = item
                     continue
-                if any(eval_expr(v, env, widths) == selector for v in item.values):
+                if any(_case_item_matches(stmt.kind, v, selector, env, widths) for v in item.values):
                     exec_comb_stmts(item.stmts, env, widths)
                     matched = True
                     break

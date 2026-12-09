@@ -13,6 +13,7 @@ from .evaluator import (
     evaluate_combinational,
     exec_comb_stmts,
     exec_stmts,
+    merge_assigns,
     topo_sort,
 )
 from .parser import parse_source
@@ -62,7 +63,12 @@ class Simulator:
         memory_names = {memory.name for memory in module.memories}
         for memory in module.memories:
             widths[memory.name] = memory.width
-        assign_map = {assign.target: assign for assign in module.assigns}
+        lhs_memories = sorted(
+            {assign.target for assign in module.assigns if assign.lhs is not None and assign.target in memory_names}
+        )
+        if lhs_memories:
+            raise ValueError(f"メモリ要素へのassignは未対応です: {lhs_memories}")
+        assign_map = merge_assigns(module.assigns, widths)
 
         reg_targets: set[str] = set()
         for block in module.always_blocks:

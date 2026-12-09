@@ -1,13 +1,9 @@
-"""経路A: rtl_lite_sim の文法(grammar.lark)と HdlTransformer を使った構造抽出。
+"""経路A: rtl_lite_sim の前処理・文法(grammar.lark)・HdlTransformer を使った構造抽出。
 
-rtl_lite_sim 本体は変更しない。本体が受け付けない構文は、行番号を保ったまま次の前処理シムで
-書き換えてから rtl_lite_sim のパーサへ渡す。
-
-S1 マクロ展開   : 値が識別子の object-like `define (例: `PICOSOC_MEM -> picosoc_mem) を展開
-S2 接続式の持ち上げ: インスタンス接続 .port(式) の式を `wire __bd_conn__<inst>__<port> = 式;` へ移す
-S3 本体スタブ化 : rtl_lite_sim で解析できないモジュールは、ポート宣言だけを残して本体を空白化
-S4 パラメータ特殊化: 親インスタンスの #(...) 上書き値をモジュールヘッダの既定値へ書き戻して再解析
-                    (rtl_lite_sim は generate をパース時の既定パラメータで評価するため)
+第1ラウンド（commit 5c22349）では、rtl_lite_sim 本体が受け付けない構文を行番号を保った前処理シム
+S1（マクロ展開）〜S4（パラメータ特殊化）で書き換えてから解析していた。rtl_lite_sim 側の文法改善
+（`define/`elsif、接続式、空接続、部分assign、casez、Module.specialize）により、現在はシムを使わず
+RTL をそのまま解析する。インスタンスの #(...) は Module.specialize で子モジュールへ反映する。
 """
 from __future__ import annotations
 
@@ -40,9 +36,6 @@ from rtlsim.ast_nodes import (
     UnsignedCast,
 )
 
-CONN_PREFIX = "__bd_conn__"
-_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_$]*$")
-_COND_DIRECTIVES = ("`ifdef", "`ifndef", "`else", "`elsif", "`endif", "`define", "`undef")
 _LARK = Lark(rp._GRAMMAR_PATH.read_text(encoding="utf-8"), parser="lalr", propagate_positions=True)
 
 
@@ -67,304 +60,27 @@ class SourceSet:
         return "?", global_line
 
 
-# ---------------------------------------------------------------- S1: マクロ展開
+# ---------------------------------------------------------------- 解析
 
-def expand_object_macros(lines: list[str]) -> tuple[list[str], list[dict]]:
-    defines: dict[str, str] = {}
-    stack: list[tuple[bool, bool]] = []
-    active = True
-    out: list[str] = []
-    applied: list[dict] = []
-    for index, line in enumerate(lines, start=1):
-        stripped = line.strip()
-        word = stripped.split()[0] if stripped else ""
-        if word in ("`ifdef", "`ifndef"):
-            name = stripped.split()[1]
-            cond = (name in defines) != (word == "`ifndef")
-            stack.append((active, cond))
-            active = active and cond
-        elif word == "`elsif":
-            parent, taken = stack[-1]
-            cond = (not taken) and stripped.split()[1] in defines
-            stack[-1] = (parent, taken or cond)
-            active = parent and cond
-        elif word == "`else":
-            parent, taken = stack[-1]
-            stack[-1] = (parent, True)
-            active = parent and not taken
-        elif word == "`endif":
-            active = stack.pop()[0]
-        elif word == "`define" and active:
-            parts = stripped.split(None, 2)
-            if len(parts) >= 2 and "(" not in parts[1]:
-                value = parts[2].split("//")[0].strip() if len(parts) > 2 else ""
-                defines[parts[1]] = value
-        elif word == "`undef" and active:
-            defines.pop(stripped.split()[1], None)
-        elif active and "`" in line and word not in _COND_DIRECTIVES:
-            def substitute(match: re.Match) -> str:
-                name = match.group(1)
-                value = defines.get(name)
-                if value is not None and _IDENT.match(value):
-                    applied.append({"line": index, "macro": name, "value": value})
-                    return value
-                return match.group(0)
-
-            line = re.sub(r"`([A-Za-z_][A-Za-z0-9_]*)", substitute, line)
-        out.append(line)
-    return out, applied
-
-
-# ---------------------------------------------------------------- 文字レベル走査の補助
-
-def _skip_trivia(text: str, pos: int) -> int:
-    while pos < len(text):
-        if text[pos].isspace():
-            pos += 1
-        elif text.startswith("//", pos):
-            end = text.find("\n", pos)
-            pos = len(text) if end < 0 else end
-        elif text.startswith("/*", pos):
-            end = text.find("*/", pos + 2)
-            pos = len(text) if end < 0 else end + 2
-        else:
-            break
-    return pos
-
-
-def _match_paren(text: str, open_pos: int) -> int:
-    """text[open_pos] == '(' に対応する ')' の位置を返す（コメント・文字列を考慮）。"""
-    depth = 0
-    pos = open_pos
-    while pos < len(text):
-        if text.startswith("//", pos):
-            pos = text.find("\n", pos)
-            if pos < 0:
-                break
-            continue
-        if text.startswith("/*", pos):
-            pos = text.find("*/", pos + 2) + 2
-            continue
-        ch = text[pos]
-        if ch == '"':
-            pos = text.find('"', pos + 1) + 1
-            continue
-        if ch == "(":
-            depth += 1
-        elif ch == ")":
-            depth -= 1
-            if depth == 0:
-                return pos
-        pos += 1
-    raise ValueError(f"括弧が閉じていません: offset={open_pos}")
-
-
-def _split_top_level(text: str) -> list[tuple[int, int]]:
-    """カンマ区切り(括弧・波括弧の外側)の各要素の (開始, 終了) オフセットを返す。"""
-    spans: list[tuple[int, int]] = []
-    depth = 0
-    start = 0
-    pos = 0
-    while pos < len(text):
-        if text.startswith("//", pos):
-            end = text.find("\n", pos)
-            pos = len(text) if end < 0 else end
-            continue
-        if text.startswith("/*", pos):
-            pos = text.find("*/", pos + 2) + 2
-            continue
-        ch = text[pos]
-        if ch in "({[":
-            depth += 1
-        elif ch in ")}]":
-            depth -= 1
-        elif ch == "," and depth == 0:
-            spans.append((start, pos))
-            start = pos + 1
-        pos += 1
-    spans.append((start, len(text)))
-    return spans
-
-
-def _line_of(text: str, offset: int) -> int:
-    return text.count("\n", 0, offset) + 1
-
-
-def _blank(segment: str) -> str:
-    return "".join(ch if ch == "\n" else " " for ch in segment)
-
-
-def module_spans(text: str) -> dict[str, dict]:
-    """module名 -> {start, header_end, end}（すべて連結テキスト上のオフセット）。"""
-    spans: dict[str, dict] = {}
-    for match in re.finditer(r"(?m)^[ \t]*module\s+([A-Za-z_][A-Za-z0-9_]*)", text):
-        pos = _skip_trivia(text, match.end())
-        if text.startswith("#", pos):
-            pos = _match_paren(text, _skip_trivia(text, pos + 1)) + 1
-            pos = _skip_trivia(text, pos)
-        if text.startswith("(", pos):
-            pos = _match_paren(text, pos) + 1
-        header_end = text.find(";", pos) + 1
-        end_match = re.compile(r"\bendmodule\b").search(text, header_end)
-        spans[match.group(1)] = {"start": match.start(), "header_end": header_end, "end": end_match.start()}
-    return spans
-
-
-# ---------------------------------------------------------------- S2: 接続式の持ち上げ
-
-def lift_connection_expressions(text: str, module_names: set[str]) -> tuple[str, list[dict]]:
-    """インスタンス接続の式を中間wireへ移す。行数（各行の行番号）を保つ。"""
-    lifted: list[dict] = []
-    edits: list[tuple[int, int, str]] = []
-    pattern = re.compile(
-        r"(?m)^([ \t]*)(" + "|".join(sorted(map(re.escape, module_names), key=len, reverse=True)) + r")\b(?!\s*\()"
-    )
-    ident = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-    for match in pattern.finditer(text):
-        pos = _skip_trivia(text, match.end())
-        if text.startswith("#", pos):
-            pos = _match_paren(text, _skip_trivia(text, pos + 1)) + 1
-            pos = _skip_trivia(text, pos)
-        name_match = ident.match(text, pos)
-        if not name_match:
-            continue
-        inst_name = name_match.group(0)
-        pos = _skip_trivia(text, name_match.end())
-        if not text.startswith("(", pos):
-            continue
-        close = _match_paren(text, pos)
-        decls: list[str] = []
-        body = text[pos + 1:close]
-        for start, end in _split_top_level(body):
-            conn = re.match(r"\s*\.\s*([A-Za-z_][A-Za-z0-9_]*)\s*\(", body[start:end])
-            if not conn:
-                continue
-            open_abs = pos + 1 + start + conn.end() - 1
-            close_abs = _match_paren(text, open_abs)
-            expr = text[open_abs + 1:close_abs]
-            expr_clean = re.sub(r"//[^\n]*|/\*.*?\*/", " ", expr, flags=re.S).strip()
-            port = conn.group(1)
-            if _IDENT.match(expr_clean) or re.fullmatch(r"[0-9]+", expr_clean):
-                continue
-            if not expr_clean:
-                # 未接続 .port() は rtl_lite_sim の文法に無いので、その接続項目を空白化する
-                item_start = pos + 1 + start
-                edits.append((item_start, close_abs + 1, _blank(text[item_start:close_abs + 1])))
-                lifted.append({"instance": inst_name, "port": port, "expr": "", "line": _line_of(text, open_abs),
-                               "kind": "unconnected"})
-                continue
-            wire = f"{CONN_PREFIX}{inst_name}__{port}"
-            joined = " ".join(expr_clean.split())
-            decls.append(f"wire {wire} = ({joined}); ")
-            edits.append((open_abs + 1, close_abs, wire + "\n" * expr.count("\n")))
-            lifted.append({"instance": inst_name, "port": port, "expr": joined, "line": _line_of(text, open_abs),
-                           "kind": "lifted"})
-        if decls:
-            edits.append((match.end(1), match.end(1), "".join(decls)))
-    for start, end, replacement in sorted(edits, key=lambda e: (e[0], e[1]), reverse=True):
-        text = text[:start] + replacement + text[end:]
-    return text, lifted
-
-
-# ---------------------------------------------------------------- S3: 本体スタブ化
-
-def stub_module_body(text: str, name: str) -> str:
-    span = module_spans(text)[name]
-    body = text[span["header_end"]:span["end"]]
-    kept = "\n".join(
-        line if line.strip().split()[:1] and line.strip().split()[0] in _COND_DIRECTIVES else _blank(line)
-        for line in body.split("\n")
-    )
-    return text[:span["header_end"]] + kept + text[span["end"]:]
-
-
-# ---------------------------------------------------------------- S4: パラメータ特殊化
-
-def specialize_parameters(text: str, module: str, values: dict[str, int]) -> tuple[str, list[dict]]:
-    applied: list[dict] = []
-    for name, value in values.items():
-        span = module_spans(text)[module]
-        region = text[span["start"]:span["end"]]
-        pattern = re.compile(
-            r"(parameter\s*(?:\[[^\]]*\]\s*)?(?:integer\s+)?" + re.escape(name) + r"\s*=\s*)([^,;\n]+?)(\s*(?:,|;|\n))"
-        )
-        new_region, count = pattern.subn(lambda m: m.group(1) + str(value) + m.group(3), region, count=1)
-        text = text[:span["start"]] + new_region + text[span["end"]:]
-        applied.append({"parameter": name, "value": value, "applied": bool(count)})
-    return text, applied
-
-
-# ---------------------------------------------------------------- 解析（S3を適応的に適用）
-
-class ParseFailure(Exception):
-    def __init__(self, message: str, global_line: int | None) -> None:
-        super().__init__(message)
-        self.global_line = global_line
-
-
-def _parse(text: str):
+def parse_sources(sources: SourceSet) -> dict:
+    """連結ソースを rtl_lite_sim の前処理・文法・Transformer でそのまま解析する（前処理シムなし）。"""
+    text = rp.preprocess_source("\n".join(sources.lines) + "\n")
     try:
-        tree = _LARK.parse(rp.preprocess_source(text))
+        tree = _LARK.parse(text)
     except UnexpectedInput as exc:
-        raise ParseFailure(f"{type(exc).__name__}: {str(exc).splitlines()[0]}", getattr(exc, "line", None)) from exc
+        line = getattr(exc, "line", None)
+        return {"ok": False, "error": f"{type(exc).__name__}: {str(exc).splitlines()[0]}",
+                "where": "%s:%s" % sources.locate(line) if line else "?"}
     try:
         modules = rp.HdlTransformer().transform(tree)
     except VisitError as exc:
         meta = getattr(exc.obj, "meta", None)
         line = getattr(meta, "line", None) if meta is not None and not getattr(meta, "empty", True) else None
-        raise ParseFailure(f"{type(exc.orig_exc).__name__}: {exc.orig_exc}", line) from exc
+        return {"ok": False, "error": f"{type(exc.orig_exc).__name__}: {exc.orig_exc}",
+                "where": "%s:%s" % sources.locate(line) if line else "?"}
     except LarkError as exc:
-        raise ParseFailure(f"{type(exc).__name__}: {exc}", None) from exc
-    return tree, modules
-
-
-def parse_with_shims(sources: SourceSet, must_parse: set[str], specialize: dict[str, dict[str, int]] | None = None,
-                     use_shims: bool = True, max_stubs: int = 10) -> dict:
-    """S1→(S4)→S2→rtl_lite_sim解析→失敗したモジュールをS3でスタブ化して再試行。"""
-    log: list[dict] = []
-    lines = list(sources.lines)
-    lifted: list[dict] = []
-    if use_shims:
-        lines, macros = expand_object_macros(lines)
-        if macros:
-            log.append({"shim": "S1", "action": "macro_expand", "count": len(macros),
-                        "items": [{"where": "%s:%d" % sources.locate(m["line"]), "macro": m["macro"],
-                                   "value": m["value"]} for m in macros]})
-    text = "\n".join(lines) + "\n"
-    if use_shims:
-        for module, values in (specialize or {}).items():
-            text, applied = specialize_parameters(text, module, values)
-            log.append({"shim": "S4", "action": "specialize_parameters", "module": module, "items": applied})
-        text, lifted = lift_connection_expressions(text, set(module_spans(text)))
-        for item in lifted:
-            item["where"] = "%s:%d" % sources.locate(item["line"])
-        if lifted:
-            log.append({"shim": "S2", "action": "lift_connection_expressions", "count": len(lifted),
-                        "items": [{k: v for k, v in item.items() if k != "line"} for item in lifted]})
-    stubbed: list[str] = []
-    for _ in range(max_stubs + 1):
-        try:
-            tree, modules = _parse(text)
-            break
-        except ParseFailure as exc:
-            where = "%s:%s" % (sources.locate(exc.global_line) if exc.global_line else ("?", "?"))
-            failing = None
-            if exc.global_line:
-                offset = sum(len(line) + 1 for line in text.split("\n")[: exc.global_line - 1])
-                for name, span in module_spans(text).items():
-                    if span["start"] <= offset <= span["end"]:
-                        failing = name
-            entry = {"shim": "S3", "error": str(exc), "where": where, "module": failing}
-            if not use_shims or failing is None or failing in must_parse or failing in stubbed:
-                entry["action"] = "give_up"
-                log.append(entry)
-                return {"ok": False, "error": str(exc), "where": where, "module": failing,
-                        "log": log, "stubbed": stubbed, "lifted": lifted}
-            entry["action"] = "stub_module_body"
-            log.append(entry)
-            text = stub_module_body(text, failing)
-            stubbed.append(failing)
-    return {"ok": True, "tree": tree, "modules": modules, "log": log, "stubbed": stubbed, "lifted": lifted}
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}", "where": "?"}
+    return {"ok": True, "tree": tree, "modules": modules, "text": text}
 
 
 # ---------------------------------------------------------------- 読み書き集合
@@ -481,10 +197,30 @@ def _active_items(items, parameters: dict[str, int]):
                 break
 
 
-def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name: str) -> dict:
-    """1モジュール分の「文（読み書き集合）」と「インスタンス接続」を共通JSON形式で返す。"""
+def _conn_sites(item: Tree, text: str) -> dict[str, dict]:
+    """instance_stmt の各 .port(式) について、式の開始行と式のソース文字列を返す。"""
+    sites: dict[str, dict] = {}
+    for sub in item.iter_subtrees():
+        if sub.data != "conn":
+            continue
+        port = str(sub.children[0])
+        expr = sub.children[1] if len(sub.children) > 1 else None
+        if isinstance(expr, Tree) and not expr.meta.empty:
+            source = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text[expr.meta.start_pos:expr.meta.end_pos], flags=re.S)
+            sites[port] = {"line": expr.meta.line, "expr": " ".join(source.split())}
+        else:
+            sites[port] = {"line": sub.meta.line, "expr": None}
+    return sites
+
+
+def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name: str,
+                  overrides: dict[str, int] | None = None) -> dict:
+    """1モジュール分の「文（読み書き集合）」と「インスタンス接続」を共通JSON形式で返す。
+
+    overrides は親インスタンスの #(...) 値。Module.specialize で generate 枝・幅・子インスタンスへ反映する。
+    """
     modules = result["modules"]
-    module = modules[module_name]
+    module = modules[module_name].specialize(overrides or {})
     params = set(module.parameters)
     mtree = _module_trees(result["tree"])[module_name]
     widths = {port.name: port.width for port in module.ports}
@@ -497,8 +233,6 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
     def clean(names: set[str]) -> list[str]:
         return sorted(n for n in names if n not in params)
 
-    lifted_by_wire = {f"{CONN_PREFIX}{i['instance']}__{i['port']}": i for i in result["lifted"] if i["kind"] == "lifted"}
-    lifted_exprs: dict[str, object] = {}
     statements: list[dict] = []
     instances: list[dict] = []
     transformer = rp.HdlTransformer()
@@ -511,13 +245,13 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
         if item.data == "assign_stmt":
             node = transformer.transform(item)
             kind = "assign"
-            writes.add(node.target)
+            if node.lhs is None:
+                writes.add(node.target)
+            else:
+                _lhs_rw(node.lhs, reads, writes)
             expr_refs(node.expr, reads)
         elif item.data == "net_assign_decl":
             _, _, name, expr = transformer.transform(item)
-            if name.startswith(CONN_PREFIX):
-                lifted_exprs[name] = expr
-                continue
             kind = "decl_assign"
             writes.add(name)
             expr_refs(expr, reads)
@@ -531,7 +265,8 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
             kind = "always_comb"
             stmts_rw(node.body, reads, writes)
         elif item.data == "instance_stmt":
-            instances.append({"node": transformer.transform(item), "file": rel, "line": line})
+            name = next(str(c) for c in item.children[1:] if not isinstance(c, Tree) and c is not None)
+            instances.append({"name": name, "file": rel, "line": line, "sites": _conn_sites(item, result["text"])})
             continue
         else:
             continue
@@ -541,8 +276,8 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
     evaluated = {inst.instance_name: inst for inst in module.instances}  # #(...) は親パラメータで評価済み
     inst_records: list[dict] = []
     for entry in instances:
-        inst: Instance = evaluated[entry["node"].instance_name]
-        child = modules[inst.module_name]
+        inst: Instance = evaluated[entry["name"]]
+        child = modules[inst.module_name].specialize(inst.param_overrides)
         ports = []
         for port in child.ports:
             conn = inst.connections.get(port.name)
@@ -553,12 +288,17 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
                 continue
             if isinstance(conn, int):
                 record.update({"expr": str(conn), "class": "const"})
-            elif conn in lifted_by_wire:
-                expr = lifted_exprs[conn]
-                meta = lifted_by_wire[conn]
-                refs = clean(expr_refs(expr, set()))
-                record["expr"] = meta["expr"]
-                if is_wiring(expr):
+            elif isinstance(conn, str):
+                record.update({"expr": conn, "class": "wiring"})
+                if port.direction in ("output", "inout"):
+                    record["writes"].append(conn)
+                if port.direction in ("input", "inout"):
+                    record["reads"].append(conn)
+            else:
+                site = entry["sites"][port.name]
+                refs = clean(expr_refs(conn, set()))
+                record["expr"] = site["expr"]
+                if is_wiring(conn):
                     record["class"] = "wiring" if refs else "const"
                     (record["writes"] if port.direction == "output" else record["reads"]).extend(refs)
                 elif port.direction == "output":
@@ -569,26 +309,19 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
                     synthetic = f"{inst.instance_name}.{port.name}"
                     record["reads"].append(synthetic)
                     widths[synthetic] = port.width
-                    file, line = meta["where"].rsplit(":", 1)
+                    file, line = sources.locate(site["line"])
                     statements.append({"id": f"conn:{synthetic}", "kind": "conn_logic", "file": file,
-                                       "line": int(line), "reads": refs, "writes": [synthetic],
-                                       "expr": meta["expr"]})
-            else:
-                record.update({"expr": conn, "class": "wiring"})
-                if port.direction in ("output", "inout"):
-                    record["writes"].append(conn)
-                if port.direction in ("input", "inout"):
-                    record["reads"].append(conn)
+                                       "line": line, "reads": refs, "writes": [synthetic],
+                                       "expr": site["expr"]})
             ports.append(record)
         inst_records.append({"name": inst.instance_name, "module": inst.module_name, "file": entry["file"],
-                             "line": entry["line"], "params": dict(inst.param_overrides), "ports": ports,
-                             "child_body_stubbed": inst.module_name in result["stubbed"]})
+                             "line": entry["line"], "params": dict(inst.param_overrides), "ports": ports})
     return {
         "scope": scope_name,
         "module": module_name,
         "ports": [{"name": p.name, "dir": p.direction, "width": p.width} for p in module.ports],
         "params": dict(module.parameters),
-        "widths": {k: v for k, v in widths.items() if not k.startswith(CONN_PREFIX)},
+        "widths": widths,
         "statements": sorted(statements, key=lambda s: (s["file"], s["line"], s["id"])),
         "instances": inst_records,
     }

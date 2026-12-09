@@ -1,6 +1,7 @@
 """rtl_lite_sim フェーズ1: latkの文法(grammar.lark)からASTへ変換するパーサー。"""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from lark import Lark, Transformer
@@ -38,52 +39,121 @@ from .ast_nodes import (
     Ternary,
     UnaryOp,
 )
-from .literals import parse_number_literal
+from .literals import parse_number_literal_masks
 
 _GRAMMAR_PATH = Path(__file__).parent / "grammar.lark"
 
+_DIRECTIVE = re.compile(r"`(define|undef|ifdef|ifndef|elsif|else|endif)\b\s*([A-Za-z_][A-Za-z0-9_$]*)?")
+_MACRO_USE = re.compile(r"`([A-Za-z_][A-Za-z0-9_$]*)")
+_DEFINE = re.compile(r"`define\s+([A-Za-z_][A-Za-z0-9_$]*)(\()?(.*)$", re.S)
+_MAX_MACRO_DEPTH = 16
 
-def preprocess_source(source: str, defines: set[str] | None = None) -> str:
-    """Verilogの条件付きプリプロセッサを最小限評価し、非アクティブ行を空行にする。"""
-    active_defines = set(defines or set())
-    stack: list[tuple[bool, bool]] = []
+
+def _record_define(macros: dict[str, str | None], text: str) -> None:
+    match = _DEFINE.match(text)
+    if not match:
+        return
+    name, paren, body = match.groups()
+    if paren:
+        macros[name] = None  # function-likeマクロは展開しない（呼び出し行は空の文に置き換える）
+        return
+    body = re.sub(r"/\*.*?\*/", " ", body, flags=re.S)
+    macros[name] = body.split("//", 1)[0].strip()
+
+
+def _expand_macros(line: str, macros: dict[str, str | None]) -> str:
+    for _ in range(_MAX_MACRO_DEPTH):
+        changed = False
+
+        def substitute(match: re.Match) -> str:
+            nonlocal changed
+            name = match.group(1)
+            if name in macros and macros[name] is not None:
+                changed = True
+                return macros[name]
+            if name == "FORMAL_KEEP" and name not in macros:
+                # PicoRV32の属性用マクロ。未定義でも宣言行を残す（従来互換）
+                changed = True
+                return ""
+            return match.group(0)
+
+        line = _MACRO_USE.sub(substitute, line)
+        if not changed:
+            break
+    return line
+
+
+def preprocess_source(source: str, defines: set[str] | dict[str, str] | None = None) -> str:
+    """Verilogプリプロセッサを最小限評価する。行数（各行の行番号）は保存する。
+
+    - `ifdef / `ifndef / `elsif / `else / `endif: 非アクティブ行を空行にする
+    - `define / `undef: マクロ表を更新する（行末 `\\` の継続行も空行にする）
+    - object-likeマクロ（`NAME）はアクティブ行の中で本体へ展開する
+    - function-likeマクロ・未定義マクロで始まる行は、"(" を含めば空の文、含まなければ空行にする
+    """
+    macros: dict[str, str | None] = {}
+    if isinstance(defines, dict):
+        macros.update(defines)
+    else:
+        macros.update({name: "" for name in defines or ()})
+    stack: list[tuple[bool, bool]] = []  # (親がアクティブか, いずれかの分岐を採用済みか)
     active = True
     output: list[str] = []
-
-    for line in source.splitlines():
+    lines = source.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index]
         stripped = line.strip()
-        if stripped.startswith("`define"):
-            parts = stripped.split()
-            if active and len(parts) >= 2:
-                active_defines.add(parts[1].split("(", 1)[0])
-            output.append("")
-        elif stripped.startswith("`ifdef"):
-            name = stripped.split()[1]
-            cond = name in active_defines
+        directive = _DIRECTIVE.match(stripped)
+        if directive is None:
+            if not active:
+                output.append("")
+            else:
+                expanded = _expand_macros(line, macros)
+                if expanded.lstrip().startswith("`"):
+                    output.append("if (1) begin end" if "(" in expanded else "")
+                else:
+                    output.append(expanded)
+            index += 1
+            continue
+        kind, name = directive.groups()
+        if kind == "define":
+            text = stripped
+            consumed = 1
+            while text.endswith("\\") and index + consumed < len(lines):
+                text = text[:-1] + "\n" + lines[index + consumed].strip()
+                consumed += 1
+            if active:
+                _record_define(macros, text)
+            output.extend([""] * consumed)
+            index += consumed
+            continue
+        if kind == "undef":
+            if active and name:
+                macros.pop(name, None)
+        elif kind in ("ifdef", "ifndef"):
+            cond = (name in macros) == (kind == "ifdef")
             stack.append((active, cond))
             active = active and cond
-            output.append("")
-        elif stripped.startswith("`ifndef"):
-            name = stripped.split()[1]
-            cond = name not in active_defines
-            stack.append((active, cond))
-            active = active and cond
-            output.append("")
-        elif stripped.startswith("`else"):
-            parent_active, previous_cond = stack[-1]
-            active = parent_active and not previous_cond
-            stack[-1] = (parent_active, not previous_cond)
-            output.append("")
-        elif stripped.startswith("`endif"):
-            parent_active, _ = stack.pop()
-            active = parent_active
-            output.append("")
-        elif stripped.startswith("`FORMAL_KEEP"):
-            output.append(line.replace("`FORMAL_KEEP", "", 1) if active else "")
-        elif stripped.startswith("`"):
-            output.append("if (1) begin end" if active and "(" in stripped else "")
+        elif kind == "elsif":
+            if not stack:
+                raise ValueError("`elsif に対応する `ifdef/`ifndef がありません")
+            parent_active, taken = stack[-1]
+            cond = not taken and name in macros
+            stack[-1] = (parent_active, taken or cond)
+            active = parent_active and cond
+        elif kind == "else":
+            if not stack:
+                raise ValueError("`else に対応する `ifdef/`ifndef がありません")
+            parent_active, taken = stack[-1]
+            stack[-1] = (parent_active, True)
+            active = parent_active and not taken
         else:
-            output.append(line if active else "")
+            if not stack:
+                raise ValueError("`endif に対応する `ifdef/`ifndef がありません")
+            active = stack.pop()[0]
+        output.append("")
+        index += 1
 
     return "\n".join(output) + ("\n" if source.endswith("\n") else "")
 
@@ -183,6 +253,144 @@ def _resolve_range(range_val: RangeExpr | None, constants: dict[str, int]) -> tu
     return (_const_eval(range_val.msb, constants), _const_eval(range_val.lsb, constants))
 
 
+def lhs_base_name(lhs) -> str:
+    """左辺の代表信号名（連結なら先頭要素の信号名）。"""
+    while isinstance(lhs, ConcatLValue):
+        lhs = lhs.parts[0]
+    return lhs.name
+
+
+def fold_lhs_indexes(lhs, constants: dict[str, int]):
+    """左辺の添字を定数へ畳み込む。部分選択(+:/-:を含む)は ("part", Number, Number) に正規化する。"""
+    if isinstance(lhs, ConcatLValue):
+        return ConcatLValue(parts=[fold_lhs_indexes(part, constants) for part in lhs.parts])
+    indexes = []
+    try:
+        for index in lhs.indexes:
+            if isinstance(index, tuple) and index[0] == "part":
+                msb = _const_eval(index[1], constants)
+                lsb = _const_eval(index[2], constants)
+            elif isinstance(index, tuple) and index[0] == "indexed_part":
+                base = _const_eval(index[1], constants)
+                width = _const_eval(index[2], constants)
+                msb, lsb = (base + width - 1, base) if index[3] == "+:" else (base, base - width + 1)
+            else:
+                indexes.append(Number(value=_const_eval(index, constants), width=None))
+                continue
+            indexes.append(("part", Number(value=msb, width=None), Number(value=lsb, width=None)))
+    except (KeyError, ValueError) as exc:
+        raise ValueError(f"assign/出力接続の左辺 '{lhs.name}' の添字は定数式である必要があります") from exc
+    return LValue(name=lhs.name, indexes=indexes)
+
+
+def _build_module(
+    name: str,
+    header_params: list[ParamDecl],
+    port_templates: list[Port],
+    items: list,
+    overrides: dict[str, int],
+    builder,
+) -> Module:
+    """モジュール定義の各要素からModuleを組み立てる。overridesはインスタンスの#(...)上書き値。"""
+    nets: list[NetDecl] = []
+    memories: list[MemoryDecl] = []
+    assigns: list[Assign] = []
+    always_blocks: list[AlwaysFF] = []
+    always_comb_blocks: list[AlwaysComb] = []
+    parameters: dict[str, int] = {}
+    for param in header_params:
+        parameters[param.name] = overrides[param.name] if param.name in overrides else _const_eval(param.value, parameters)
+    instances: list[Instance] = []
+
+    def handle_item(child):
+        if child is None:
+            return
+        if isinstance(child, tuple) and child[0] == "net_decl":
+            data_range = child[1]
+            decls = child[2]
+            msb, lsb = _resolve_range(data_range, parameters)
+            scalar_names: list[str] = []
+            for decl in decls:
+                if decl[0] == "scalar":
+                    scalar_names.append(decl[1])
+                else:
+                    first_index, last_index = _resolve_range(decl[2], parameters)
+                    memories.append(
+                        MemoryDecl(
+                            name=decl[1],
+                            msb=msb,
+                            lsb=lsb,
+                            first_index=first_index,
+                            last_index=last_index,
+                        )
+                    )
+            if scalar_names:
+                nets.append(NetDecl(names=scalar_names, msb=msb, lsb=lsb))
+        elif isinstance(child, tuple) and child[0] == "decl_assign":
+            _, range_val, decl_name, expr = child
+            msb, lsb = _resolve_range(range_val, parameters)
+            nets.append(NetDecl(names=[decl_name], msb=msb, lsb=lsb))
+            assigns.append(Assign(target=decl_name, expr=expr))
+        elif isinstance(child, tuple) and child[0] == "integer_decl":
+            nets.append(NetDecl(names=child[1], msb=31, lsb=0))
+        elif isinstance(child, Assign):
+            if child.lhs is None:
+                assigns.append(child)
+            else:
+                assigns.append(Assign(target=child.target, expr=child.expr, lhs=fold_lhs_indexes(child.lhs, parameters)))
+        elif isinstance(child, AlwaysFF):
+            always_blocks.append(child)
+        elif isinstance(child, AlwaysComb):
+            always_comb_blocks.append(child)
+        elif isinstance(child, ParamDecl):
+            parameters[child.name] = overrides[child.name] if child.name in overrides else _const_eval(child.value, parameters)
+        elif isinstance(child, Instance):
+            instances.append(
+                Instance(
+                    module_name=child.module_name,
+                    instance_name=child.instance_name,
+                    param_overrides={
+                        pname: _const_eval(expr, parameters) for pname, expr in child.param_overrides.items()
+                    },
+                    connections=dict(child.connections),
+                )
+            )
+
+    for child in items:
+        if isinstance(child, tuple) and child[0] == "generate":
+            for cond, branch_items in child[1]:
+                if cond is None or _const_eval(cond, parameters) != 0:
+                    for branch_item in branch_items:
+                        handle_item(branch_item)
+                    break
+        else:
+            handle_item(child)
+    ports = [
+        port
+        if port.range_expr is None
+        else Port(
+            name=port.name,
+            direction=port.direction,
+            msb=_resolve_range(port.range_expr, parameters)[0],
+            lsb=_resolve_range(port.range_expr, parameters)[1],
+            range_expr=port.range_expr,
+        )
+        for port in port_templates
+    ]
+    return Module(
+        name=name,
+        ports=ports,
+        nets=nets,
+        memories=memories,
+        assigns=assigns,
+        always_blocks=always_blocks,
+        always_comb_blocks=always_comb_blocks,
+        parameters=parameters,
+        instances=instances,
+        _builder=builder,
+    )
+
+
 class HdlTransformer(Transformer):
     # ---- 式 ----
     logic_or = _fold_binop
@@ -219,8 +427,8 @@ class HdlTransformer(Transformer):
         return ReductionOp(op="^", operand=children[1])
 
     def number(self, children):
-        value, width = parse_number_literal(str(children[0]))
-        return Number(value=value, width=width)
+        value, width, xmask, zmask = parse_number_literal_masks(str(children[0]))
+        return Number(value=value, width=width, xmask=xmask, zmask=zmask)
 
     def string_literal(self, children):
         text = str(children[0])[1:-1]
@@ -288,8 +496,11 @@ class HdlTransformer(Transformer):
                 range_val = child
             elif child is not None:
                 name = str(child)
-        msb, lsb = _resolve_range(range_val, {})
-        return [Port(name=name, direction=direction, msb=msb, lsb=lsb)]
+        try:
+            msb, lsb = _resolve_range(range_val, {})
+        except (KeyError, ValueError):
+            msb, lsb = 0, 0  # パラメータ依存の幅はモジュール構築時に解決する
+        return [Port(name=name, direction=direction, msb=msb, lsb=lsb, range_expr=range_val)]
 
     def bare_port(self, children):
         return ("bare", str(children[0]))
@@ -298,15 +509,19 @@ class HdlTransformer(Transformer):
         ports: list[Port] = []
         last_direction = "input"
         last_range = (0, 0)
+        last_range_expr = None
         for child in children:
             if isinstance(child, list):
                 ports.extend(child)
                 if child:
                     last_direction = child[-1].direction
                     last_range = (child[-1].msb, child[-1].lsb)
+                    last_range_expr = child[-1].range_expr
             elif isinstance(child, tuple) and child[0] == "bare":
                 msb, lsb = last_range
-                ports.append(Port(name=child[1], direction=last_direction, msb=msb, lsb=lsb))
+                ports.append(
+                    Port(name=child[1], direction=last_direction, msb=msb, lsb=lsb, range_expr=last_range_expr)
+                )
         return ports
 
     def name_list(self, children):
@@ -344,8 +559,10 @@ class HdlTransformer(Transformer):
         return ("decl_assign", range_val, name, expr)
 
     def assign_stmt(self, children):
-        target_tok, expr = children
-        return Assign(target=str(target_tok), expr=expr)
+        lhs, expr = children
+        if isinstance(lhs, LValue) and not lhs.indexes:
+            return Assign(target=lhs.name, expr=expr)
+        return Assign(target=lhs_base_name(lhs), expr=expr, lhs=lhs)
 
     # ---- always_ff/手続き文 ----
     def posedge(self, children):
@@ -434,8 +651,8 @@ class HdlTransformer(Transformer):
         return CaseItem(values=labels, stmts=stmts)
 
     def case_stmt(self, children):
-        selector, *items = children
-        return CaseStmt(selector=selector, items=items)
+        kind_tok, selector, *items = children
+        return CaseStmt(selector=selector, items=items, kind=str(kind_tok))
 
     def always_ff_block(self, children):
         edge, clk_tok, body = children
@@ -462,18 +679,16 @@ class HdlTransformer(Transformer):
         expr = children[-1]
         return ParamDecl(name=str(name_tok), value=expr)
 
-    def conn_name(self, children):
-        return str(children[0])
-
-    def conn_const(self, children):
-        return int(children[0])
-
     def conn(self, children):
         name_tok, value = children
+        if isinstance(value, SignalRef):
+            value = value.name
+        elif isinstance(value, Number) and value.width is None:
+            value = value.value
         return (str(name_tok), value)
 
     def conn_list(self, children):
-        return dict(children)
+        return {name: value for name, value in children if value is not None}
 
     def param_override(self, children):
         name_tok, expr = children
@@ -505,83 +720,14 @@ class HdlTransformer(Transformer):
             header_params = children[idx] or []
             idx += 1
         port_list_val = children[idx]
-        items = children[idx + 1:]
-        ports: list[Port] = port_list_val if port_list_val is not None else []
-        nets: list[NetDecl] = []
-        memories: list[MemoryDecl] = []
-        assigns: list[Assign] = []
-        always_blocks: list[AlwaysFF] = []
-        always_comb_blocks: list[AlwaysComb] = []
-        parameters: dict[str, int] = {}
-        for param in header_params:
-            parameters[param.name] = _const_eval(param.value, parameters)
-        instances: list[Instance] = []
+        items = list(children[idx + 1:])
+        port_templates: list[Port] = port_list_val if port_list_val is not None else []
+        name = str(name_tok)
 
-        def handle_item(child):
-            if child is None:
-                return
-            if isinstance(child, tuple) and child[0] == "net_decl":
-                data_range = child[1]
-                decls = child[2]
-                msb, lsb = _resolve_range(data_range, parameters)
-                scalar_names: list[str] = []
-                for decl in decls:
-                    if decl[0] == "scalar":
-                        scalar_names.append(decl[1])
-                    else:
-                        first_index, last_index = _resolve_range(decl[2], parameters)
-                        memories.append(
-                            MemoryDecl(
-                                name=decl[1],
-                                msb=msb,
-                                lsb=lsb,
-                                first_index=first_index,
-                                last_index=last_index,
-                            )
-                        )
-                if scalar_names:
-                    nets.append(NetDecl(names=scalar_names, msb=msb, lsb=lsb))
-            elif isinstance(child, tuple) and child[0] == "decl_assign":
-                _, range_val, name, expr = child
-                msb, lsb = _resolve_range(range_val, parameters)
-                nets.append(NetDecl(names=[name], msb=msb, lsb=lsb))
-                assigns.append(Assign(target=name, expr=expr))
-            elif isinstance(child, tuple) and child[0] == "integer_decl":
-                nets.append(NetDecl(names=child[1], msb=31, lsb=0))
-            elif isinstance(child, Assign):
-                assigns.append(child)
-            elif isinstance(child, AlwaysFF):
-                always_blocks.append(child)
-            elif isinstance(child, AlwaysComb):
-                always_comb_blocks.append(child)
-            elif isinstance(child, ParamDecl):
-                parameters[child.name] = _const_eval(child.value, parameters)
-            elif isinstance(child, Instance):
-                child.param_overrides = {
-                    name: _const_eval(expr, parameters) for name, expr in child.param_overrides.items()
-                }
-                instances.append(child)
+        def builder(overrides: dict[str, int]) -> Module:
+            return _build_module(name, header_params, port_templates, items, overrides, builder)
 
-        for child in items:
-            if isinstance(child, tuple) and child[0] == "generate":
-                for cond, branch_items in child[1]:
-                    if cond is None or _const_eval(cond, parameters) != 0:
-                        for branch_item in branch_items:
-                            handle_item(branch_item)
-                        break
-            else:
-                handle_item(child)
-        return Module(
-            name=str(name_tok),
-            ports=ports,
-            nets=nets,
-            memories=memories,
-            assigns=assigns,
-            always_blocks=always_blocks,
-            always_comb_blocks=always_comb_blocks,
-            parameters=parameters,
-            instances=instances,
-        )
+        return builder({})
 
     def start(self, children):
         return {module.name: module for module in children}

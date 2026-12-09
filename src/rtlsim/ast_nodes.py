@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Callable
 
 
 # ---- 式(Expr)ノード ----
@@ -10,6 +11,8 @@ from dataclasses import dataclass, field
 class Number:
     value: int
     width: int | None  # サイズなしリテラルはNone
+    xmask: int = 0  # x桁のビット位置（casexのワイルドカード）
+    zmask: int = 0  # z/?桁のビット位置（casez/casexのワイルドカード）
 
 
 @dataclass
@@ -116,6 +119,8 @@ class Port:
     direction: str  # "input" | "output"
     msb: int
     lsb: int
+    # パラメータ依存の幅はモジュール構築時（インスタンスごと）に解決するため、元の範囲式を保持する
+    range_expr: RangeExpr | None = field(default=None, compare=False, repr=False)
 
     @property
     def width(self) -> int:
@@ -152,8 +157,10 @@ class MemoryDecl:
 
 @dataclass
 class Assign:
-    target: str
+    target: str  # 駆動する信号名（左辺が連結なら先頭要素の信号名）
     expr: Expr
+    # 左辺がビット選択・部分選択・連結の場合のみ設定する（添字はモジュール構築時に定数へ畳み込む）
+    lhs: Lhs | None = None
 
 
 # ---- 手続き文(always_ff内)ノード ----
@@ -187,6 +194,7 @@ class CaseItem:
 class CaseStmt:
     selector: Expr
     items: list[CaseItem]
+    kind: str = "case"  # "case" | "casez" | "casex"
 
 
 @dataclass
@@ -223,7 +231,8 @@ class Instance:
     module_name: str
     instance_name: str
     param_overrides: dict[str, int] = field(default_factory=dict)
-    connections: dict[str, str | int] = field(default_factory=dict)  # port名 -> 接続先(識別子 or 定数)
+    # port名 -> 接続先（識別子 / サイズなし定数 / それ以外の式）。`.port()` の未接続は含めない
+    connections: dict[str, str | int | Expr] = field(default_factory=dict)
 
 
 @dataclass
@@ -237,3 +246,22 @@ class Module:
     always_comb_blocks: list[AlwaysComb] = field(default_factory=list)
     parameters: dict[str, int] = field(default_factory=dict)
     instances: list[Instance] = field(default_factory=list)
+    _builder: Callable[[dict[str, int]], "Module"] | None = field(default=None, compare=False, repr=False)
+    _specializations: dict = field(default_factory=dict, compare=False, repr=False)
+
+    def specialize(self, overrides: dict[str, int]) -> "Module":
+        """パラメータ上書き(#(...))を反映して再構築したModuleを返す（generate・ビット幅も再評価）。
+
+        上書きが無い、または既定値と同じ場合は自身を返す。
+        """
+        relevant = {
+            name: value
+            for name, value in overrides.items()
+            if name in self.parameters and self.parameters[name] != value
+        }
+        if not relevant or self._builder is None:
+            return self
+        key = tuple(sorted(relevant.items()))
+        if key not in self._specializations:
+            self._specializations[key] = self._builder(relevant)
+        return self._specializations[key]

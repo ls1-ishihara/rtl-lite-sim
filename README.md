@@ -11,6 +11,8 @@ RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方
 
 - 組み合わせ回路（`assign`）、順序回路（`always_ff`・レジスタ・同期リセット・`if`/`case`）、
   モジュール階層（インスタンス化・パラメータ）に対応
+- PicoSoC（`picosoc.v`ほか3ファイル）を無修正で読み込める程度のVerilog構文
+  （`` `define``/`` `elsif``、接続式、部分assign、`casez`/`casex`、インスタンスごとのパラメータ特殊化）に対応
 - 信号値: 0/1の2値のみ（X/Z非対応）
 - 刺激シナリオ（JSON）と`Simulator` APIによるテストベンチ駆動
 - CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形）
@@ -125,7 +127,7 @@ PRE/POST観測位相と受理イベントを分離して保持します。カウ
 再生成は同フォルダーの`run_trial.py`、`explain_wait0.py`、`overview_wait0.py`をこの順で実行します。
 RTLからPicoSoC第一階層・PicoRV32コア内部のブロック図（SVG）を自動生成できるかを検討した
 [ブロック図作図の試行記録（2026-12-09）](external_cases/picorv32/block_diagram_trial_20261209/REPORT.md)もあります。
-rtl_lite_simの文法＋前処理シムとpyslangの2経路で構造を抽出し、両者の一致を確認しています（rtl_lite_sim本体は無改変）。
+rtl_lite_simとpyslangの2経路で構造を抽出し、両者の一致を確認しています。第1ラウンドでは前処理シムで文法の不足を補い、第2ラウンドでrtl_lite_simの文法を改善してシムを不要にしました。
 PicoRV32内の実モジュール`picorv32_regs`を抽出したケースも実行・波形取得まで確認済みです。
 
 ```powershell
@@ -204,6 +206,7 @@ print(classification.evidence)
 .venv\Scripts\python.exe tests\test_phase7_cli.py
 .venv\Scripts\python.exe tests\test_phase8_waveform_export.py
 .venv\Scripts\python.exe tests\test_examples_suite.py
+.venv\Scripts\python.exe tests\test_verilog_grammar_ext.py
 ```
 
 

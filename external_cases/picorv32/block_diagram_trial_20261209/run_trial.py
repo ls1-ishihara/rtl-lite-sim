@@ -26,6 +26,7 @@ FIGURES = OUT / "figures"
 sys.path.insert(0, str(OUT))
 
 import lark  # noqa: E402
+from rtlsim import Simulator  # noqa: E402
 from rtlsim import parser as rp  # noqa: E402
 
 import blockdiag  # noqa: E402
@@ -250,7 +251,8 @@ def main() -> None:
     stamp("T0", "環境確認（外部EDA/作図ツールの有無）", "OK", t, python=platform.python_version(), lark=lark.__version__,
           tools_in_path=tools, pyslang_python=bool(args.pyslang_python))
 
-    # T1 rtl_lite_sim をそのまま使う
+    # T1 rtl_lite_sim をそのまま使う（第1ラウンドの結果 results/round1/ と比較）
+    before = {c["case"]: c for c in json.loads((RESULTS / "round1" / "t1_rtlsim_asis.json").read_text(encoding="utf-8"))}
     t1_results = []
     cases = [("picorv32.v 単体", [CORE_FILE]), ("simpleuart.v 単体", ["third_party/picorv32/picosoc/simpleuart.v"]),
              ("spimemio.v 単体", ["third_party/picorv32/picosoc/spimemio.v"]),
@@ -258,48 +260,61 @@ def main() -> None:
     for label, files in cases:
         t = time.perf_counter()
         sources = fr.SourceSet([(f, read(f)) for f in files])
+        was = before.get(label, {})
+        round1 = "OK" if was.get("ok") else f"NG {was.get('where')}"
         try:
             modules = rp.parse_source("\n".join(sources.lines) + "\n")
-            info = {"case": label, "ok": True, "modules": {
+            info = {"case": label, "ok": True, "round1": round1, "modules": {
                 name: {"ports": len(m.ports), "instances": [(i.instance_name, i.module_name) for i in m.instances]}
                 for name, m in modules.items()}}
-            stamp("T1", f"rtl_lite_sim.parse_source: {label}", "OK", t, modules=list(modules))
+            stamp("T1", f"rtl_lite_sim.parse_source: {label}", "OK", t, round1=round1, modules=list(modules))
         except Exception as exc:  # noqa: BLE001 - 失敗内容そのものが試行結果
             line = getattr(exc, "line", None)
             where = "%s:%s" % sources.locate(line) if line else "?"
             message = str(exc).splitlines()[0]
-            info = {"case": label, "ok": False, "error": f"{type(exc).__name__}: {message}", "where": where,
+            info = {"case": label, "ok": False, "round1": round1, "error": f"{type(exc).__name__}: {message}",
+                    "where": where,
                     "source_line": read(where.rsplit(":", 1)[0]).splitlines()[int(where.rsplit(":", 1)[1]) - 1].strip()
                     if line else None}
-            stamp("T1", f"rtl_lite_sim.parse_source: {label}", "NG", t, error=info["error"], where=where)
+            stamp("T1", f"rtl_lite_sim.parse_source: {label}", "NG", t, round1=round1, error=info["error"], where=where)
         t1_results.append(info)
+    t = time.perf_counter()
+    sim = Simulator()
+    sim.load("\n".join(read(f) for f in SOC_FILES), top="picosoc")
+    sim.set("resetn", 0)
+    sim.tick(3)
+    sim.set("resetn", 1)
+    sim.tick(2)
+    elab = {"case": "Simulator.load(top=picosoc) + リセット解除2サイクル", "ok": True,
+            "signals": len(sim.signal_info()),
+            "memories": {k: v["depth"] for k, v in sim.signal_info().items() if v["kind"] == "memory"},
+            "mem_valid": sim.get("mem_valid"), "mem_addr": f"0x{sim.get('mem_addr'):08x}"}
+    t1_results.append(elab)
+    stamp("T1", "rtl_lite_sim.Simulator.load: picosoc 一式を階層フラット化して実行", "OK", t,
+          **{k: v for k, v in elab.items() if k not in ("case", "ok")})
     dump("t1_rtlsim_asis.json", t1_results)
 
-    # T2 経路A: rtl_lite_sim の文法 + 前処理シム
+    # T2 経路A: rtl_lite_sim の前処理・文法・Transformer（前処理シムなし）
     t = time.perf_counter()
     soc_sources = fr.SourceSet([(f, read(f)) for f in SOC_FILES])
-    soc = fr.parse_with_shims(soc_sources, must_parse={"picosoc", "picorv32"})
+    soc = fr.parse_sources(soc_sources)
     if not soc["ok"]:
-        stamp("T2", "経路A: picosoc 一式をシム付きで解析", "NG", t, error=soc["error"])
+        stamp("T2", "経路A: picosoc 一式を解析（前処理シムなし）", "NG", t, error=soc["error"], where=soc["where"])
         raise SystemExit(1)
     route_a = {"picosoc": fr.extract_scope(soc, soc_sources, "picosoc", "picosoc")}
-    stamp("T2", "経路A: picosoc 一式をシム付きで解析", "OK", t, stubbed=soc["stubbed"],
-          shims=[{k: v for k, v in e.items() if k != "items"} for e in soc["log"]])
+    stamp("T2", "経路A: picosoc 一式を解析（前処理シムなし）", "OK", t, modules=sorted(soc["modules"]))
     t = time.perf_counter()
     overrides = next(i for i in soc["modules"]["picosoc"].instances if i.instance_name == "cpu").param_overrides
-    soc_cpu = fr.parse_with_shims(soc_sources, must_parse={"picosoc", "picorv32"}, specialize={"picorv32": overrides})
-    route_a["picosoc.cpu"] = fr.extract_scope(soc_cpu, soc_sources, "picorv32", "picosoc.cpu")
-    stamp("T2", "経路A: picosoc.cpu（cpu の #(...) を S4 で反映して再解析）", "OK", t,
+    route_a["picosoc.cpu"] = fr.extract_scope(soc, soc_sources, "picorv32", "picosoc.cpu", overrides)
+    stamp("T2", "経路A: picosoc.cpu（cpu の #(...) を Module.specialize で反映）", "OK", t,
           instances=[i["name"] for i in route_a["picosoc.cpu"]["instances"]])
     t = time.perf_counter()
     core_sources = fr.SourceSet([(CORE_FILE, read(CORE_FILE))])
-    core = fr.parse_with_shims(core_sources, must_parse={"picorv32"})
+    core = fr.parse_sources(core_sources)
     route_a["picorv32"] = fr.extract_scope(core, core_sources, "picorv32", "picorv32")
     stamp("T2", "経路A: picorv32 単体（既定パラメータ）", "OK", t,
-          instances=[i["name"] for i in route_a["picorv32"]["instances"]], shims=[e["shim"] for e in core["log"]])
-    dump("routeA_scopes.json", {"shim_logs": {"picosoc": soc["log"], "picosoc.cpu": soc_cpu["log"],
-                                              "picorv32": core["log"]},
-                                "stubbed": {"picosoc": soc["stubbed"], "picosoc.cpu": soc_cpu["stubbed"]},
+          instances=[i["name"] for i in route_a["picorv32"]["instances"]])
+    dump("routeA_scopes.json", {"preprocess_shims": "なし（第1ラウンドで使った S1〜S4 の記録は round1/routeA_shim_logs.json）",
                                 "scopes": route_a})
 
     # T3 経路B: pyslang
@@ -375,9 +390,8 @@ def main() -> None:
         "rtl_dirty": git("-C", str(ROOT / "third_party" / "picorv32"), "status", "--porcelain"),
         "workspace_commit": git("-C", str(ROOT), "rev-parse", "HEAD"),
         "rtl_sha256": {f: sha256(ROOT / f) for f in SOC_FILES},
-        "rtl_lite_sim_sha256": {p.name: sha256(rtlsim_src / p.name) for p in (rtlsim_src / "parser.py",
-                                                                             rtlsim_src / "grammar.lark",
-                                                                             rtlsim_src / "ast_nodes.py")},
+        "rtl_lite_sim_sha256": {name: sha256(rtlsim_src / name) for name in (
+            "parser.py", "grammar.lark", "ast_nodes.py", "literals.py", "elaborate.py", "evaluator.py", "api.py")},
         "script_sha256": {s: sha256(OUT / s) for s in scripts},
         "python": sys.version,
         "lark": lark.__version__,

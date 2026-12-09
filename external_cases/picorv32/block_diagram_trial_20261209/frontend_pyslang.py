@@ -221,8 +221,7 @@ class Extractor:
                                    "expr": record["expr"]})
             ports.append(record)
         return {"name": inst.name, "module": inst.body.name, "file": rel, "line": line,
-                "params": {name: child_params.get(name) for name in override_names}, "ports": ports,
-                "child_body_stubbed": False}
+                "params": {name: child_params.get(name) for name in override_names}, "ports": ports}
 
 
 def compile_set(files: list[str], top: str):

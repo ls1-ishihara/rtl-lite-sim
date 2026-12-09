@@ -32,7 +32,7 @@
     "WidthTruncate": 10
    },
    "error_report": "third_party\\picorv32\\picosoc\\picosoc.v:36:8: error: design element does not have a time scale defined but others in the design do\nmodule picosoc (\n       ^~~~~~~\nthird_party\\picorv32\\picosoc\\picosoc.v:225:8: error: design element does not have a time scale defined but others in the design do\nmodule picosoc_regs (\n       ^~~~~~~~~~~~\nthird_party\\picorv32\\picosoc\\picosoc.v:243:8: error: design element does not have a time scale defined but others in the design do\nmodule picosoc_mem #(\n       ^~~~~~~~~~~\n",
-   "seconds": 0.012
+   "seconds": 0.018
   },
   {
    "files": [
@@ -822,8 +822,7 @@
        "expr": null,
        "class": "unconnected"
       }
-     ],
-     "child_body_stubbed": false
+     ]
     },
     {
      "name": "spimemio",
@@ -1085,8 +1084,7 @@
        "expr": "spimemio_cfgreg_do",
        "class": "wiring"
       }
-     ],
-     "child_body_stubbed": false
+     ]
     },
     {
      "name": "simpleuart",
@@ -1227,8 +1225,7 @@
        "expr": "simpleuart_reg_dat_wait",
        "class": "wiring"
       }
-     ],
-     "child_body_stubbed": false
+     ]
     },
     {
      "name": "memory",
@@ -1294,8 +1291,7 @@
        "expr": "ram_rdata",
        "class": "wiring"
       }
-     ],
-     "child_body_stubbed": false
+     ]
     }
    ]
   },
@@ -2975,8 +2971,7 @@
        "expr": "pcpi_mul_ready",
        "class": "wiring"
       }
-     ],
-     "child_body_stubbed": false
+     ]
     },
     {
      "name": "pcpi_div",
@@ -3095,8 +3090,7 @@
        "expr": "pcpi_div_ready",
        "class": "wiring"
       }
-     ],
-     "child_body_stubbed": false
+     ]
     },
     {
      "name": "cpuregs",
@@ -3193,8 +3187,7 @@
        "expr": "cpuregs_rdata2",
        "class": "wiring"
       }
-     ],
-     "child_body_stubbed": false
+     ]
     }
    ]
   },

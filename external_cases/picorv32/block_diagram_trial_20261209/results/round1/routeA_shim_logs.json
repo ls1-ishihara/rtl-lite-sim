@@ -1,0 +1,283 @@
+{
+ "shim_logs": {
+  "picosoc": [
+   {
+    "shim": "S1",
+    "action": "macro_expand",
+    "count": 2,
+    "items": [
+     {
+      "where": "third_party/picorv32/picosoc/picosoc.v:211",
+      "macro": "PICOSOC_MEM",
+      "value": "picosoc_mem"
+     },
+     {
+      "where": "third_party/picorv32/picorv32.v:1376",
+      "macro": "PICORV32_REGS",
+      "value": "picosoc_regs"
+     }
+    ]
+   },
+   {
+    "shim": "S2",
+    "action": "lift_connection_expressions",
+    "count": 9,
+    "items": [
+     {
+      "instance": "spimemio",
+      "port": "valid",
+      "expr": "mem_valid && mem_addr >= 4*MEM_WORDS && mem_addr < 32'h 0200_0000",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:162"
+     },
+     {
+      "instance": "spimemio",
+      "port": "addr",
+      "expr": "mem_addr[23:0]",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:164"
+     },
+     {
+      "instance": "spimemio",
+      "port": "cfgreg_we",
+      "expr": "spimemio_cfgreg_sel ? mem_wstrb : 4'b 0000",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:185"
+     },
+     {
+      "instance": "simpleuart",
+      "port": "reg_div_we",
+      "expr": "simpleuart_reg_div_sel ? mem_wstrb : 4'b 0000",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:197"
+     },
+     {
+      "instance": "simpleuart",
+      "port": "reg_dat_we",
+      "expr": "simpleuart_reg_dat_sel ? mem_wstrb[0] : 1'b 0",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:201"
+     },
+     {
+      "instance": "simpleuart",
+      "port": "reg_dat_re",
+      "expr": "simpleuart_reg_dat_sel && !mem_wstrb",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:202"
+     },
+     {
+      "instance": "memory",
+      "port": "wen",
+      "expr": "(mem_valid && !mem_ready && mem_addr < 4*MEM_WORDS) ? mem_wstrb : 4'b0",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:215"
+     },
+     {
+      "instance": "memory",
+      "port": "addr",
+      "expr": "mem_addr[23:2]",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:216"
+     },
+     {
+      "instance": "cpuregs",
+      "port": "wen",
+      "expr": "resetn && cpuregs_write && latched_rd",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picorv32.v:1378"
+     }
+    ]
+   },
+   {
+    "shim": "S3",
+    "error": "UnexpectedToken: Unexpected token Token('LSQB', '[') at line 3397, column 18.",
+    "where": "third_party/picorv32/picosoc/spimemio.v:86",
+    "module": "spimemio",
+    "action": "stub_module_body"
+   },
+   {
+    "shim": "S3",
+    "error": "UnexpectedToken: Unexpected token Token('LPAR', '(') at line 3775, column 10.",
+    "where": "third_party/picorv32/picosoc/spimemio.v:464",
+    "module": "spimemio_xfer",
+    "action": "stub_module_body"
+   }
+  ],
+  "picosoc.cpu": [
+   {
+    "shim": "S1",
+    "action": "macro_expand",
+    "count": 2,
+    "items": [
+     {
+      "where": "third_party/picorv32/picosoc/picosoc.v:211",
+      "macro": "PICOSOC_MEM",
+      "value": "picosoc_mem"
+     },
+     {
+      "where": "third_party/picorv32/picorv32.v:1376",
+      "macro": "PICORV32_REGS",
+      "value": "picosoc_regs"
+     }
+    ]
+   },
+   {
+    "shim": "S4",
+    "action": "specialize_parameters",
+    "module": "picorv32",
+    "items": [
+     {
+      "parameter": "STACKADDR",
+      "value": 1024,
+      "applied": true
+     },
+     {
+      "parameter": "PROGADDR_RESET",
+      "value": 1048576,
+      "applied": true
+     },
+     {
+      "parameter": "PROGADDR_IRQ",
+      "value": 0,
+      "applied": true
+     },
+     {
+      "parameter": "BARREL_SHIFTER",
+      "value": 1,
+      "applied": true
+     },
+     {
+      "parameter": "COMPRESSED_ISA",
+      "value": 1,
+      "applied": true
+     },
+     {
+      "parameter": "ENABLE_COUNTERS",
+      "value": 1,
+      "applied": true
+     },
+     {
+      "parameter": "ENABLE_MUL",
+      "value": 1,
+      "applied": true
+     },
+     {
+      "parameter": "ENABLE_DIV",
+      "value": 1,
+      "applied": true
+     },
+     {
+      "parameter": "ENABLE_FAST_MUL",
+      "value": 0,
+      "applied": true
+     },
+     {
+      "parameter": "ENABLE_IRQ",
+      "value": 1,
+      "applied": true
+     },
+     {
+      "parameter": "ENABLE_IRQ_QREGS",
+      "value": 0,
+      "applied": true
+     }
+    ]
+   },
+   {
+    "shim": "S2",
+    "action": "lift_connection_expressions",
+    "count": 9,
+    "items": [
+     {
+      "instance": "spimemio",
+      "port": "valid",
+      "expr": "mem_valid && mem_addr >= 4*MEM_WORDS && mem_addr < 32'h 0200_0000",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:162"
+     },
+     {
+      "instance": "spimemio",
+      "port": "addr",
+      "expr": "mem_addr[23:0]",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:164"
+     },
+     {
+      "instance": "spimemio",
+      "port": "cfgreg_we",
+      "expr": "spimemio_cfgreg_sel ? mem_wstrb : 4'b 0000",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:185"
+     },
+     {
+      "instance": "simpleuart",
+      "port": "reg_div_we",
+      "expr": "simpleuart_reg_div_sel ? mem_wstrb : 4'b 0000",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:197"
+     },
+     {
+      "instance": "simpleuart",
+      "port": "reg_dat_we",
+      "expr": "simpleuart_reg_dat_sel ? mem_wstrb[0] : 1'b 0",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:201"
+     },
+     {
+      "instance": "simpleuart",
+      "port": "reg_dat_re",
+      "expr": "simpleuart_reg_dat_sel && !mem_wstrb",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:202"
+     },
+     {
+      "instance": "memory",
+      "port": "wen",
+      "expr": "(mem_valid && !mem_ready && mem_addr < 4*MEM_WORDS) ? mem_wstrb : 4'b0",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:215"
+     },
+     {
+      "instance": "memory",
+      "port": "addr",
+      "expr": "mem_addr[23:2]",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picosoc/picosoc.v:216"
+     },
+     {
+      "instance": "cpuregs",
+      "port": "wen",
+      "expr": "resetn && cpuregs_write && latched_rd",
+      "kind": "lifted",
+      "where": "third_party/picorv32/picorv32.v:1378"
+     }
+    ]
+   },
+   {
+    "shim": "S3",
+    "error": "UnexpectedToken: Unexpected token Token('LSQB', '[') at line 3397, column 18.",
+    "where": "third_party/picorv32/picosoc/spimemio.v:86",
+    "module": "spimemio",
+    "action": "stub_module_body"
+   },
+   {
+    "shim": "S3",
+    "error": "UnexpectedToken: Unexpected token Token('LPAR', '(') at line 3775, column 10.",
+    "where": "third_party/picorv32/picosoc/spimemio.v:464",
+    "module": "spimemio_xfer",
+    "action": "stub_module_body"
+   }
+  ],
+  "picorv32": []
+ },
+ "stubbed": {
+  "picosoc": [
+   "spimemio",
+   "spimemio_xfer"
+  ],
+  "picosoc.cpu": [
+   "spimemio",
+   "spimemio_xfer"
+  ]
+ }
+}

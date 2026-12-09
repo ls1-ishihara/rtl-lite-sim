@@ -4,6 +4,9 @@
 > 第一階層ブロック図を作図できるか。rtl_lite_sim を使わずにできるなら、それでもよい。
 >
 > 対象: **PicoSoC（主）**／PicoRV32 コア（副）　形式: Markdown＋SVG
+>
+> 経緯: 第1ラウンド（17:21〜18:25）で作図の可否を検討し、§1〜§7 にまとめた。第2ラウンド（18:41〜19:11）で
+> §7 の改善提案を rtl_lite_sim 本体に実装した（§8）。
 
 ---
 
@@ -11,19 +14,20 @@
 
 | 手段 | PicoSoC 第一階層 | PicoRV32 コア | 備考 |
 |---|---|---|---|
-| ① rtl_lite_sim を**そのまま**使う | **不可**（構文解析で停止） | 解析は通るが、既定パラメータでは子インスタンス 0 個 | 作図機能・構造出力 API も無い |
-| ② rtl_lite_sim の文法＋**前処理シム**（本体は無改変） | **可** | **可** | 抽出結果は ③ と**完全一致**（3 スコープとも） |
+| ① rtl_lite_sim を**そのまま**使う（第1ラウンド時点） | **不可**（構文解析で停止） | 解析は通るが、既定パラメータでは子インスタンス 0 個 | 作図機能・構造出力 API も無い |
+| ①′ **文法改善後**の rtl_lite_sim（第2ラウンド） | **可**（無修正の 4 ファイルを解析し、シミュレーションも実行できる） | **可**（親の `#(...)` を反映） | 作図機能・構造出力 API は無いため、抽出器と作図器は外付けのまま |
+| ② rtl_lite_sim の文法＋**前処理シム**（第1ラウンド、本体は無改変） | **可** | **可** | 抽出結果は ③ と**完全一致**（3 スコープとも） |
 | ③ rtl_lite_sim を使わない（**pyslang**） | **可** | **可** | IEEE 1800 準拠のエラボレーションで、シム不要 |
 
 - **作図は可能**。成果物は次の 3 枚（いずれも RTL から自動生成。接続はすべて `ファイル:行` の根拠つき）。
   - [figures/picosoc_level1.svg](figures/picosoc_level1.svg)：PicoSoC 第一階層（主成果）
   - [figures/picorv32_core_picosoc_cfg.svg](figures/picorv32_core_picosoc_cfg.svg)：PicoRV32 コア内部（picosoc での cpu 構成）
   - [figures/picorv32_core_default.svg](figures/picorv32_core_default.svg)：PicoRV32 コア内部（既定パラメータ）
-- 「rtl_lite_sim を使って」作図した図は ② による（図の元データは経路 A）。経路 B（pyslang）は独立した検算に使い、ブロック・エッジが同一であることを確認した。
+- 「rtl_lite_sim を使って」作図した図は経路 A による。第1ラウンドでは ②、第2ラウンドからは ①′（シムなし）で抽出している。どちらでも抽出結果と図はバイト単位で同一だった。経路 B（pyslang）は独立した検算に使い、ブロック・エッジが同一であることを確認した。
 - rtl_lite_sim も pyslang も**描画機能は持たない**。環境に yosys / netlistsvg / Graphviz も無いため、
   レイアウトと SVG 出力は純 Python で自作した（[blockdiag.py](blockdiag.py)）。
-- ① で止まる原因は rtl_lite_sim の文法の範囲外の記述（接続式、assign 左辺のビット選択、`casez`、マクロ値のモジュール名）と、
-  generate の評価に親の上書きパラメータが反映されないこと。改善案は §7 に記す。
+- ① で止まった原因は rtl_lite_sim の文法の範囲外の記述（接続式、assign 左辺のビット選択、`casez`、マクロ値のモジュール名）と、
+  generate の評価に親の上書きパラメータが反映されないこと。改善案（§7）の 1〜5 を第2ラウンドで実装し、前処理シム S1〜S4 は不要になった（§8）。
 
 ![PicoSoC 第一階層ブロック図](figures/picosoc_level1.svg)
 
@@ -48,6 +52,9 @@
 4. 作図は経路 A の抽出結果から行う。ブロック化と配置は自動で行い、手作業の注記（日本語ブロック名など）は設定として分離し、明示する。
 5. 全工程を 1 本のスクリプト [run_trial.py](run_trial.py) にまとめ、各工程の時刻・可否・所要時間を [results/trial_log.json](results/trial_log.json) に残す。
 
+> 上記は第1ラウンドの方針。第2ラウンドでは方針 2 を改め、rtl_lite_sim 本体を改善してシムを外した（§8）。
+> 第1ラウンドの実行ログ・T1 結果・シム適用記録は [results/round1/](results/round1/) に保存してある。
+
 | 工程 | 内容 | 合否基準 |
 |---|---|---|
 | T0 | 環境確認（外部 EDA／作図ツールの有無） | 記録のみ |
@@ -66,7 +73,7 @@
 |---|---|
 | OS | Windows |
 | Python | 3.14.6（`rtl_lite_sim\.venv`） |
-| rtl_lite_sim | ワークスペース版（文法 `src/rtlsim/grammar.lark`、Lark 1.3.1 LALR）。本体は無改変 |
+| rtl_lite_sim | ワークスペース版（文法 `src/rtlsim/grammar.lark`、Lark 1.3.1 LALR）。第1ラウンドは無改変、第2ラウンドで文法を改善（§8） |
 | pyslang | 12.2.0（経路 B 専用の一時 venv `%TEMP%\bd_trial_pyslang_venv` に導入し、試行後に削除） |
 | yosys / iverilog / verilator / dot / netlistsvg | いずれも PATH に無し（T0 で確認） |
 | 入力 RTL | `third_party/picorv32` commit `ef203c2b0a3fb793280f5114941416c425c5b461`（未変更）。picorv32.v、picosoc/picosoc.v、spimemio.v、simpleuart.v |
@@ -98,7 +105,7 @@
 | 18:20 頃 | 資料の記載を RTL・抽出結果と照合 | エッジ 7 の根拠行、未接続ポート数（17 本）、`ifndef` の説明などを修正 |
 | 18:25:06〜09 | 再現性の確認として、同じコマンドで全工程を再実行 | 全工程 OK（§4.2）。3 図の SVG は 18:17 版とバイト単位で同一（SHA-256 一致） |
 
-### 4.2 最終実行ログ（[results/trial_log.json](results/trial_log.json)、18:25 の再実行分）
+### 4.2 第1ラウンドの最終実行ログ（[results/round1/trial_log.json](results/round1/trial_log.json)、18:25 の再実行分）
 
 | 工程 | 時刻 | 内容 | 結果 | 秒 | 主な記録 |
 |---|---|---|---|---|---|
@@ -117,7 +124,7 @@
 | T6 | 18:25:09 | 作図 picorv32_core_picosoc_cfg | OK | 0.06 | 19 ブロック、34 エッジ、交差 16 |
 | T6 | 18:25:09 | 作図 picorv32_core_default | OK | 0.048 | 16 ブロック、24 エッジ、交差 3 |
 
-### 4.3 T1: rtl_lite_sim をそのまま適用した結果（[results/t1_rtlsim_asis.json](results/t1_rtlsim_asis.json)）
+### 4.3 T1: rtl_lite_sim をそのまま適用した結果（第1ラウンド、[results/round1/t1_rtlsim_asis.json](results/round1/t1_rtlsim_asis.json)）
 
 | 入力 | 結果 | エラー（原文） | 該当行 | 原因（rtl_lite_sim 側） |
 |---|---|---|---|---|
@@ -133,11 +140,11 @@ T1 の時点では見えないが、経路 A を進めて判明した追加の�
 - picosoc.v:211 `` `PICOSOC_MEM memory (...) ``、picorv32.v:1376 `` `PICORV32_REGS cpuregs (...) ``：プリプロセッサは `` `ifdef `` 系以外のバッククォート行を空行などに置き換えるため、マクロで書いたモジュール名が消える。picorv32.v 単体では `PICORV32_REGS` が未定義なので、1376 行は `` `ifndef PICORV32_REGS ``（1336 行）の `` `else `` 側として除外され、問題にならない。picosoc.v（`` `define PICORV32_REGS picosoc_regs ``）と連結すると、この行が有効になって問題が表に出る。
 - generate の if/else は、そのモジュール自身の既定パラメータで評価される。picosoc が cpu に渡す `ENABLE_MUL=1` / `ENABLE_DIV=1` 等が反映されず、pcpi_mul / pcpi_div が現れない。
 
-### 4.4 T2: 経路 A（rtl_lite_sim の文法＋前処理シム）
+### 4.4 T2: 経路 A（rtl_lite_sim の文法＋前処理シム、第1ラウンド）
 
-rtl_lite_sim の `preprocess_source` → Lark 文法 → `HdlTransformer` をそのまま使う。入力テキストだけを次のシムで書き換える。シムはすべて**行数を変えない**。
+rtl_lite_sim の `preprocess_source` → Lark 文法 → `HdlTransformer` をそのまま使う。入力テキストだけを次のシムで書き換える。シムはすべて**行数を変えない**。シムの実装は commit `5c22349` の frontend_rtlsim.py にある（第2ラウンドで削除）。
 
-| シム | 内容 | 適用箇所（[results/routeA_scopes.json](results/routeA_scopes.json) の記録） |
+| シム | 内容 | 適用箇所（[results/round1/routeA_shim_logs.json](results/round1/routeA_shim_logs.json) の記録） |
 |---|---|---|
 | S1 マクロ展開 | 識別子 1 個を値とする `` `define `` を展開 | picosoc.v:211 `PICOSOC_MEM`→`picosoc_mem`、picorv32.v:1376 `PICORV32_REGS`→`picosoc_regs`（2 件） |
 | S2 接続式の持ち上げ | `.port(式)` を同じ行の `wire __bd_conn__<inst>__<port> = (式);` に移し、接続を名前にする | 9 件: spimemio.valid（picosoc.v:162）、.addr（:164）、.cfgreg_we（:185）、simpleuart.reg_div_we（:197）、.reg_dat_we（:201）、.reg_dat_re（:202）、memory.wen（:215）、.addr（:216）、cpuregs.wen（picorv32.v:1378） |
@@ -145,7 +152,7 @@ rtl_lite_sim の `preprocess_source` → Lark 文法 → `HdlTransformer` をそ
 | S4 パラメータ特殊化 | 親の `#(...)` の値を子モジュールのヘッダの既定値に書き込み、generate をその値で評価させる | picosoc.cpu 用: STACKADDR=1024, PROGADDR_RESET=0x100000, PROGADDR_IRQ=0, BARREL_SHIFTER=1, COMPRESSED_ISA=1, ENABLE_COUNTERS=1, ENABLE_MUL=1, ENABLE_DIV=1, ENABLE_FAST_MUL=0, ENABLE_IRQ=1, ENABLE_IRQ_QREGS=0（11 件すべて適用） |
 
 S3 は子モジュールの**内部**を捨てるだけで、ポートの向きと幅は残る。picosoc の第一階層（spimemio の外側の接続）には影響しない。このことは T4 の一致で裏付けている。
-spimemio の**内部**（第二階層）を描く場合は経路 B を使う必要がある。
+spimemio の**内部**（第二階層）を描く場合は経路 B を使う必要がある（第1ラウンド時点。第2ラウンド以降は経路 A でも spimemio の内部まで解析できる）。
 
 抽出結果（スコープごと）: ポート（向き・幅）、パラメータ、信号幅、文（assign / 宣言時代入 / always_ff / always_comb / 接続式）ごとの読み書き集合、インスタンスのポートごとの接続（読み書き集合、区分 wiring / logic / const / unconnected）、各要素の `ファイル:行`。
 
@@ -260,7 +267,7 @@ pyslang の警告 `UnconnectedOutputPort` 13 件と `UnconnectedInputPort` 4 件
 
 2102 行の `// Formal Verification` の直後は `` `ifdef FORMAL `` で、既定では解析対象外。
 
-**(a) picosoc での cpu 構成（S4 で特殊化）**：MUL/DIV が有効になり、乗算器・除算器（PCPI）とレジスタファイル（picosoc_regs）がインスタンスとして現れる。
+**(a) picosoc での cpu 構成（第1ラウンドは S4、第2ラウンドからは `Module.specialize` で特殊化）**：MUL/DIV が有効になり、乗算器・除算器（PCPI）とレジスタファイル（picosoc_regs）がインスタンスとして現れる。
 
 ![PicoRV32 コア（picosoc 構成）](figures/picorv32_core_picosoc_cfg.svg)
 
@@ -298,11 +305,12 @@ pyslang の警告 `UnconnectedOutputPort` 13 件と `UnconnectedInputPort` 4 件
 - **rtl_lite_sim の文法とトランスフォーマーを流用し、入力の前処理（S1〜S4）と構造抽出・作図のコードを外付けすれば可能**。PicoSoC 第一階層とコア内部の両方を描けた。抽出結果は標準準拠のフロントエンド（pyslang）と完全に一致した。
 - **rtl_lite_sim を使わずに pyslang だけでも可能**。シムが不要で、spimemio の内部（第二階層）まで扱える。
 - 推奨: 継続して使う場合は **pyslang を抽出の正とし、作図器（blockdiag.py）を共用**するのが最も手堅い。rtl_lite_sim を軸にしたい場合は、§7 の文法拡張を行えばシムを外せる。
+- **第2ラウンド後**: §7 の 1〜5 を実装した rtl_lite_sim は、PicoSoC 4 ファイルを無修正で解析・エラボレーション・シミュレーションでき、シムなしで第1ラウンドと同一の抽出結果・図が得られる（§8）。作図に必要な構造抽出（§7 の 6）は引き続き外付けの [frontend_rtlsim.py](frontend_rtlsim.py) が担う。
 
 ## 6. 制約と注意
 
 - **手作業の注記**（[run_trial.py](run_trial.py) の `soc_config` / `core_config`）: 日本語のブロック名、ポート群の名前、グルーブロックの名前（mem_ready を含むブロック → システムバス制御、irq を含むブロック → IRQ ベクタ組立）、節見出しの日本語訳、接頭辞規則（`alu_` / `cpuregs`）、並び順のヒント。**接続（エッジ）と根拠の行は全て自動抽出**で、注記はそれに名前を付けるだけ。
-- 経路 A では spimemio / spimemio_xfer の本体をスタブ化しているため、spimemio の内部ブロック図は経路 A では描けない（第一階層には影響しない）。
+- 経路 A では spimemio / spimemio_xfer の本体をスタブ化しているため、spimemio の内部ブロック図は経路 A では描けない（第一階層には影響しない）。※第1ラウンドの制約。第2ラウンドでスタブ化は不要になった。
 - `` `ifdef `` は既定（未定義）で評価する（DEBUGREGS、FORMAL などは含まない）。picosoc.v 内の `` `define PICORV32_REGS `` は有効。
 - clk / resetn は図から省いている。
 - ビット幅は束ねた信号の宣言幅の合計。接続式は接続先ポートの幅で数える。
@@ -311,16 +319,90 @@ pyslang の警告 `UnconnectedOutputPort` 13 件と `UnconnectedInputPort` 4 件
 
 ## 7. rtl_lite_sim への改善提案（今回のシムが不要になる順）
 
-| 優先 | 提案 | 根拠（今回止まった箇所） | 代わりに使ったシム |
-|---|---|---|---|
-| 1 | インスタンス接続に任意の式を許す（`conn_value: expr`） | picosoc.v:162 ほか 9 箇所 | S2 |
-| 2 | assign の左辺にビット選択・部分選択・連結を許す | spimemio.v:86 | S3 |
-| 3 | `casez` / `casex` を許す | spimemio.v:464 | S3 |
-| 4 | 識別子マクロ（`` `define X name ``）の展開、`` `elsif `` | picosoc.v:211, picorv32.v:1376 | S1 |
-| 5 | generate の評価に、親の `#(...)` による上書きを反映する（インスタンスごとのエラボレーション） | picorv32.v の pcpi_mul / pcpi_div（ENABLE_MUL/DIV） | S4 |
-| 6 | AST に位置情報（行）を持たせ、構造（インスタンス、ポート接続、文ごとの読み書き集合）を出力する API を設ける | 図の根拠付け全般 | 経路 A の抽出器で Lark の `meta.line` を独自に取得 |
+| 優先 | 提案 | 根拠（今回止まった箇所） | 代わりに使ったシム | 第2ラウンドの状況 |
+|---|---|---|---|---|
+| 1 | インスタンス接続に任意の式を許す（`conn_value: expr`） | picosoc.v:162 ほか 9 箇所 | S2 | **対応済み**（§8.2） |
+| 2 | assign の左辺にビット選択・部分選択・連結を許す | spimemio.v:86 | S3 | **対応済み** |
+| 3 | `casez` / `casex` を許す | spimemio.v:464 | S3 | **対応済み** |
+| 4 | 識別子マクロ（`` `define X name ``）の展開、`` `elsif `` | picosoc.v:211, picorv32.v:1376 | S1 | **対応済み** |
+| 5 | generate の評価に、親の `#(...)` による上書きを反映する（インスタンスごとのエラボレーション） | picorv32.v の pcpi_mul / pcpi_div（ENABLE_MUL/DIV） | S4 | **対応済み** |
+| 6 | AST に位置情報（行）を持たせ、構造（インスタンス、ポート接続、文ごとの読み書き集合）を出力する API を設ける | 図の根拠付け全般 | 経路 A の抽出器で Lark の `meta.line` を独自に取得 | 対象外（文法ではなく API の追加。引き続き抽出器が担う） |
 
-## 8. 再現手順（PowerShell、`rtl_lite_sim` フォルダーで実行）
+## 8. 第2ラウンド: rtl_lite_sim の文法改善（18:41〜19:11）
+
+### 8.1 方針
+
+1. 第1ラウンドの成果をコミット（`5c22349`）してから着手する。
+2. 目標は「PicoSoC の 4 ファイルを**無修正**で読み、作図にもシミュレーションにも使える」こと。§7 の 1〜5 を本体に実装する。6 は文法の問題ではないため対象外とする。
+3. 既存の挙動は変えない。既存テスト 14 本をすべて通し、新しい構文ごとに回帰テストを足す。
+4. 試行スクリプトからシム S1〜S4 を削除し、本体の機能だけで T0〜T6 を再実行する。**抽出結果と図が第1ラウンドから変わらないこと**を合格条件とする。
+5. 第1ラウンドの T1 結果・実行ログ・シム適用記録は [results/round1/](results/round1/) に退避してから上書きする。
+
+### 8.2 実装（`src/rtlsim/` の 7 ファイル、+496 / −157 行）
+
+| §7 | 実装内容 | 主な変更箇所 | 不要になったシム |
+|---|---|---|---|
+| 1 | 接続を `conn: "." NAME "(" [expr] ")"` に変更した。入力ポートには任意の式を接続できる。出力ポートにはビット／部分選択・連結を接続でき、左辺値に変換する。空接続 `.port()` は未接続として扱う。出力ポートへの定数接続はエラーにする | grammar.lark、parser.py、elaborate.py | S2 |
+| 2 | `assign` の左辺を lvalue にした。添字は定数に畳み込む。同じ信号への部分代入は、未駆動ビットを 0 で埋めた 1 本の連結式に合成する（`merge_assigns`）。ビットが重なる場合は `MultipleDriversError` | grammar.lark、parser.py、evaluator.py、api.py | S3（spimemio） |
+| 3 | `casez` / `casex` に対応した。数値リテラルに x / z / `?` のビットマスクを持たせ、リテラルの case item に限ってワイルドカードとして比較する（`3'b 01?` のように空白を含む表記も可） | grammar.lark、literals.py、ast_nodes.py、evaluator.py | S3（spimemio_xfer） |
+| 4 | プリプロセッサを書き直した。`` `define ``（オブジェクト形式マクロの展開、`\` による行継続）、`` `undef ``、`` `elsif `` に対応し、対応の取れない `` `else `` / `` `endif `` はエラーにする。関数形式マクロ（`` `debug(...) `` 等）の行は従来どおり no-op にする。行数は保存する | parser.py（`preprocess_source`） | S1 |
+| 5 | `Module.specialize(overrides)` を追加した。インスタンスの `#(...)` の値でモジュールを組み立て直し、generate の分岐・ポート幅・孫インスタンスへの上書き値に反映する。値ごとにキャッシュする。flatten はインスタンスごとに特殊化した子を展開する | ast_nodes.py、parser.py、elaborate.py | S4 |
+| — | 検証中に見つけた既存バグ: 子モジュール内のメモリ配列が階層名（`memory.mem` 等）にリネームされず、picosoc を top にすると「未宣言の信号 `mem`, `regs`」で止まっていた | elaborate.py（1 行） | — |
+
+テスト: 既存 14 本と新規 [tests/test_verilog_grammar_ext.py](../../../tests/test_verilog_grammar_ext.py)（9 ケース）の計 15 本が全て合格した（約 11 秒）。新規ケースの内容は次のとおり。
+
+- 接続式: 入力への式・定数、出力への部分選択・連結、空接続。出力ポートへの定数接続がエラーになること
+- 部分 assign・連結 assign の合成と、重なりのエラー
+- `casez` / `casex` / `case` の比較（`?`・`x` のワイルドカード、空白入りリテラル）
+- プリプロセッサ（入れ子マクロ、行継続、`` `elsif `` / `` `undef ``、関数形式マクロ、`` `FORMAL_KEEP ``、行数保存、対応の取れない `` `endif `` がエラーになること）
+- インスタンスごとの特殊化（generate 分岐、ポート幅、子のメモリ配列の階層名）
+- PicoSoC 4 ファイルを `Simulator.load(top="picosoc")` で読み込み、リセットを解除してフェッチ開始まで確認
+
+### 8.3 再実行結果（19:11:23〜28、[results/trial_log.json](results/trial_log.json)）
+
+T1（rtl_lite_sim をそのまま適用）の比較:
+
+| 入力 | 第1ラウンド | 第2ラウンド |
+|---|---|---|
+| picorv32.v 単体 | OK | OK（0.639 秒） |
+| simpleuart.v 単体 | OK | OK |
+| spimemio.v 単体 | **NG**（spimemio.v:86） | **OK** |
+| picosoc.v 単体 | **NG**（picosoc.v:162） | **OK** |
+| picosoc 一式（4 ファイル連結） | **NG**（picosoc.v:162） | **OK**（14 モジュール） |
+| `Simulator.load(top="picosoc")` ＋リセット解除 2 サイクル | （構文解析で停止するため未試行） | **OK**: 544 信号、メモリ `cpu.cpuregs.regs`（32 語）・`memory.mem`（256 語）、`mem_valid=1`、`mem_addr=0x00100000`（= PROGADDR_RESET） |
+
+T2〜T6:
+
+| 工程 | 第1ラウンド | 第2ラウンド |
+|---|---|---|
+| T2 シムの適用 | S1 2 件、S2 9 件、S3 2 モジュール（spimemio、spimemio_xfer をスタブ化）、S4 11 件 | **0 件**（`parse_sources` で無修正の RTL を解析し、picosoc.cpu は `Module.specialize` で特殊化） |
+| T3 経路 B（pyslang） | 停止するエラー 0 | 同左 |
+| T4 A と B の突き合わせ | 3 スコープとも完全一致 | 3 スコープとも完全一致（19/19、46/46、51/51 文） |
+| 抽出結果 routeA_scopes.json の `scopes` | — | 第1ラウンドと**完全に同一**（接続式の文 ID・行・式の文字列を含む） |
+| T5 / T6 の図・graph_*.json・tables.md | — | 第1ラウンドと**バイト単位で同一** |
+
+つまり、文法改善は抽出結果を 1 ビットも変えずにシム S1〜S4 を置き換えた。
+
+### 8.4 改善後も残る制約
+
+- 部分 assign の依存関係は信号単位で解析する。そのため `assign x[1] = x[0];` のような自己参照は組み合わせループとして扱われる。
+- `casez` / `casex` のワイルドカードは、リテラルの case item だけが対象。パラメータや連結の item は通常の比較になる。2 値モデルのため、selector 側の x / z は扱わない。
+- 関数形式マクロは展開しない（行ごと no-op）。
+- 出力ポートに接続する式の添字は定数に限る。
+
+### 8.5 第2ラウンドのタイムライン
+
+| 時刻 | 作業 | 結果・判断 |
+|---|---|---|
+| 18:41:43 | 第1ラウンドの成果をコミット | `5c22349`（19 ファイル） |
+| 18:42〜18:50 頃 | 既存テスト 14 本のベースラインを取り、RTL 側の用例を調査 | 全て合格。`` `define `` は picosoc.v:25/29（`` `ifndef `` の内側）、`` `elsif `` は picorv32.v:1341、`casez` は spimemio.v:464 と picorv32.v:2031。数値リテラル中の `?` はこれらの casez 項目（spimemio.v:478/498/515 の `3'b 01?` 等、picorv32.v:2032〜2040）だけにある。`2'b00 ? ...` のような三項演算子とは、数字列に空白を含めない字句規則で区別できる |
+| 18:53〜19:00 | literals → ast_nodes → grammar → parser → evaluator → api → elaborate の順に実装 | 既存テスト 14 本が全て合格。4 ファイルの単体・連結はすべて構文解析を通過 |
+| 19:00 頃 | `Simulator.load(top="picosoc")` を試行 | 「未宣言の信号 `mem`, `regs`」で停止。子モジュールのメモリ配列がリネームされない既存バグと判明し、修正した。フェッチ開始 0x100000、`spimemio.cfgreg_do`（部分 assign 12 本の合成）の bit31=1・dummy=8 を確認 |
+| 19:01 | 回帰テスト test_verilog_grammar_ext.py（9 ケース）を追加 | 合格 |
+| 19:07〜19:08 | frontend_rtlsim.py からシム S1〜S4 を削除し、run_trial.py の T1 / T2 を改修 | 第1ラウンドの記録を results/round1/ に退避 |
+| 19:11:23〜28 | 全工程 T0〜T6 を再実行（pyslang あり） | 全工程 OK。§8.3 のとおり、抽出結果と図は第1ラウンドと同一 |
+
+## 9. 再現手順（PowerShell、`rtl_lite_sim` フォルダーで実行）
 
 前提: `rtl_lite_sim` の親フォルダーに `third_party/picorv32` があること。
 
@@ -338,36 +420,45 @@ $env:PYTHONIOENCODING = "utf-8"
 Remove-Item -Recurse -Force $env:TEMP\bd_trial_pyslang_venv
 ```
 
-`--pyslang-python` を省くと T3 / T4 は SKIP になる。図は経路 A だけで生成される。全工程の所要時間は約 3 秒。
+`--pyslang-python` を省くと T3 / T4 は SKIP になる。図は経路 A だけで生成される。全工程の所要時間は約 5 秒。
 
-## 9. ファイル一覧
+rtl_lite_sim 本体の回帰テスト（第2ラウンドで追加した test_verilog_grammar_ext.py を含む 15 本）は次で実行できる。
+
+```powershell
+foreach ($f in Get-ChildItem tests\test_*.py) { & .venv\Scripts\python.exe $f.FullName }
+```
+
+## 10. ファイル一覧
 
 | ファイル | 内容 |
 |---|---|
 | [REPORT.md](REPORT.md) | 本資料 |
 | [run_trial.py](run_trial.py) | 全工程の実行（T0〜T6）、作図設定（手作業の注記）、突き合わせ、表の生成、来歴の記録 |
-| [frontend_rtlsim.py](frontend_rtlsim.py) | 経路 A: rtl_lite_sim の文法＋シム S1〜S4、構造抽出 |
+| [frontend_rtlsim.py](frontend_rtlsim.py) | 経路 A: rtl_lite_sim の前処理・文法で無修正の RTL を解析し、`Module.specialize` でパラメータを反映して構造を抽出（第1ラウンドのシム S1〜S4 は第2ラウンドで削除） |
 | [frontend_pyslang.py](frontend_pyslang.py) | 経路 B: pyslang でのエラボレーションと構造抽出（pyslang 入りの Python で単独実行） |
 | [blockdiag.py](blockdiag.py) | ブロック化、グラフ構築、レイアウト、SVG 出力（外部依存なし） |
 | [figures/](figures/) | 成果の SVG 3 枚 |
 | [results/tables.md](results/tables.md) | 3 図のブロック表・エッジ表と根拠（自動生成） |
-| [results/trial_log.json](results/trial_log.json) | 工程ごとの時刻、可否、所要時間、詳細 |
-| [results/t1_rtlsim_asis.json](results/t1_rtlsim_asis.json) | T1 の結果（エラー原文と該当行） |
-| [results/routeA_scopes.json](results/routeA_scopes.json) / [results/routeB_scopes.json](results/routeB_scopes.json) | 経路 A / B の抽出結果（シムの記録を含む） |
+| [results/trial_log.json](results/trial_log.json) | 工程ごとの時刻、可否、所要時間、詳細（最新の実行分） |
+| [results/t1_rtlsim_asis.json](results/t1_rtlsim_asis.json) | T1 の結果（第1ラウンドの判定を `round1` に併記） |
+| [results/routeA_scopes.json](results/routeA_scopes.json) / [results/routeB_scopes.json](results/routeB_scopes.json) | 経路 A / B の抽出結果 |
 | [results/crosscheck.json](results/crosscheck.json) | A と B の突き合わせ結果 |
 | results/graph_*.json | 各図のブロック・エッジ・注記・配置統計 |
-| [provenance.json](provenance.json) | 入力 RTL の commit と SHA-256、rtl_lite_sim の文法・パーサーの SHA-256、スクリプトの SHA-256、ツールのバージョン |
+| [results/round1/](results/round1/) | 第1ラウンドの記録（実行ログ、T1 のエラー原文と該当行、シム S1〜S4 の適用記録） |
+| [../../../tests/test_verilog_grammar_ext.py](../../../tests/test_verilog_grammar_ext.py) | 第2ラウンドで追加した rtl_lite_sim の回帰テスト（9 ケース） |
+| [provenance.json](provenance.json) | 入力 RTL の commit と SHA-256、変更した rtl_lite_sim 7 ファイルの SHA-256、スクリプトの SHA-256、ツールのバージョン |
 
 ## 付録: 来歴（[provenance.json](provenance.json) より）
 
 | 項目 | 値 |
 |---|---|
-| 生成日時 | 2026-12-09T18:25:09 |
+| 生成日時 | 2026-12-09T19:11:28（第1ラウンドは 18:25:09） |
+| ワークスペースの commit（実行時点） | `5c22349`（第2ラウンドの変更はこの上の未コミット分） |
 | third_party/picorv32 commit | `ef203c2b0a3fb793280f5114941416c425c5b461`（作業ツリーに変更なし） |
 | picosoc.v SHA-256 | `6b49cdeed008354633e2ad54d4ba9d880dec8907de9efeeef113696bc44df663` |
 | picorv32.v SHA-256 | `fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e` |
 | spimemio.v SHA-256 | `d95de3da003a2d7bed75131651844b29f9ba29ec725efe42141a1933ce00fc1e` |
 | simpleuart.v SHA-256 | `52859894bfe1025131b44b987d09bb8bdfd04b6c2e2ef89ccc727cf09ad2caf1` |
-| rtl_lite_sim grammar.lark SHA-256 | `9112e1a1b8a13d67c10450b70e40d2968ca3d22a8ee11b3db3e2c26245283ef9` |
-| rtl_lite_sim parser.py SHA-256 | `c7708eb1c3f3b4916387374a97dcb60e953b2372e563fe68c372a77678fd4532` |
+| rtl_lite_sim grammar.lark SHA-256 | `6ba127a20da84990fc4029fefc98fbe7ed8ed9747f88f621f35951861199d5d4`（第1ラウンド: `9112e1a1…`） |
+| rtl_lite_sim parser.py SHA-256 | `42d9b918e710c0ce106422ae433d87f1ca471f902679d2e3d87ad504bc0cf39f`（第1ラウンド: `c7708eb1…`） |
 | ツール | Python 3.14.6、lark 1.3.1、pyslang 12.2.0 |

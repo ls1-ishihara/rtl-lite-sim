@@ -199,6 +199,22 @@ PicoRV32内の実モジュールを小さな到達点として順に通す。最
 - 追加で対応した構文/機能: `` `ifdef``/`` `ifndef``/`` `else``/`` `endif``の簡易条件評価、
   `FORMAL_KEEP`のような空マクロ付き宣言の保持、`` `assert(...)``相当のマクロ呼び出しのno-op化、
   サイズなしbased literal（例: `'bx`）、`$unsigned(expr)`、算術右シフト`>>>`、indexed part-select（`base +: width`/`base -: width`）。
+- 追加で対応した構文/機能（PicoSoC取り込み、2026-12-09）:
+  - プリプロセッサ: `` `define``（オブジェクト形式マクロの展開、`\`行継続）・`` `undef``・`` `elsif``。
+    行番号は保持する。関数形式マクロ（`` `debug(...)``等）は従来どおり行ごとno-op化する。
+    対応の取れない`` `else``/`` `elsif``/`` `endif``はエラーにする。
+  - インスタンス接続: 入力ポートへの任意式、出力ポートへのbit/part-select・連結、空接続`.port()`。
+    出力ポートへの定数接続はエラーにする。
+  - 左辺がbit/part-select・連結の`assign`: 同一信号への部分assignを1本の連結式へ合成する。
+    重複ビット、および全体assignとの併用は`MultipleDriversError`にする。
+    依存解析は信号単位のため、`assign x[1] = x[0];`のような自己参照は組み合わせループとして扱われる。
+  - `casez`/`casex`: リテラルのcase itemに含まれる`z`/`?`（casexでは`x`も）をワイルドカードとして比較する。
+    数値リテラルの`?`は`z`と同じ扱い。
+  - インスタンスごとのパラメータ特殊化: `#(...)`の上書き値で子モジュールを再構築し、
+    `generate if`の枝選択やポート幅に反映する。
+  - 子モジュール内のメモリ配列も階層名（例: `memory.mem`）へリネームしてフラット化する。
+  - 成果: `picosoc.v`/`spimemio.v`/`simpleuart.v`/`picorv32.v`を無修正のまま`Simulator.load(..., top="picosoc")`で読み込み、
+    リセット解除後のフェッチ開始（`0x0010_0000`）まで確認した（`tests/test_verilog_grammar_ext.py`）。
 - フル`picorv32.v`はreset smokeシナリオでPASSEDし、VCD/ASCII波形取得まで成功。
   現段階は「構文到達＋最小挙動確認」であり、命令実行・メモリ応答を含む本格的なCPU挙動検証は次段階。
 

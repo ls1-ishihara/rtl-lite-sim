@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T18:25:09",
+  "generated_at": "2026-12-09T19:11:28",
   "rtl_commit": "ef203c2b0a3fb793280f5114941416c425c5b461",
   "rtl_dirty": "",
-  "workspace_commit": "c5f25843c805529a78aae4dc12da8fbe8661fc06",
+  "workspace_commit": "5c22349f61fbfc260f13e829c72e4f458455d74e",
   "rtl_sha256": {
     "third_party/picorv32/picosoc/picosoc.v": "6b49cdeed008354633e2ad54d4ba9d880dec8907de9efeeef113696bc44df663",
     "third_party/picorv32/picorv32.v": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
@@ -10,14 +10,18 @@
     "third_party/picorv32/picosoc/simpleuart.v": "52859894bfe1025131b44b987d09bb8bdfd04b6c2e2ef89ccc727cf09ad2caf1"
   },
   "rtl_lite_sim_sha256": {
-    "parser.py": "c7708eb1c3f3b4916387374a97dcb60e953b2372e563fe68c372a77678fd4532",
-    "grammar.lark": "9112e1a1b8a13d67c10450b70e40d2968ca3d22a8ee11b3db3e2c26245283ef9",
-    "ast_nodes.py": "44d5d17e8485c6f06923b6845576e565fbb1fc8ac4bd537e15e5d0628d3716ae"
+    "parser.py": "42d9b918e710c0ce106422ae433d87f1ca471f902679d2e3d87ad504bc0cf39f",
+    "grammar.lark": "6ba127a20da84990fc4029fefc98fbe7ed8ed9747f88f621f35951861199d5d4",
+    "ast_nodes.py": "acf9a1e6e28f07f8b2747406e8d0fef816273356294c2736bafb553b3378e00a",
+    "literals.py": "36d29d750b0490a4c01caed8a709a7ab9c3b9016327b80ee02052479f105be96",
+    "elaborate.py": "575b98ab185710b5f1ab1cae3f62eb01171088b4bec93091ea0887ed6bfa081c",
+    "evaluator.py": "f19a5d99df8b814fa1f31e664f1cb7c8a33100cf168ad9ab41b9e5794bd1eb4f",
+    "api.py": "4591ee58e90b65bff9fbffee97957cd49ecb03a1b00f784476bdf8eda2e5f2f8"
   },
   "script_sha256": {
-    "run_trial.py": "5ef6a78ae9c13ff8704ed890ac3e5c508a9c6a78cd81a483f41be4738bc97601",
-    "frontend_rtlsim.py": "3e71798b6397acfb87e126a2a524a7aec8e8ffd5083a4fe4c264758f7fc420ed",
-    "frontend_pyslang.py": "746fdceb811a0297a046ce9ee3bc8783cfd8e8f255a6088fda2c4a14629ff99b",
+    "run_trial.py": "83a2af1bfce13a15bb1bd71b77915cb9d63f6262f17e185f80ea88c6504d8daf",
+    "frontend_rtlsim.py": "8dba7bf47efbd9e98d9f29109ec0b48f5e013cf65a8fb245c5ca7f480dba26c4",
+    "frontend_pyslang.py": "a8ae027a64b86687849fe22f3d62f2ef1fc899541135801da341255403520e8e",
     "blockdiag.py": "56b385641c703598b64c81078a9f4537f78fdc017b598572736d23109e2049bd"
   },
   "python": "3.14.6 (main, Jul 18 2026, 17:08:46) [MSC v.1944 64 bit (AMD64)]",

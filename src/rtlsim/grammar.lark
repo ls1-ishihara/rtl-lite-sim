@@ -1,4 +1,5 @@
 // rtl_lite_sim PicoRV32段階対応文法: 組み合わせ+順序回路+階層+Verilog互換構文の一部
+// (assign左辺の選択/連結、インスタンス接続の式/未接続、casez/casex、?桁リテラルを含む)
 start: module+
 
 module: "module" NAME [parameter_header] "(" [port_list] ")" ";" item* "endmodule"
@@ -38,7 +39,7 @@ decl_name_list: decl_name ("," decl_name)*
                 | NAME range -> memory_decl_name
 name_list: NAME ("," NAME)*
 
-assign_stmt: "assign" NAME "=" expr ";"
+assign_stmt: "assign" lvalue "=" expr ";"
 
 parameter_decl: ("parameter" | "localparam") ["integer"] [range] NAME "=" expr ";"
 integer_decl: INTEGER name_list ";"
@@ -55,9 +56,7 @@ param_override_list: param_override ("," param_override)*
 param_override: "." NAME "(" expr ")"
 
 conn_list: conn ("," conn)*
-conn: "." NAME "(" conn_value ")"
-?conn_value: NAME -> conn_name
-           | INT -> conn_const
+conn: "." NAME "(" [expr] ")"
 
 always_ff_block: ("always_ff" | "always") "@" "(" edge NAME ")" stmt_block
 always_comb_block: ("always_comb" | "always" "@" "*") stmt_block
@@ -89,7 +88,7 @@ for_stmt: FOR "(" blocking_assign_no_semicolon ";" expr ";" blocking_assign_no_s
 
 if_stmt: "if" "(" expr ")" stmt_block ["else" stmt_block]
 
-case_stmt: "case" "(" expr ")" case_item+ "endcase"
+case_stmt: CASE_KW "(" expr ")" case_item+ "endcase"
 case_item: case_labels ":" stmt_block
 case_labels: expr ("," expr)*
            | "default"
@@ -159,15 +158,15 @@ OP_MOD: "%"
 OP_BNOT: "~"
 OP_LNOT: "!"
 
-SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
-UNSIZED_BASED_NUM: /'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
+SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ?]+/
+UNSIZED_BASED_NUM: /'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ?]+/
 DEC_NUM: /[0-9]+/
 NUMBER: SIZED_NUM | UNSIZED_BASED_NUM | DEC_NUM
 STRING: /"([^"\\]|\\.)*"/
 
 NAME: /(?!(input|output|inout|wire|reg|logic|integer|initial|for|task|endtask|generate|endgenerate)\b)[A-Za-z_][A-Za-z0-9_]*/
-INT: /[0-9]+/
 
+CASE_KW.10: /case[zx]?\b/
 INPUT.10: /input\b/
 OUTPUT.10: /output\b/
 INOUT.10: /inout\b/

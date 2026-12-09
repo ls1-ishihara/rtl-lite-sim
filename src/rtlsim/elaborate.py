@@ -4,7 +4,10 @@
 親スコープとの間を結ぶ`assign`として追加する。パラメータは定数を駆動する`assign`に
 変換する。これにより、既存のフェーズ1/2評価器(単一モジュール前提)をそのまま再利用できる。
 
-制限事項: ビット幅そのもののパラメータ化は非対応（境界値ではなく定数式としてのみ使用可）。
+インスタンスの `#(...)` 上書きは子モジュールの再構築(Module.specialize)で反映するため、
+generate の分岐選択やパラメータ依存のビット幅もインスタンスごとに決まる。
+ポート接続の式は、入力ポートなら子側信号を駆動する`assign`、出力ポートなら左辺値
+(信号・ビット/部分選択・連結)への部分`assign`になる。
 """
 from __future__ import annotations
 
@@ -39,6 +42,7 @@ from .ast_nodes import (
     Ternary,
     UnaryOp,
 )
+from .parser import fold_lhs_indexes, lhs_base_name
 
 
 class ElaborationError(Exception):
@@ -120,7 +124,9 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
                 )
                 for item in stmt.items
             ]
-            result.append(CaseStmt(selector=_rename_expr(stmt.selector, rename, symbols), items=items))
+            result.append(
+                CaseStmt(selector=_rename_expr(stmt.selector, rename, symbols), items=items, kind=stmt.kind)
+            )
         elif isinstance(stmt, ForStmt):
             result.append(
                 ForStmt(
@@ -141,10 +147,10 @@ def _rename_stmts(stmts: list[Stmt], rename, symbols: set[str]) -> list[Stmt]:
     return result
 
 
-def _rename_lvalue(target: LValue, rename, symbols: set[str]) -> LValue:
+def _rename_lvalue(target: LValue, rename, symbols: set[str], always: bool = False) -> LValue:
     if isinstance(target, ConcatLValue):
-        return ConcatLValue(parts=[_rename_lvalue(part, rename, symbols) for part in target.parts])
-    name = rename(target.name) if target.name in symbols else target.name
+        return ConcatLValue(parts=[_rename_lvalue(part, rename, symbols, always) for part in target.parts])
+    name = rename(target.name) if always or target.name in symbols else target.name
     indexes = []
     for index in target.indexes:
         if isinstance(index, tuple) and index[0] == "part":
@@ -186,6 +192,7 @@ def _flatten_into(
     symbols |= {port.name for port in module.ports}
     for net in module.nets:
         symbols |= set(net.names)
+    symbols |= {memory.name for memory in module.memories}
 
     for pname, default in module.parameters.items():
         value = param_overrides.get(pname, default)
@@ -212,7 +219,11 @@ def _flatten_into(
 
     for assign in module.assigns:
         flat.assigns.append(
-            Assign(target=rename(assign.target), expr=_rename_expr(assign.expr, rename, symbols))
+            Assign(
+                target=rename(assign.target),
+                expr=_rename_expr(assign.expr, rename, symbols),
+                lhs=None if assign.lhs is None else _rename_lvalue(assign.lhs, rename, symbols, always=True),
+            )
         )
 
     for block in module.always_blocks:
@@ -230,7 +241,7 @@ def _flatten_into(
     for inst in module.instances:
         if inst.module_name not in modules:
             raise ElaborationError(f"未知のモジュールをインスタンス化しています: {inst.module_name}")
-        child_module = modules[inst.module_name]
+        child_module = modules[inst.module_name].specialize(inst.param_overrides)
         child_prefix = rename(inst.instance_name)
         _flatten_into(modules, child_module, child_prefix, inst.param_overrides, flat, stack)
 
@@ -242,15 +253,45 @@ def _flatten_into(
                 )
             child_port = child_ports[port_name]
             child_signal = f"{child_prefix}.{port_name}"
+            if isinstance(connected, (int, Number)) and child_port.direction != "input":
+                raise ElaborationError(
+                    f"出力ポート '{port_name}' に定数は接続できません ({inst.instance_name})"
+                )
             if isinstance(connected, int):
-                if child_port.direction != "input":
-                    raise ElaborationError(
-                        f"出力ポート '{port_name}' に定数は接続できません ({inst.instance_name})"
-                    )
                 flat.assigns.append(Assign(target=child_signal, expr=Number(value=connected, width=None)))
-            else:
+            elif isinstance(connected, str):
                 parent_signal = rename(connected) if connected in symbols else connected
                 if child_port.direction == "input":
                     flat.assigns.append(Assign(target=child_signal, expr=SignalRef(name=parent_signal)))
                 else:
                     flat.assigns.append(Assign(target=parent_signal, expr=SignalRef(name=child_signal)))
+            elif child_port.direction == "input":
+                flat.assigns.append(Assign(target=child_signal, expr=_rename_expr(connected, rename, symbols)))
+            else:
+                lhs = fold_lhs_indexes(_expr_to_lhs(connected, inst.instance_name, port_name), module.parameters)
+                lhs = _rename_lvalue(lhs, rename, symbols)
+                flat.assigns.append(
+                    Assign(target=lhs_base_name(lhs), expr=SignalRef(name=child_signal), lhs=lhs)
+                )
+
+
+def _expr_to_lhs(expr: Expr, instance_name: str, port_name: str):
+    """出力ポートに接続された式（信号・ビット/部分選択・連結）を左辺値へ変換する。"""
+    if isinstance(expr, str):
+        return LValue(name=expr)
+    if isinstance(expr, SignalRef):
+        return LValue(name=expr.name)
+    if isinstance(expr, BitSelect) and isinstance(expr.base, SignalRef):
+        return LValue(name=expr.base.name, indexes=[expr.index])
+    if isinstance(expr, PartSelect) and isinstance(expr.base, SignalRef):
+        return LValue(
+            name=expr.base.name,
+            indexes=[("part", Number(value=expr.msb, width=None), Number(value=expr.lsb, width=None))],
+        )
+    if isinstance(expr, IndexedPartSelect) and isinstance(expr.base, SignalRef):
+        return LValue(name=expr.base.name, indexes=[("indexed_part", expr.index, expr.width, expr.direction)])
+    if isinstance(expr, Concat):
+        return ConcatLValue(parts=[_expr_to_lhs(part, instance_name, port_name) for part in expr.parts])
+    raise ElaborationError(
+        f"出力ポート '{port_name}' ({instance_name}) には信号・ビット/部分選択・連結のみ接続できます: {expr!r}"
+    )
