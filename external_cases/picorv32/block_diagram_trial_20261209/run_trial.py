@@ -2,6 +2,8 @@
 
 rtl_lite_sim の venv で実行する（経路A・作図）。経路B（pyslang）は別 venv の python を
 --pyslang-python で渡した場合のみ実行し、無ければスキップして記録に残す。
+経路A の構造抽出（rtlsim.structure）と作図（rtlsim.blockdiag）は rtl_lite_sim 本体のモジュールを使う
+（第4ラウンドで本フォルダの frontend_rtlsim.py / blockdiag.py を本体へ移した）。
 
     rtl_lite_sim/.venv/Scripts/python.exe run_trial.py --pyslang-python <venv>/Scripts/python.exe
 """
@@ -11,10 +13,10 @@ import argparse
 import hashlib
 import json
 import platform
-import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -23,14 +25,12 @@ OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[3]
 RESULTS = OUT / "results"
 FIGURES = OUT / "figures"
-sys.path.insert(0, str(OUT))
 
 import lark  # noqa: E402
 from rtlsim import Simulator  # noqa: E402
+from rtlsim import blockdiag  # noqa: E402
 from rtlsim import parser as rp  # noqa: E402
-
-import blockdiag  # noqa: E402
-import frontend_rtlsim as fr  # noqa: E402
+from rtlsim import structure as fr  # noqa: E402
 
 SOC_FILES = ["third_party/picorv32/picosoc/picosoc.v", "third_party/picorv32/picorv32.v",
              "third_party/picorv32/picosoc/spimemio.v", "third_party/picorv32/picosoc/simpleuart.v"]
@@ -76,19 +76,6 @@ def git(*args: str) -> str:
 
 # ---------------------------------------------------------------- 作図設定（手動注記はここに集約）
 
-def detect_sections(rel: str, module: str) -> list[tuple[int, str]]:
-    """モジュール本体の「前後が空行の単独行コメント // Title」を節見出しとみなす。"""
-    lines = read(rel).splitlines()
-    start = next(i for i, line in enumerate(lines) if re.match(rf"\s*module\s+{module}\b", line))
-    end = next(i for i in range(start, len(lines)) if re.match(r"\s*endmodule", lines[i]))
-    found = []
-    for i in range(start, end):
-        match = re.match(r"^\s*//\s*([A-Z][A-Za-z0-9 /&-]*[A-Za-z0-9])\s*$", lines[i])
-        if match and not lines[i - 1].strip() and not lines[i + 1].strip():
-            found.append((i + 1, match.group(1)))
-    return found
-
-
 SECTION_GLOSS = {"Internal PCPI Cores": "内部PCPIコア応答の選択", "Memory Interface": "メモリインタフェース",
                  "Instruction Decoder": "命令デコーダ", "Main State Machine": "メインステートマシン"}
 NOTE_GLOBAL = "clk / resetn は全ブロックへ分配されるため図から省略。"
@@ -126,7 +113,7 @@ def soc_config(scope: dict) -> dict:
 
 
 def core_config(title: str, boundary: str, extra_note: str) -> dict:
-    sections = detect_sections(CORE_FILE, "picorv32")
+    sections = blockdiag.detect_sections(read(CORE_FILE), "picorv32")
     return {
         "mode": "sections",
         "title": title,
@@ -411,8 +398,38 @@ def main() -> None:
               "bends_total", "bends_max", "straight_edges", "edges_over_2_bends", "edge_crossings",
               "line_overlaps", "edges_through_blocks", "height")} for name, m in metrics.items()})
 
+    # T8 rtl_lite_sim 本体の CLI（rtlsim diagram）で T5/T6 の図を再現: 作図設定を JSON に書き出して CLI に渡し、
+    #    出力 SVG が figures/*.svg とバイト単位で一致するかを確かめる
+    t = time.perf_counter()
+    cli_dir = RESULTS / "cli"
+    cli_dir.mkdir(exist_ok=True)
+    cli_inputs = {"picosoc": (SOC_FILES, "picosoc", {}), "picosoc.cpu": (SOC_FILES, "picorv32", overrides),
+                  "picorv32": ([CORE_FILE], "picorv32", {})}
+    reproduced = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for _, name, scope_name, cfg in figures:
+            config = cli_dir / f"{name}.json"
+            config.write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            files, top, params = cli_inputs[scope_name]
+            args = ["diagram", *files, "--top", top, *(f"--param={k}={v}" for k, v in params.items()),
+                    "--config", config.relative_to(ROOT).as_posix()]
+            done = subprocess.run([sys.executable, "-m", "rtlsim", *args, "--out", str(Path(tmp) / f"{name}.svg")],
+                                  cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+            produced = Path(tmp) / f"{name}.svg"
+            reproduced[name] = {
+                "command": " ".join(["python -m rtlsim", *args, "--out", f"{name}.svg"]),
+                "returncode": done.returncode,
+                "identical_to_figure": produced.exists() and produced.read_bytes() == (FIGURES / f"{name}.svg").read_bytes(),
+                "stdout": [line for line in done.stdout.splitlines() if not line.startswith("diagram written")],
+                "stderr": done.stderr[-2000:],
+            }
+    dump("cli_reproduce.json", reproduced)
+    stamp("T8", "rtlsim diagram（本体 CLI）で T5/T6 の図を再現し figures/*.svg と比較",
+          "OK" if all(r["identical_to_figure"] for r in reproduced.values()) else "DIFF", t,
+          identical={name: r["identical_to_figure"] for name, r in reproduced.items()})
+
     dump("trial_log.json", TIMELINE)
-    scripts = ["run_trial.py", "frontend_rtlsim.py", "frontend_pyslang.py", "blockdiag.py"]
+    scripts = ["run_trial.py", "frontend_pyslang.py"]
     rtlsim_src = ROOT / "rtl_lite_sim" / "src" / "rtlsim"
     provenance = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -421,7 +438,8 @@ def main() -> None:
         "workspace_commit": git("-C", str(ROOT), "rev-parse", "HEAD"),
         "rtl_sha256": {f: sha256(ROOT / f) for f in SOC_FILES},
         "rtl_lite_sim_sha256": {name: sha256(rtlsim_src / name) for name in (
-            "parser.py", "grammar.lark", "ast_nodes.py", "literals.py", "elaborate.py", "evaluator.py", "api.py")},
+            "parser.py", "grammar.lark", "ast_nodes.py", "literals.py", "elaborate.py", "evaluator.py", "api.py",
+            "structure.py", "blockdiag.py", "__main__.py")},
         "script_sha256": {s: sha256(OUT / s) for s in scripts},
         "ortho_params": {k: getattr(blockdiag, k) for k in dir(blockdiag) if k.startswith("ORTHO_")},
         "python": sys.version,

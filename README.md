@@ -18,6 +18,7 @@ RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方
 - CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形）
 - `classify_rtl()`によるRTL種別の静的分類、根拠、推奨シナリオの取得（C1/C2実装済み）
 - 分類結果からのシナリオ雛形生成（C4）、波形イベント抽出（C5）
+- RTLからの第一階層ブロック図（SVG）の作図（`rtlsim diagram`。水平・垂直の線分だけの直交配線、外部ツール不要）
 
 ## セットアップ
 
@@ -87,6 +88,31 @@ active-lowリセットを解除します。
 [docs/design.md](docs/design.md)の「フェーズ5で確定した刺激シナリオスキーマ」を参照。
 サンプルは [scenarios/](scenarios) 以下。
 
+## ブロック図の作図（rtlsim diagram）
+
+RTLから第一階層ブロック図をSVGで作図できます。Graphviz等の外部ツールは不要です。
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim diagram examples\top_dual_counter.sv --out top_dual_counter.svg
+.venv\Scripts\python.exe -m rtlsim diagram ..\third_party\picorv32\picosoc\picosoc.v ..\third_party\picorv32\picorv32.v `
+  ..\third_party\picorv32\picosoc\spimemio.v ..\third_party\picorv32\picosoc\simpleuart.v --top picosoc --out picosoc.svg
+```
+
+- 図に描くもの:
+  - ブロックは、`--top`モジュール直下のインスタンス、グルー論理（`assign`/`always`を読み書きの繋がりでまとめたもの）、入出力ポート群。
+  - エッジは「信号を書くブロック → 読むブロック」。ビット幅の合計と、根拠の`ファイル:行`が付く。
+- 配線:
+  - 既定は直交配線。水平・垂直の線分だけで描き、曲がりは1本あたり0回か2回。
+  - `--style curved`を指定すると、後処理をしない曲線版になる。
+- `--param NAME=VALUE`: トップのパラメータを上書きする（`#(...)`相当、複数指定可）。
+- `--config`: ブロック名・ポート群・節見出しなどを、作図設定のJSONで与える。
+  - 子インスタンスの無いフラットなモジュール（PicoRV32コアなど）は、`{"mode": "sections", "sections": "auto"}`を指定すると、ソース中の節見出しコメントで機能ブロックに分けられる。
+- `--graph-json`: ブロック・エッジ・根拠・経路の統計をJSONで出力する。
+- 標準出力には、ブロック数・エッジ数・図の寸法・曲がりの総数・交差数を表示する。入力に誤りがあれば`error: ...`を表示し、終了コード1で終わる。
+
+設定キーの一覧は [docs/user_guide.md](docs/user_guide.md) の「9. ブロック図を作図する」を参照。Python APIでは
+`rtlsim.structure.load_scope()` → `rtlsim.blockdiag.complete_config()` / `build_graph()` / `render_svg()`の順に呼ぶ。
+
 ## サンプルRTLテストセット（動作確認・使用感の確認用）
 
 `scenarios/manifest.json`に、`examples/`配下の全サンプルRTLとシナリオの対応を登録している。
@@ -129,6 +155,7 @@ RTLからPicoSoC第一階層・PicoRV32コア内部のブロック図（SVG）�
 [ブロック図作図の試行記録（2026-12-09）](external_cases/picorv32/block_diagram_trial_20261209/REPORT.md)もあります。
 rtl_lite_simとpyslangの2経路で構造を抽出し、両者の一致を確認しています。第1ラウンドでは前処理シムで文法の不足を補い、第2ラウンドでrtl_lite_simの文法を改善してシムを不要にしました。
 第3ラウンドでは配置を見直す後処理を加え、エッジを水平・垂直の線分と90°の曲がり（1本あたり0回か2回）だけで描くようにしました。
+第4ラウンドで作図器と構造抽出を本体（`rtlsim diagram`）へ取り込み、本体のCLIで試行の3図をバイト単位で同一に再現できることを確認しています。
 PicoRV32内の実モジュール`picorv32_regs`を抽出したケースも実行・波形取得まで確認済みです。
 
 ```powershell
@@ -208,6 +235,7 @@ print(classification.evidence)
 .venv\Scripts\python.exe tests\test_phase8_waveform_export.py
 .venv\Scripts\python.exe tests\test_examples_suite.py
 .venv\Scripts\python.exe tests\test_verilog_grammar_ext.py
+.venv\Scripts\python.exe tests\test_blockdiag.py
 ```
 
 

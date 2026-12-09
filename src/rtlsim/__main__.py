@@ -1,4 +1,4 @@
-"""rtl_lite_sim CLI: RTLソースとシナリオJSONを与えて一発でシミュレーションを実行する。"""
+"""rtl_lite_sim CLI: RTLソースとシナリオJSONを与えて一発でシミュレーションを実行する（diagram でブロック図も作図する）。"""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .classify import classify_rtl, recommend_scenario_template
+from .literals import parse_number_literal
 from .runner import run_manifest, run_scenario_file
 
 
@@ -37,6 +38,23 @@ def _build_parser() -> argparse.ArgumentParser:
     classify_parser.add_argument("--json", action="store_true", help="構造化JSONで出力する")
     classify_parser.add_argument("--template", action="store_true", help="推奨シナリオJSON雛形を出力する")
 
+    diagram_parser = subparsers.add_parser("diagram", help="RTLから第一階層ブロック図(SVG)を作図する")
+    diagram_parser.add_argument("rtl", nargs="+", help="RTLソースファイル(.sv/.v)のパス（複数指定可・連結して解析）")
+    diagram_parser.add_argument("--top", default=None, help="作図するモジュール名(省略時は自動決定)")
+    diagram_parser.add_argument("--out", required=True, help="SVGの出力先ファイルパス")
+    diagram_parser.add_argument(
+        "--config", default=None, help="作図設定JSON(ポート群・ブロック名・節見出し等。省略時は既定の自動クラスタ)"
+    )
+    diagram_parser.add_argument(
+        "--style", choices=("ortho", "curved"), default="ortho",
+        help="ortho: 水平・垂直線のみの直交配線(既定) / curved: 直交化の後処理を掛けない曲線版",
+    )
+    diagram_parser.add_argument(
+        "--param", action="append", default=[], type=_param_assignment, metavar="NAME=VALUE",
+        help="トップモジュールのパラメータ上書き(#(...)相当。複数指定可)",
+    )
+    diagram_parser.add_argument("--graph-json", default=None, help="ブロック・エッジ・経路統計JSONの出力先")
+
     return parser
 
 
@@ -66,6 +84,72 @@ def _print_classification(result) -> None:
     print("unknowns:")
     for unknown in result.unknowns:
         print(f"- {unknown}")
+
+
+def _match_rtl_path(name: str, rtl: list[str], base: Path) -> str:
+    """作図設定中のファイル指定を rtl 引数のどれかに対応付け、その表示名（'/' 区切りのパス）を返す。
+
+    表示名・ファイル名・cwd または設定ファイルの場所から解決したパスとの一致を優先し、無ければパスの末尾が
+    一致する唯一の引数を使う（third_party/x.v は、別の場所から渡した ../third_party/x.v にも一致する）。
+    """
+    paths = [Path(p) for p in rtl]
+    for path in paths:
+        if name in (path.as_posix(), path.name) or path.resolve() in (Path(name).resolve(), (base / name).resolve()):
+            return path.as_posix()
+    tail = Path(name).parts
+    by_suffix = [path for path in paths if path.resolve().parts[-len(tail):] == tail]
+    if len(by_suffix) == 1:
+        return by_suffix[0].as_posix()
+    raise ValueError(f"section_file {name} が RTL 引数にありません（{', '.join(rtl)}）")
+
+
+def _param_assignment(text: str) -> tuple[str, int]:
+    name, sep, value = text.partition("=")
+    if not sep or not name.strip():
+        raise argparse.ArgumentTypeError(f"NAME=VALUE 形式で指定してください: {text}")
+    try:
+        return name.strip(), parse_number_literal(value)[0]
+    except (ValueError, IndexError):
+        raise argparse.ArgumentTypeError(f"値を数値として解釈できません: {text}") from None
+
+
+def _run_diagram(args) -> int:
+    from . import blockdiag
+    from .structure import load_scope
+
+    try:
+        user_cfg: dict = {}
+        if args.config:
+            config_path = Path(args.config)
+            user_cfg = json.loads(config_path.read_text(encoding="utf-8"))
+            if "section_file" in user_cfg:
+                user_cfg["section_file"] = _match_rtl_path(user_cfg["section_file"], args.rtl, config_path.parent)
+        scope = load_scope(args.rtl, top=args.top, overrides=dict(args.param))
+        texts = {Path(p).as_posix(): Path(p).read_text(encoding="utf-8") for p in args.rtl}
+        cfg = blockdiag.complete_config(scope, user_cfg, texts)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    graph = blockdiag.build_graph(scope, cfg)
+    svg, stats = blockdiag.render_svg(graph, cfg, style=args.style)
+    Path(args.out).write_text(svg, encoding="utf-8")
+    route = stats["route"]
+    print(f"module: {scope['module']}  style: {args.style}")
+    print(f"blocks: {len(graph['blocks'])}  edges: {len(graph['edges'])}  size: {stats['width']}x{stats['height']}")
+    print(
+        f"bends: total={route['bends_total']} max={route['bends_max']}  straight_edges={route['straight_edges']}  "
+        f"crossings={route['edge_crossings']}  overlaps={route['line_overlaps']}  "
+        f"through_blocks={route['edges_through_blocks']}"
+    )
+    if graph["notes"]["isolated_blocks"]:
+        print(f"isolated (not drawn): {', '.join(graph['notes']['isolated_blocks'])}")
+    print(f"diagram written to {args.out}")
+    if args.graph_json:
+        Path(args.graph_json).write_text(
+            json.dumps({"stats": stats, "config": cfg, **graph}, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
+        print(f"graph written to {args.graph_json}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -119,6 +203,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             _print_classification(result)
         return 0
+
+    if args.command == "diagram":
+        return _run_diagram(args)
 
     return 2  # argparse(required=True)によりここには到達しない
 

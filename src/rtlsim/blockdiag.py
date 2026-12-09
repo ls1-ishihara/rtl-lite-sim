@@ -1,12 +1,15 @@
 """第一階層ブロック図の生成（外部ツール不要・純Python）。
 
-入力  : frontend_rtlsim.py / frontend_pyslang.py が出力するスコープJSON（文の読み書き集合＋インスタンス接続）
+入力  : rtlsim.structure（extract_scope / load_scope）が出力するスコープJSON（文の読み書き集合＋インスタンス接続）。
+        PicoRV32 試行の frontend_pyslang.py（経路B）も同じ形式を出力する
 処理  : 1) ブロック化（インスタンス / グルー論理のクラスタ / ソース中の節コメント / 外部ポート群）
         2) 信号の「書く側ブロック → 読む側ブロック」をエッジとして束ねる
         3) 層状レイアウト（閉路除去→最長路で層割当→ダミー節点→重心法で並べ替え→y座標の緩和）
         4) 直交化の後処理（OrthoLayout）: 3) の層と層内順序を保ったまま、入出力ポート群・ブロック・端子の y を置き直し、
            全エッジを水平・垂直の線分だけで、曲がり 0 回（直線）または 2 回（縦線 1 本）で引く
         5) SVG 出力（エッジ番号バッジ＋凡例を同じ SVG 内に描く）。style="curved" で 3) の曲線版も出力できる
+使い方: cfg = complete_config(scope, user_cfg); graph = build_graph(scope, cfg); svg, stats = render_svg(graph, cfg)
+        CLI は `rtlsim diagram`（rtlsim/__main__.py）
 """
 from __future__ import annotations
 
@@ -126,6 +129,55 @@ def _union_find(n: int):
         parent[find(a)] = find(b)
 
     return find, union
+
+
+def complete_config(scope: dict, cfg: dict | None = None, texts: dict[str, str] | None = None) -> dict:
+    """作図設定の既定値に cfg を重ねて返す（設定ファイル無しでも作図できるようにする）。
+
+    既定: mode="instances+glue"（インスタンス＋グルー論理の自動クラスタ）、ポート群分けなし、
+    clk / resetn は図から省略（global_signals）。mode="sections" で section_file を省略した場合は、
+    文が1ファイルだけにあればそのファイルとする。sections の各要素は [行, 見出し] または [行, 見出し, 説明]。
+    sections="auto" は texts（表示パス→ソース本文）の section_file から detect_sections で節見出しを拾う
+    （説明は section_gloss {見出し: 説明} から引く）。
+    """
+    merged = {"mode": "instances+glue", "title": f"{scope['module']} 第一階層ブロック図（RTL から自動生成）",
+              "port_groups": [], **(cfg or {})}
+    if "header_notes" not in merged:
+        globals_ = set(merged.get("global_signals", ["clk", "resetn"]))
+        omitted = [p["name"] for p in scope["ports"] if p["name"] in globals_]
+        merged["header_notes"] = [f"{' / '.join(omitted)} は全ブロックへ分配されるため図から省略。"] if omitted else []
+    if merged["mode"] == "sections":
+        if "section_file" not in merged:
+            files = sorted({s["file"] for s in scope["statements"]})
+            if len(files) != 1:
+                raise ValueError(f"mode=sections では section_file を指定してください（候補: {', '.join(files)}）")
+            merged["section_file"] = files[0]
+        sections = merged.get("sections", [])
+        if sections == "auto":
+            if not texts or merged["section_file"] not in texts:
+                raise ValueError(f"sections=auto には {merged['section_file']} のソース本文が必要です")
+            sections = detect_sections(texts[merged["section_file"]], scope["module"])
+        gloss = merged.get("section_gloss", {})
+        merged["sections"] = [(int(s[0]), str(s[1]), str(s[2]) if len(s) > 2 else gloss.get(str(s[1]), ""))
+                              for s in sections]
+    elif merged["mode"] != "instances+glue":
+        raise ValueError(f"未知の mode です: {merged['mode']}（instances+glue / sections）")
+    return merged
+
+
+def detect_sections(text: str, module: str) -> list[tuple[int, str]]:
+    """モジュール本体の「前後が空行の単独行コメント // Title」（英大文字始まり）を節見出しとみなし (行, 見出し) を返す。"""
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if re.match(rf"\s*module\s+{re.escape(module)}\b", line)), None)
+    if start is None:
+        return []
+    end = next((i for i in range(start, len(lines)) if re.match(r"\s*endmodule", lines[i])), len(lines) - 1)
+    found = []
+    for i in range(start, end):
+        match = re.match(r"^\s*//\s*([A-Z][A-Za-z0-9 /&-]*[A-Za-z0-9])\s*$", lines[i])
+        if match and not lines[i - 1].strip() and not lines[i + 1].strip():
+            found.append((i + 1, match.group(1)))
+    return found
 
 
 def build_graph(scope: dict, cfg: dict) -> dict:

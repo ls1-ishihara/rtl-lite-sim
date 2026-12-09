@@ -1,0 +1,118 @@
+{
+ "mode": "sections",
+ "title": "PicoRV32 コア内部ブロック図（picosoc の cpu 構成: MUL/DIV 有効・レジスタファイル外付け）",
+ "boundary_label": "module picorv32（third_party/picorv32/picorv32.v）— picosoc.cpu として特殊化",
+ "header_notes": [
+  "clk / resetn は全ブロックへ分配されるため図から省略。",
+  "ブロック = ソース中の節見出しコメント（// Memory Interface 等）で区切った文の集まり + 接頭辞規則（alu_*, cpuregs*）+ インスタンス + 外部ポート群。",
+  "パラメータ: picosoc.v の cpu インスタンスの #(...) を反映。"
+ ],
+ "section_file": "third_party/picorv32/picorv32.v",
+ "sections": [
+  [
+   255,
+   "Internal PCPI Cores",
+   "内部PCPIコア応答の選択"
+  ],
+  [
+   349,
+   "Memory Interface",
+   "メモリインタフェース"
+  ],
+  [
+   644,
+   "Instruction Decoder",
+   "命令デコーダ"
+  ],
+  [
+   1170,
+   "Main State Machine",
+   "メインステートマシン"
+  ]
+ ],
+ "prefix_rules": [
+  {
+   "key": "alu",
+   "title": "ALU",
+   "gloss": "alu_* を書く文",
+   "prefixes": [
+    "alu_"
+   ]
+  },
+  {
+   "key": "regif",
+   "title": "Register File I/F",
+   "gloss": "cpuregs* を書く文",
+   "prefixes": [
+    "cpuregs"
+   ]
+  }
+ ],
+ "header_title": "冒頭部（最初の節見出しより前）",
+ "port_groups": [
+  {
+   "key": "mem_la",
+   "label": "先読みメモリI/F",
+   "prefixes": [
+    "mem_la_"
+   ]
+  },
+  {
+   "key": "mem",
+   "label": "メモリI/F",
+   "prefixes": [
+    "mem_"
+   ]
+  },
+  {
+   "key": "pcpi",
+   "label": "PCPI",
+   "prefixes": [
+    "pcpi_"
+   ]
+  },
+  {
+   "key": "irq",
+   "label": "割込み",
+   "prefixes": [
+    "irq",
+    "eoi"
+   ]
+  },
+  {
+   "key": "trace",
+   "label": "トレース",
+   "prefixes": [
+    "trace_"
+   ]
+  },
+  {
+   "key": "trap",
+   "label": "トラップ",
+   "prefixes": [
+    "trap"
+   ]
+  }
+ ],
+ "instance_titles": {
+  "pcpi_mul": "乗算器（PCPI）",
+  "pcpi_div": "除算器（PCPI）",
+  "cpuregs": "レジスタファイル"
+ },
+ "order_hint": [
+  "in:mem",
+  "in:pcpi",
+  "in:irq",
+  "sec:Memory Interface",
+  "sec:Instruction Decoder",
+  "rule:regif",
+  "inst:cpuregs",
+  "rule:alu",
+  "sec:Main State Machine",
+  "sec:header",
+  "inst:pcpi_mul",
+  "inst:pcpi_div",
+  "sec:Internal PCPI Cores"
+ ],
+ "legend_max_items": 12
+}

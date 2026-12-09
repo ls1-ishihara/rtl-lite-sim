@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T19:50:03",
+  "generated_at": "2026-12-09T22:33:56",
   "rtl_commit": "ef203c2b0a3fb793280f5114941416c425c5b461",
   "rtl_dirty": "",
-  "workspace_commit": "5d2470251e3f2357355a654fc6da66318b7e99ca",
+  "workspace_commit": "51bc1332949ffa5e7a9a0478e9f5199f2f3d5e95",
   "rtl_sha256": {
     "third_party/picorv32/picosoc/picosoc.v": "6b49cdeed008354633e2ad54d4ba9d880dec8907de9efeeef113696bc44df663",
     "third_party/picorv32/picorv32.v": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
@@ -16,13 +16,14 @@
     "literals.py": "36d29d750b0490a4c01caed8a709a7ab9c3b9016327b80ee02052479f105be96",
     "elaborate.py": "575b98ab185710b5f1ab1cae3f62eb01171088b4bec93091ea0887ed6bfa081c",
     "evaluator.py": "f19a5d99df8b814fa1f31e664f1cb7c8a33100cf168ad9ab41b9e5794bd1eb4f",
-    "api.py": "4591ee58e90b65bff9fbffee97957cd49ecb03a1b00f784476bdf8eda2e5f2f8"
+    "api.py": "4591ee58e90b65bff9fbffee97957cd49ecb03a1b00f784476bdf8eda2e5f2f8",
+    "structure.py": "f126c8778597f29ebd02b8f3b32fd9b9ccd40bb7d3cf0a0947c7f9164170856b",
+    "blockdiag.py": "7d75ea83fe6e99205c8d6a01085a1589a42de5ec79942419b452eff2fff5d13a",
+    "__main__.py": "1e8ce672fce4c2d4742fdc71fe1745cfebe832bb4559dd96a3dd270ccb7fa494"
   },
   "script_sha256": {
-    "run_trial.py": "7ba4338b04e182600b7e9198b3d8e1e8e491fecbca404bc52d0396176afce5ad",
-    "frontend_rtlsim.py": "8dba7bf47efbd9e98d9f29109ec0b48f5e013cf65a8fb245c5ca7f480dba26c4",
-    "frontend_pyslang.py": "a8ae027a64b86687849fe22f3d62f2ef1fc899541135801da341255403520e8e",
-    "blockdiag.py": "7ad2eee7a3f56940e55699b7cf132f11ef7e0319b5dc0a090b9c9b6b5e8e4f2d"
+    "run_trial.py": "8d648d6c70b2d411b9f04a0e7a7cbf0d003d7d6aa29019b3fc9cf30a265a3b86",
+    "frontend_pyslang.py": "924c161b17a454d0c83902b1f20e9b3e8b347e9aa8f199529c4b0be0c6a9e03b"
   },
   "ortho_params": {
     "ORTHO_CH_MARGIN": 34,

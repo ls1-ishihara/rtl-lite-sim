@@ -1,19 +1,21 @@
-"""経路A: rtl_lite_sim の前処理・文法(grammar.lark)・HdlTransformer を使った構造抽出。
+"""ブロック図用の構造抽出: 1モジュール分の「文（読み書き集合）」と「インスタンス接続」をJSON形式で返す。
 
-第1ラウンド（commit 5c22349）では、rtl_lite_sim 本体が受け付けない構文を行番号を保った前処理シム
-S1（マクロ展開）〜S4（パラメータ特殊化）で書き換えてから解析していた。rtl_lite_sim 側の文法改善
-（`define/`elsif、接続式、空接続、部分assign、casez、Module.specialize）により、現在はシムを使わず
-RTL をそのまま解析する。インスタンスの #(...) は Module.specialize で子モジュールへ反映する。
+rtl_lite_sim の前処理・文法(grammar.lark)・HdlTransformer をそのまま使い、位置情報付きで解析する。
+インスタンスの #(...) は Module.specialize で子モジュールへ反映する。出力は blockdiag.build_graph の入力になる。
+PicoRV32 試行（external_cases/picorv32/block_diagram_trial_20261209）の経路Aを本体へ取り込んだもの。
 """
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 
 from lark import Lark, Tree
 from lark.exceptions import LarkError, UnexpectedInput, VisitError
-from rtlsim import parser as rp
-from rtlsim.ast_nodes import (
+
+from . import parser as rp
+from .ast_nodes import (
     BinOp,
     BitSelect,
     BlockingAssign,
@@ -36,7 +38,10 @@ from rtlsim.ast_nodes import (
     UnsignedCast,
 )
 
-_LARK = Lark(rp._GRAMMAR_PATH.read_text(encoding="utf-8"), parser="lalr", propagate_positions=True)
+@lru_cache(maxsize=1)
+def _position_parser() -> Lark:
+    """位置情報付きの LALR パーサ（シミュレーション用の parser._parser とは別。初回使用時に生成する）。"""
+    return Lark(rp._GRAMMAR_PATH.read_text(encoding="utf-8"), parser="lalr", propagate_positions=True)
 
 
 @dataclass
@@ -66,7 +71,7 @@ def parse_sources(sources: SourceSet) -> dict:
     """連結ソースを rtl_lite_sim の前処理・文法・Transformer でそのまま解析する（前処理シムなし）。"""
     text = rp.preprocess_source("\n".join(sources.lines) + "\n")
     try:
-        tree = _LARK.parse(text)
+        tree = _position_parser().parse(text)
     except UnexpectedInput as exc:
         line = getattr(exc, "line", None)
         return {"ok": False, "error": f"{type(exc).__name__}: {str(exc).splitlines()[0]}",
@@ -325,3 +330,38 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
         "statements": sorted(statements, key=lambda s: (s["file"], s["line"], s["id"])),
         "instances": inst_records,
     }
+
+
+# ---------------------------------------------------------------- ファイルからの読み込み
+
+def find_top(modules: dict) -> str:
+    """トップモジュールを決める: `top` という名前 → 単一モジュール → どこからもインスタンスされない唯一のモジュール。"""
+    if "top" in modules:
+        return "top"
+    if len(modules) == 1:
+        return next(iter(modules))
+    instantiated = {inst.module_name for module in modules.values() for inst in module.instances}
+    candidates = [name for name in modules if name not in instantiated]
+    if len(candidates) == 1:
+        return candidates[0]
+    raise ValueError(f"トップモジュールを決定できません。top を指定してください（候補: {', '.join(candidates or modules)}）")
+
+
+def load_scope(paths, top: str | None = None, overrides: dict[str, int] | None = None) -> dict:
+    """RTL ファイル群（連結して解析）から top モジュールのスコープJSONを返す。
+
+    文・インスタンスの "file" には、渡したパスを '/' 区切りにした文字列が入る（作図設定 section_file もこの形で指定する）。
+    overrides はトップモジュール自身のパラメータ上書き（#(...) 相当）。
+    """
+    sources = SourceSet([(Path(p).as_posix(), Path(p).read_text(encoding="utf-8")) for p in paths])
+    result = parse_sources(sources)
+    if not result["ok"]:
+        raise ValueError(f"RTL の解析に失敗しました（{result['where']}）: {result['error']}")
+    modules = result["modules"]
+    top = top or find_top(modules)
+    if top not in modules:
+        raise ValueError(f"モジュール {top} が見つかりません（定義済み: {', '.join(modules)}）")
+    unknown = sorted(set(overrides or {}) - set(modules[top].parameters))
+    if unknown:
+        raise ValueError(f"モジュール {top} にパラメータ {', '.join(unknown)} はありません")
+    return extract_scope(result, sources, top, top, overrides)

@@ -7,7 +7,8 @@
 >
 > 経緯: 第1ラウンド（17:21〜18:25）で作図の可否を検討し、§1〜§7 にまとめた。第2ラウンド（18:41〜19:11）で
 > §7 の改善提案を rtl_lite_sim 本体に実装した（§8）。第3ラウンド（19:18〜19:50）で、図の線を水平・垂直の線分と
-> 90° の曲がりだけで描くように、ブロックの配置をやり直す後処理を加えた（§9）。
+> 90° の曲がりだけで描くように、ブロックの配置をやり直す後処理を加えた（§9）。第4ラウンド（22:05〜22:40）で、
+> 作図器と構造抽出器を rtl_lite_sim 本体へ取り込み、`rtlsim diagram` コマンドで作図できるようにした（§10）。
 
 ---
 
@@ -16,7 +17,7 @@
 | 手段 | PicoSoC 第一階層 | PicoRV32 コア | 備考 |
 |---|---|---|---|
 | ① rtl_lite_sim を**そのまま**使う（第1ラウンド時点） | **不可**（構文解析で停止） | 解析は通るが、既定パラメータでは子インスタンス 0 個 | 作図機能・構造出力 API も無い |
-| ①′ **文法改善後**の rtl_lite_sim（第2ラウンド） | **可**（無修正の 4 ファイルを解析し、シミュレーションも実行できる） | **可**（親の `#(...)` を反映） | 作図機能・構造出力 API は無いため、抽出器と作図器は外付けのまま |
+| ①′ **文法改善後**の rtl_lite_sim（第2ラウンド） | **可**（無修正の 4 ファイルを解析し、シミュレーションも実行できる） | **可**（親の `#(...)` を反映） | 第2〜3ラウンドでは抽出器と作図器は外付け。第4ラウンドで本体へ取り込み、`rtlsim diagram` で作図できる（§10） |
 | ② rtl_lite_sim の文法＋**前処理シム**（第1ラウンド、本体は無改変） | **可** | **可** | 抽出結果は ③ と**完全一致**（3 スコープとも） |
 | ③ rtl_lite_sim を使わない（**pyslang**） | **可** | **可** | IEEE 1800 準拠のエラボレーションで、シム不要 |
 
@@ -26,8 +27,11 @@
   - [figures/picorv32_core_default.svg](figures/picorv32_core_default.svg)：PicoRV32 コア内部（既定パラメータ）
 - 第3ラウンドから、3 枚とも**直交配線**で描く。線は水平・垂直の線分だけでできていて、曲がりは 90° である。各エッジの曲がりは 0 回（直線）か 2 回のどちらかで、端子の高さが違う線に必要な最小回数（2 回）を超える線は無い。曲がりの総数は、後処理前の曲線版と比べて 60→8、176→16、104→4 回に減った（§9）。曲線版は [figures/curved/](figures/curved/) に残してある。
 - 「rtl_lite_sim を使って」作図した図は経路 A による。第1ラウンドでは ②、第2ラウンドからは ①′（シムなし）で抽出している。どちらでも抽出結果と図はバイト単位で同一だった。経路 B（pyslang）は独立した検算に使い、ブロック・エッジが同一であることを確認した。第3ラウンドで変えたのは配置と配線だけで、ブロック・エッジ・エッジ番号は変わらない。
-- rtl_lite_sim も pyslang も**描画機能は持たない**。環境に yosys / netlistsvg / Graphviz も無いため、
-  レイアウトと SVG 出力は純 Python で自作した（[blockdiag.py](blockdiag.py)）。
+- 第3ラウンドまでの rtl_lite_sim と pyslang は**描画機能を持たない**。環境に yosys / netlistsvg / Graphviz も無いため、
+  レイアウトと SVG 出力は純 Python で自作した。
+- 第4ラウンドで、作図器と経路 A の抽出器を rtl_lite_sim 本体の [src/rtlsim/blockdiag.py](../../../src/rtlsim/blockdiag.py) と
+  [src/rtlsim/structure.py](../../../src/rtlsim/structure.py) へ移した。`python -m rtlsim diagram <RTL...> --out x.svg` で作図できる。
+  本体の CLI で 3 枚を作り直すと、figures/*.svg とバイト単位で同一だった（§10）。
 - ① で止まった原因は rtl_lite_sim の文法の範囲外の記述（接続式、assign 左辺のビット選択、`casez`、マクロ値のモジュール名）と、
   generate の評価に親の上書きパラメータが反映されないこと。改善案（§7）の 1〜5 を第2ラウンドで実装し、前処理シム S1〜S4 は不要になった（§8）。
 
@@ -67,8 +71,10 @@
 | T5 | PicoSoC 第一階層の作図 | SVG 出力、エッジが B 由来と一致 |
 | T6 | PicoRV32 コア内部の作図（2 構成） | 同上 |
 | T7 | 曲線版（後処理前）の出力と、直交版との経路の比較（第3ラウンドで追加、§9） | 直交版で全エッジが水平・垂直の線分だけになり、重なり・貫通が 0 |
+| T8 | 本体の CLI `rtlsim diagram` で T5 / T6 の 3 図を作り直して比較（第4ラウンドで追加、§10） | 3 図とも figures/*.svg とバイト単位で同一 |
 
 > 第3ラウンド以降、T5 / T6 の図は直交配線の後処理（§9）を適用したもの。
+> 第4ラウンド以降、run_trial.py は本体の `rtlsim.structure`（経路 A）と `rtlsim.blockdiag`（作図）を import して使う。
 
 ---
 
@@ -97,10 +103,10 @@
 | 17:2x〜17:4x 頃 | T1 を手動で試行 | picorv32.v・simpleuart.v は OK、spimemio.v・picosoc.v は NG（§4.3） |
 | 17:42 | 一時 venv に pyslang 12.2.0 を導入し、API を調査 | 経路 B が成立する見込みを得た |
 | 17:51 | 試行フォルダーを作成 | — |
-| 17:52〜17:57 | 経路 A 抽出器 [frontend_rtlsim.py](frontend_rtlsim.py) を作成 | シム S1〜S4 を実装 |
+| 17:52〜17:57 | 経路 A 抽出器 frontend_rtlsim.py を作成（第4ラウンドで本体の [structure.py](../../../src/rtlsim/structure.py) へ移動） | シム S1〜S4 を実装 |
 | 17:56〜17:57 | 経路 B 抽出器 [frontend_pyslang.py](frontend_pyslang.py) を作成 | — |
 | 17:58 頃 | A と B を手動で突き合わせ | 違いは A のシムが作る内部ワイヤ `__bd_conn__*` が幅一覧に出る点だけ。除外して完全一致 |
-| 18:02 | 作図器 [blockdiag.py](blockdiag.py) を作成 | — |
+| 18:02 | 作図器 blockdiag.py を作成（第4ラウンドで本体の [blockdiag.py](../../../src/rtlsim/blockdiag.py) へ移動） | — |
 | 18:05:36〜40 | [run_trial.py](run_trial.py) で初回の全工程実行 | T0〜T6 すべて想定どおり完了 |
 | 18:07 | 目視確認 1 | PicoSoC 図で、iomem_wdata を書くだけの assign（picosoc.v:115）が単独のグルーブロックになり、ブロックが 1 つ余分だった。**修正**: 同じ外部出力ポート群（iomem_*）を書く文を同じクラスタにまとめ、グルー論理を左寄りに並べた。→ 18:07:46 に再実行 |
 | 18:09 | 目視確認 2 | コア図の縦幅が 2651px と過大で、メモリ出力ポートへの線が階段状になる。緩和反復を 60→300 回に増やしたが改善せず（2900px） |
@@ -314,7 +320,8 @@ pyslang の警告 `UnconnectedOutputPort` 13 件と `UnconnectedInputPort` 4 件
 - **rtl_lite_sim の文法とトランスフォーマーを流用し、入力の前処理（S1〜S4）と構造抽出・作図のコードを外付けすれば可能**。PicoSoC 第一階層とコア内部の両方を描けた。抽出結果は標準準拠のフロントエンド（pyslang）と完全に一致した。
 - **rtl_lite_sim を使わずに pyslang だけでも可能**。シムが不要で、spimemio の内部（第二階層）まで扱える。
 - 推奨: 継続して使う場合は **pyslang を抽出の正とし、作図器（blockdiag.py）を共用**するのが最も手堅い。rtl_lite_sim を軸にしたい場合は、§7 の文法拡張を行えばシムを外せる。
-- **第2ラウンド後**: §7 の 1〜5 を実装した rtl_lite_sim は、PicoSoC 4 ファイルを無修正で解析・エラボレーション・シミュレーションでき、シムなしで第1ラウンドと同一の抽出結果・図が得られる（§8）。作図に必要な構造抽出（§7 の 6）は引き続き外付けの [frontend_rtlsim.py](frontend_rtlsim.py) が担う。
+- **第2ラウンド後**: §7 の 1〜5 を実装した rtl_lite_sim は、PicoSoC 4 ファイルを無修正で解析・エラボレーション・シミュレーションでき、シムなしで第1ラウンドと同一の抽出結果・図が得られる（§8）。作図に必要な構造抽出（§7 の 6）は引き続き外付けの frontend_rtlsim.py が担う。
+- **第4ラウンド後**: 構造抽出（§7 の 6）と作図器を本体へ取り込んだ。rtl_lite_sim だけで、RTL から第一階層ブロック図（SVG）まで作れる（`rtlsim diagram`、§10）。pyslang は検算用の独立経路として残す。
 
 ## 6. 制約と注意
 
@@ -335,7 +342,7 @@ pyslang の警告 `UnconnectedOutputPort` 13 件と `UnconnectedInputPort` 4 件
 | 3 | `casez` / `casex` を許す | spimemio.v:464 | S3 | **対応済み** |
 | 4 | 識別子マクロ（`` `define X name ``）の展開、`` `elsif `` | picosoc.v:211, picorv32.v:1376 | S1 | **対応済み** |
 | 5 | generate の評価に、親の `#(...)` による上書きを反映する（インスタンスごとのエラボレーション） | picorv32.v の pcpi_mul / pcpi_div（ENABLE_MUL/DIV） | S4 | **対応済み** |
-| 6 | AST に位置情報（行）を持たせ、構造（インスタンス、ポート接続、文ごとの読み書き集合）を出力する API を設ける | 図の根拠付け全般 | 経路 A の抽出器で Lark の `meta.line` を独自に取得 | 対象外（文法ではなく API の追加。引き続き抽出器が担う） |
+| 6 | AST に位置情報（行）を持たせ、構造（インスタンス、ポート接続、文ごとの読み書き集合）を出力する API を設ける | 図の根拠付け全般 | 経路 A の抽出器で Lark の `meta.line` を独自に取得 | 対象外（文法ではなく API の追加。引き続き抽出器が担う）。第4ラウンドで `rtlsim.structure` として本体に取り込んだ（§10） |
 
 ## 8. 第2ラウンド: rtl_lite_sim の文法改善（18:41〜19:11）
 
@@ -426,7 +433,7 @@ T2〜T6:
    - 抽出結果と tables.md が第2ラウンドと同一。
    - 後処理前の曲線版を比較用に残す（T7）。
 
-### 9.2 アルゴリズム（[blockdiag.py](blockdiag.py) の `OrthoLayout`、外部依存なし）
+### 9.2 アルゴリズム（[blockdiag.py](../../../src/rtlsim/blockdiag.py) の `OrthoLayout`、外部依存なし）
 
 1. **変数と基本制約**: 位置を整数の変数とし、すべて差分制約 `y[v] ≥ y[u] + w` で表す。
    - 変数: ブロックごとの上端 T・下端 B。エッジごとの両端の端子 A0（書く側ブロックの右辺）・A1（読む側ブロックの左辺）。層をまたぐエッジが途中の層を通る点（ダミー点 D）。
@@ -472,7 +479,7 @@ T2〜T6:
 - 線の重なりとブロック貫通は、前後とも 0。
 - 交差数は 6→6、15→16、3→3。層内の順序を変えないため、交差は減らない。
 - 図の幅は約 2% 狭くなった。高さは PicoSoC で +3%、コア既定で +2%、コア picosoc 構成で +24% になった。
-- 描画時間は試行 64 回分の整列を含む。マシンの負荷で変わる（19:43 の実行では 0.164 / 3.062 / 0.578 秒）。
+- 描画時間は試行 64 回分の整列を含む。マシンの負荷で変わる（19:43 の実行では 0.164 / 3.062 / 0.578 秒）。表の値は 19:50 の実行のもの。ortho_metrics.json は第4ラウンドの再実行（22:33）の値に更新されていて、違うのは描画時間だけ（曲線／直交の順に 0.03 / 0.175、0.203 / 2.932、0.064 / 0.604 秒）。
 - 変えたのは配置と配線だけ。次の 3 点を確認した。
   - [results/tables.md](results/tables.md)、routeA_scopes.json、crosscheck.json、t1_rtlsim_asis.json は第2ラウンドとバイト単位で同一だった。routeB_scopes.json は pyslang の所要時間の 2 値だけが違う。
   - graph_*.json の差分は `stats`（配置統計）だけだった。
@@ -514,7 +521,106 @@ T2〜T6:
 | 19:43:37〜43 | 全工程 T0〜T7 を実行 | 全工程 OK。tables.md・抽出結果は第2ラウンドと同一 |
 | 19:49:51〜19:50:03 | 描画時間の計測範囲を両版で揃え、全工程を再実行（最終） | 全工程 OK。計測値は 19:43 と同一（時間を除く） |
 
-## 10. 再現手順（PowerShell、`rtl_lite_sim` フォルダーで実行）
+## 10. 第4ラウンド: rtl_lite_sim 本体への取り込み（22:05〜22:40）
+
+### 10.1 方針
+
+1. 第3ラウンドの成果をコミット（`51bc133`）してから着手する。
+2. 試行フォルダーの作図器（blockdiag.py）と経路 A の抽出器（frontend_rtlsim.py）を、rtl_lite_sim のパッケージ `rtlsim` へ移す。`rtlsim diagram` サブコマンドで作図できるようにする。§7 の提案 6（構造を出力する API）も、これで本体に入る。
+3. コードの正本は 1 か所にする。試行フォルダーの 2 ファイルは削除する。run_trial.py は本体のモジュールを import する。
+4. 移動で図が変わらないことを、次の 2 つで確かめる。
+   - 全工程を再実行し、figures/*.svg、figures/curved/*.svg、tables.md、抽出結果が第3ラウンドとバイト単位で同一であること。
+   - T8 を追加する。作図設定を JSON に書き出し、`python -m rtlsim diagram` を別プロセスで実行する。出力が figures/*.svg とバイト単位で同一であること。
+5. 本体の回帰テスト（tests/test_blockdiag.py）を加え、README.md と docs/user_guide.md に使い方を書く。
+
+### 10.2 実装
+
+| ファイル | 内容 |
+|---|---|
+| [src/rtlsim/structure.py](../../../src/rtlsim/structure.py)（新規。元は試行の frontend_rtlsim.py） | 位置情報つきの構文解析（Lark の `propagate_positions`）と `extract_scope`（文ごとの読み書き集合、インスタンスのポート接続、根拠の `ファイル:行`）。import を相対にし、パーサーは初回使用時に生成する。追加した関数は次の 2 つ。`find_top`（トップの自動判定: `top` という名前 → 単一モジュール → どこからもインスタンスされない唯一のモジュール）。`load_scope(paths, top, overrides)`（読込 → 解析 → パラメータ上書き → 抽出。解析失敗・未知のトップ・未知のパラメータは `ValueError`） |
+| [src/rtlsim/blockdiag.py](../../../src/rtlsim/blockdiag.py)（新規。元は試行の blockdiag.py） | ブロック化・レイアウト・直交化・計測・SVG 出力は無変更。追加した関数は次の 2 つ。`complete_config`（作図設定の既定値を補う。設定ファイルが無くても作図でき、省いた clk / resetn の注記も自動で付く。`"sections": "auto"` と `section_gloss` に対応）。`detect_sections`（節見出しコメントの検出。run_trial.py から移動） |
+| [src/rtlsim/__main__.py](../../../src/rtlsim/__main__.py) | `diagram` サブコマンド。引数は `rtl...`（連結して解析）、`--top`、`--out`（必須）、`--config`、`--style ortho\|curved`、`--param NAME=VALUE`（複数可）、`--graph-json`。設定の `section_file` は RTL 引数と照合する。一致の基準は、表示名、ファイル名、解決後のパス、パス末尾の順。入力の誤りは `error: ...` を表示して終了コード 1 |
+| [tests/test_blockdiag.py](../../../tests/test_blockdiag.py)（新規） | 3 ケース（§10.4） |
+| [run_trial.py](run_trial.py) | 本体のモジュールを import するように変更。T8 を追加し、来歴に structure.py / blockdiag.py / `__main__.py` の SHA-256 を記録 |
+
+使い方（`rtl_lite_sim` フォルダーで実行）:
+
+```powershell
+# PicoSoC 第一階層（設定ファイル無し: インスタンス＋グルー論理の自動クラスタ）
+.venv\Scripts\python.exe -m rtlsim diagram ..\third_party\picorv32\picosoc\picosoc.v ..\third_party\picorv32\picorv32.v `
+  ..\third_party\picorv32\picosoc\spimemio.v ..\third_party\picorv32\picosoc\simpleuart.v --top picosoc --out picosoc.svg
+```
+
+```text
+module: picosoc  style: ortho
+blocks: 8  edges: 19  size: 1951x947
+bends: total=8 max=2  straight_edges=15  crossings=7  overlaps=0  through_blocks=0
+diagram written to picosoc.svg
+```
+
+設定ファイル無しでは、ポートは「その他ポート（入力）」「その他ポート（出力）」の 2 ブロックにまとまる。ブロック名は、インスタンスならインスタンス名、グルー論理なら「グルー論理: 信号名…」になる（8 ブロック = ポート 2、インスタンス 4、グルー論理 2）。本資料の図（13 ブロック）は、ポート群分けと日本語名を run_trial.py の設定で与えたもの。その設定は [results/cli/](results/cli/) に JSON で置いてあり、`--config` に渡せば同じ図になる（T8）。
+
+PicoRV32 コアは子インスタンスが無いため、設定ファイル無しでは 3 ブロック・2 エッジにまとまってしまう。そこで `{"mode": "sections", "sections": "auto"}` だけの設定で、ソース中の節見出しコメントを機能ブロックにできるようにした。手作業の注記を入れずに、7 ブロック・14 エッジ、曲がりの総数 2 回、直線 13 本の図になる（節見出しは Internal PCPI Cores / Memory Interface / Instruction Decoder / Main State Machine）。
+
+### 10.3 結果（22:33:40〜56 の最終実行、[results/trial_log.json](results/trial_log.json)）
+
+全工程 T0〜T8 が OK だった（pyslang あり、16 秒）。
+
+- **T8（本体 CLI での再現、9.1 秒）**: 3 図とも、`rtlsim diagram` の出力が figures/*.svg とバイト単位で同一だった。T8 はワークスペース直下から実行する。コマンド、終了コード、標準出力は [results/cli_reproduce.json](results/cli_reproduce.json) にある。`rtl_lite_sim` フォルダーから `..\third_party\...` を渡す形（§11 の例）でも、3 図とも同一になることを手動で確かめた。
+
+| 図 | CLI の入力 | 終了コード | figures/*.svg と同一 | CLI の出力（曲がり） |
+|---|---|---|---|---|
+| PicoSoC 第一階層 | 4 ファイル、`--top picosoc`、[picosoc_level1.json](results/cli/picosoc_level1.json) | 0 | **同一** | 13 ブロック・19 エッジ、総数 8・最大 2・直線 15 |
+| コア picosoc 構成 | 4 ファイル、`--top picorv32`、picosoc.v の cpu の `#(...)` 11 個を `--param`、[picorv32_core_picosoc_cfg.json](results/cli/picorv32_core_picosoc_cfg.json) | 0 | **同一** | 19 ブロック・34 エッジ、総数 16・最大 2・直線 26 |
+| コア既定 | picorv32.v、`--top picorv32`、[picorv32_core_default.json](results/cli/picorv32_core_default.json) | 0 | **同一** | 16 ブロック・24 エッジ、総数 4・最大 2・直線 22 |
+
+- **移動の前後で出力が変わらないこと**: 第3ラウンドのコミット（`51bc133`）と比べた結果は次のとおり。
+  - figures/*.svg、figures/curved/*.svg、tables.md、graph_*.json、routeA_scopes.json、crosscheck.json は、バイト単位で同一だった。
+  - 差分があったのは、ortho_metrics.json の描画時間 6 値と、routeB_scopes.json の pyslang の所要時間 1 値だけ。
+  - trial_log.json と provenance.json は、時刻・T8・スクリプトの SHA-256 が変わった。
+
+### 10.4 回帰テスト
+
+[tests/test_blockdiag.py](../../../tests/test_blockdiag.py) に 3 ケースを加えた。
+
+1. 直交配線: 2 層の間で接続がたすき掛けになる小さな RTL を使う（直線だけの構成だと曲がりが 0 になり、検証にならないため）。次を確かめる。
+   - SVG の線が水平・垂直の線分だけでできている。
+   - 各エッジの曲がりが 0 回か 2 回で、総数が 0 より大きい。
+   - 線の重なりとブロック貫通が 0。
+   - clk の省略注記が付く。
+   - 曲線版の曲がりのほうが多い。
+2. CLI:
+   - SVG と graph JSON が出力される。
+   - `--param USE_TAIL=1'b1` で generate のインスタンスが現れ、グルー論理が消える。
+   - 未知のパラメータでは終了コード 1 とエラー表示になる。
+3. `"sections": "auto"` と `section_gloss`: 節見出しの検出結果と、文の振り分けを確かめる。`section_file` には、RTL 引数とも設定ファイルの場所とも基準が違う相対パスを与える。パス末尾の一致で対応付くことも、このケースで確かめる。
+
+rtl_lite_sim の回帰テスト 16 本（追加分を含む）は全て合格した。
+
+注意: `PYTHONIOENCODING=utf-8` を設定したシェルでは、既存の test_phase7_cli.py が失敗する。子プロセスが UTF-8 で出力した日本語を、テスト側が cp932 で読むため。取り込み前のコミット `51bc133` でも同じように失敗するので、今回の変更とは関係ない。環境変数を外せば合格する。
+
+### 10.5 残る制約
+
+- 文法の対象外の記述は作図できない。例: generate のラベル付きブロック（`begin : name`）。テスト用の RTL は最初これを使っていて、解析に失敗した。
+- 作図設定のキーは試行で使ったものをそのまま公開した。ブロック名、ポート群、節見出しの訳などの注記は、利用者が JSON で与える（docs/user_guide.md の §9）。
+- `rtlsim diagram` で描けるのは、`--top` の 1 モジュールの第一階層だけ。第二階層以下を描くには、`--top` で子モジュールを指定して実行し直す。
+
+### 10.6 第4ラウンドのタイムライン
+
+| 時刻 | 作業 | 結果・判断 |
+|---|---|---|
+| 22:04:50 | 質問「blockdiag.py を rtl_lite_sim の作図機能として取り込めるか」 | 可能と回答。構造抽出を本体の API にし、作図器を本体のモジュールにして CLI を足す案 |
+| 22:1x 頃 | 取り込みの実施を指示される。push 先（rtl_lite_sim 部分だけの履歴を持つリポジトリ）を確認 | — |
+| 22:15〜22:21 | structure.py / blockdiag.py を本体へ移して整理し、`diagram` サブコマンドを追加 | examples の 6 本と PicoSoC で手動確認。PicoRV32 は設定無しだと 3 ブロックにまとまるため、`"sections": "auto"` を追加 |
+| 22:22〜22:24 | run_trial.py を本体の import に切り替え、T8 を追加。試行フォルダーの 2 ファイルを削除 | — |
+| 22:25〜22:27 | tests/test_blockdiag.py を作成 | ラベル付き generate は文法の対象外だった。直線だけの構成では曲がり 0 で検証にならない。そこで、たすき掛けの構成に変えた。3 ケースとも合格 |
+| 22:27:21〜39 | 全工程 T0〜T8 を再実行（pyslang あり） | 全工程 OK。T8 は 3 図とも同一 |
+| 22:27〜22:32 | 回帰テスト 16 本を実行 | 全合格（test_phase7_cli.py の環境変数の件は §10.4） |
+| 22:29〜22:33 | 文書に書くコマンド例（`rtl_lite_sim` フォルダーから `..\third_party\...` を渡す形）を試した | PicoSoC は同一。コア既定は `error: section_file third_party/picorv32/picorv32.v が RTL 引数にありません` で失敗した。T8 が書き出す設定の `section_file` はワークスペース直下からの相対パスで、別のフォルダーから渡した RTL 引数と照合できなかった。**修正**: パス末尾が一致する唯一の引数も対応付けるようにし、テスト 3 で確かめるようにした |
+| 22:33:40〜56 | 全工程 T0〜T8 を再実行（最終） | 全工程 OK。T8 は 3 図とも同一。`rtl_lite_sim` フォルダーからの 3 図も同一 |
+| 22:29〜22:40 | 本資料、README.md、docs/user_guide.md を更新 | — |
+
+## 11. 再現手順（PowerShell、`rtl_lite_sim` フォルダーで実行）
 
 前提: `rtl_lite_sim` の親フォルダーに `third_party/picorv32` があること。
 
@@ -523,7 +629,7 @@ T2〜T6:
 .venv\Scripts\python.exe -m venv $env:TEMP\bd_trial_pyslang_venv
 & $env:TEMP\bd_trial_pyslang_venv\Scripts\python.exe -m pip install pyslang==12.2.0
 
-# 全工程 T0〜T7 を実行（results/, figures/, provenance.json を上書き）
+# 全工程 T0〜T8 を実行（results/, figures/, provenance.json を上書き）
 $env:PYTHONIOENCODING = "utf-8"
 .venv\Scripts\python.exe external_cases\picorv32\block_diagram_trial_20261209\run_trial.py `
   --pyslang-python $env:TEMP\bd_trial_pyslang_venv\Scripts\python.exe
@@ -532,27 +638,38 @@ $env:PYTHONIOENCODING = "utf-8"
 Remove-Item -Recurse -Force $env:TEMP\bd_trial_pyslang_venv
 ```
 
-`--pyslang-python` を省くと T3 / T4 は SKIP になる。図は経路 A だけで生成される。全工程の所要時間は 6〜12 秒で、大半はコア picosoc 構成の図の整列（§9.5）が占める。図の出力は決定的で、乱数は固定シード（`ORTHO_SEED`）を使う。
+`--pyslang-python` を省くと T3 / T4 は SKIP になる。図は経路 A だけで生成される。全工程の所要時間は 16〜18 秒（第4ラウンドの 2 回の実行。第3ラウンドまでは 6〜12 秒）。大半は、コア picosoc 構成の図の整列（§9.5）と、T8 での作り直しが占める。図の出力は決定的で、乱数は固定シード（`ORTHO_SEED`）を使う。
 
-rtl_lite_sim 本体の回帰テスト（第2ラウンドで追加した test_verilog_grammar_ext.py を含む 15 本）は次で実行できる。
+1 枚だけ作り直すなら、T8 と同じく本体の CLI を使う（§10.2）。例えば PicoSoC 第一階層は、次で figures/picosoc_level1.svg と同一の SVG になる。
+
+```powershell
+.venv\Scripts\python.exe -m rtlsim diagram ..\third_party\picorv32\picosoc\picosoc.v ..\third_party\picorv32\picorv32.v `
+  ..\third_party\picorv32\picosoc\spimemio.v ..\third_party\picorv32\picosoc\simpleuart.v --top picosoc `
+  --config external_cases\picorv32\block_diagram_trial_20261209\results\cli\picosoc_level1.json --out picosoc_level1.svg
+```
+
+rtl_lite_sim 本体の回帰テスト（第2ラウンドの test_verilog_grammar_ext.py と第4ラウンドの test_blockdiag.py を含む 16 本）は次で実行できる。
 
 ```powershell
 foreach ($f in Get-ChildItem tests\test_*.py) { & .venv\Scripts\python.exe $f.FullName }
 ```
 
-## 11. ファイル一覧
+## 12. ファイル一覧
 
 | ファイル | 内容 |
 |---|---|
 | [REPORT.md](REPORT.md) | 本資料 |
-| [run_trial.py](run_trial.py) | 全工程の実行（T0〜T7）、作図設定（手作業の注記）、突き合わせ、表の生成、来歴の記録 |
-| [frontend_rtlsim.py](frontend_rtlsim.py) | 経路 A: rtl_lite_sim の前処理・文法で無修正の RTL を解析し、`Module.specialize` でパラメータを反映して構造を抽出（第1ラウンドのシム S1〜S4 は第2ラウンドで削除） |
+| [run_trial.py](run_trial.py) | 全工程の実行（T0〜T8）、作図設定（手作業の注記）、突き合わせ、表の生成、来歴の記録 |
+| [../../../src/rtlsim/structure.py](../../../src/rtlsim/structure.py) | 経路 A（rtl_lite_sim 本体）: 無修正の RTL を本体の前処理・文法で解析し、`Module.specialize` でパラメータを反映して構造を抽出。第3ラウンドまでは試行フォルダーの frontend_rtlsim.py（第1ラウンドのシム S1〜S4 は第2ラウンドで削除） |
 | [frontend_pyslang.py](frontend_pyslang.py) | 経路 B: pyslang でのエラボレーションと構造抽出（pyslang 入りの Python で単独実行） |
-| [blockdiag.py](blockdiag.py) | ブロック化、グラフ構築、レイアウト（Sugiyama 法と直交化の後処理 `OrthoLayout`）、経路の計測、SVG 出力（外部依存なし） |
+| [../../../src/rtlsim/blockdiag.py](../../../src/rtlsim/blockdiag.py) | 作図器（rtl_lite_sim 本体）: ブロック化、グラフ構築、レイアウト（Sugiyama 法と直交化の後処理 `OrthoLayout`）、経路の計測、SVG 出力（外部依存なし）。第3ラウンドまでは試行フォルダーの blockdiag.py |
+| [../../../src/rtlsim/\_\_main\_\_.py](../../../src/rtlsim/__main__.py) | `rtlsim diagram` サブコマンド |
 | [figures/](figures/) | 成果の SVG 3 枚（直交配線） |
 | [figures/curved/](figures/curved/) | 後処理前の曲線版 3 枚（比較用。第2ラウンドの図とバイト単位で同一） |
 | [results/tables.md](results/tables.md) | 3 図のブロック表・エッジ表と根拠（自動生成） |
 | [results/ortho_metrics.json](results/ortho_metrics.json) | 曲線版と直交版の経路の計測値（曲がり・直線・交差・重なり・貫通・寸法・描画時間）、エッジごとの曲がり回数、`ORTHO_*` パラメータ |
+| [results/cli/](results/cli/) | 3 図の作図設定（`rtlsim diagram --config` に渡す JSON。T8 が run_trial.py の設定から書き出す） |
+| [results/cli_reproduce.json](results/cli_reproduce.json) | T8 の結果（コマンド、終了コード、figures/*.svg との一致、標準出力） |
 | [results/trial_log.json](results/trial_log.json) | 工程ごとの時刻、可否、所要時間、詳細（最新の実行分） |
 | [results/t1_rtlsim_asis.json](results/t1_rtlsim_asis.json) | T1 の結果（第1ラウンドの判定を `round1` に併記） |
 | [results/routeA_scopes.json](results/routeA_scopes.json) / [results/routeB_scopes.json](results/routeB_scopes.json) | 経路 A / B の抽出結果 |
@@ -560,14 +677,15 @@ foreach ($f in Get-ChildItem tests\test_*.py) { & .venv\Scripts\python.exe $f.Fu
 | results/graph_*.json | 各図のブロック・エッジ・注記・配置統計（経路の計測値を含む） |
 | [results/round1/](results/round1/) | 第1ラウンドの記録（実行ログ、T1 のエラー原文と該当行、シム S1〜S4 の適用記録） |
 | [../../../tests/test_verilog_grammar_ext.py](../../../tests/test_verilog_grammar_ext.py) | 第2ラウンドで追加した rtl_lite_sim の回帰テスト（9 ケース） |
-| [provenance.json](provenance.json) | 入力 RTL の commit と SHA-256、変更した rtl_lite_sim 7 ファイルの SHA-256、スクリプトの SHA-256、直交化のパラメータ、ツールのバージョン |
+| [../../../tests/test_blockdiag.py](../../../tests/test_blockdiag.py) | 第4ラウンドで追加した作図機能の回帰テスト（3 ケース） |
+| [provenance.json](provenance.json) | 入力 RTL の commit と SHA-256、rtl_lite_sim 10 ファイル（第2ラウンドで変更した 7 ファイルと、第4ラウンドの structure.py / blockdiag.py / `__main__.py`）の SHA-256、スクリプトの SHA-256、直交化のパラメータ、ツールのバージョン |
 
 ## 付録: 来歴（[provenance.json](provenance.json) より）
 
 | 項目 | 値 |
 |---|---|
-| 生成日時 | 2026-12-09T19:50:03（第2ラウンドは 19:11:28、第1ラウンドは 18:25:09） |
-| ワークスペースの commit（実行時点） | `5d24702`（第3ラウンドの変更はこの上の未コミット分） |
+| 生成日時 | 2026-12-09T22:33:56（第3ラウンドは 19:50:03、第2ラウンドは 19:11:28、第1ラウンドは 18:25:09） |
+| ワークスペースの commit（実行時点） | `51bc133`（第4ラウンドの変更はこの上の未コミット分） |
 | third_party/picorv32 commit | `ef203c2b0a3fb793280f5114941416c425c5b461`（作業ツリーに変更なし） |
 | picosoc.v SHA-256 | `6b49cdeed008354633e2ad54d4ba9d880dec8907de9efeeef113696bc44df663` |
 | picorv32.v SHA-256 | `fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e` |
@@ -575,6 +693,8 @@ foreach ($f in Get-ChildItem tests\test_*.py) { & .venv\Scripts\python.exe $f.Fu
 | simpleuart.v SHA-256 | `52859894bfe1025131b44b987d09bb8bdfd04b6c2e2ef89ccc727cf09ad2caf1` |
 | rtl_lite_sim grammar.lark SHA-256 | `6ba127a20da84990fc4029fefc98fbe7ed8ed9747f88f621f35951861199d5d4`（第1ラウンド: `9112e1a1…`） |
 | rtl_lite_sim parser.py SHA-256 | `42d9b918e710c0ce106422ae433d87f1ca471f902679d2e3d87ad504bc0cf39f`（第1ラウンド: `c7708eb1…`） |
-| blockdiag.py SHA-256 | `7ad2eee7a3f56940e55699b7cf132f11ef7e0319b5dc0a090b9c9b6b5e8e4f2d` |
+| blockdiag.py SHA-256 | `7d75ea83fe6e99205c8d6a01085a1589a42de5ec79942419b452eff2fff5d13a`（src/rtlsim/blockdiag.py。第3ラウンドの試行フォルダー版: `7ad2eee7…`） |
+| structure.py SHA-256 | `f126c8778597f29ebd02b8f3b32fd9b9ccd40bb7d3cf0a0947c7f9164170856b`（src/rtlsim/structure.py） |
+| `__main__.py` SHA-256 | `1e8ce672fce4c2d4742fdc71fe1745cfebe832bb4559dd96a3dd270ccb7fa494` |
 | 直交化のパラメータ | `ORTHO_TRIALS`=64、`ORTHO_SEED`=20261209、`ORTHO_LAYER_GAP`=140、`ORTHO_NODE_GAP`=30、`ORTHO_PITCH`=16、`ORTHO_PAD`=12、`ORTHO_CH_MARGIN`=34、`ORTHO_TRACK_GAP`=12、`ORTHO_LINE_GAP`=14 |
 | ツール | Python 3.14.6、lark 1.3.1、pyslang 12.2.0 |

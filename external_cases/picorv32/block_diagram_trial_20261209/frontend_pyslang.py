@@ -1,7 +1,7 @@
 """経路B: pyslang（slang の Python バインディング）による構造抽出。rtl_lite_sim は使わない。
 
-frontend_rtlsim.py（経路A）と同じ JSON 形式で、スコープごとの「文（読み書き集合）」と
-「インスタンス接続」を出力する。pyslang を入れた別 venv の python で実行する想定:
+経路A（rtl_lite_sim 本体の rtlsim.structure。第3ラウンドまでは本フォルダの frontend_rtlsim.py）と同じ JSON 形式で、
+スコープごとの「文（読み書き集合）」と「インスタンス接続」を出力する。pyslang を入れた別 venv の python で実行する想定:
 
     <pyslang-venv>/Scripts/python.exe frontend_pyslang.py --root <repo> --out results/routeB.json
 """
