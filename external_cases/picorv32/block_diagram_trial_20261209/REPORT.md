@@ -5,6 +5,8 @@
 >
 > 対象: **PicoSoC（主）**／PicoRV32 コア（副）　形式: Markdown＋SVG
 >
+> 概要版（試行内容と結果だけをまとめたもの）は [SUMMARY.md](SUMMARY.md)。本資料は工程ごとの詳細な記録。
+>
 > 経緯: 第1ラウンド（17:21〜18:25）で作図の可否を検討し、§1〜§7 にまとめた。第2ラウンド（18:41〜19:11）で
 > §7 の改善提案を rtl_lite_sim 本体に実装した（§8）。第3ラウンド（19:18〜19:50）で、図の線を水平・垂直の線分と
 > 90° の曲がりだけで描くように、ブロックの配置をやり直す後処理を加えた（§9）。第4ラウンド（22:05〜22:40）で、
@@ -659,6 +661,7 @@ foreach ($f in Get-ChildItem tests\test_*.py) { & .venv\Scripts\python.exe $f.Fu
 | ファイル | 内容 |
 |---|---|
 | [REPORT.md](REPORT.md) | 本資料 |
+| [SUMMARY.md](SUMMARY.md) | 概要版（試行内容と結果だけ） |
 | [run_trial.py](run_trial.py) | 全工程の実行（T0〜T8）、作図設定（手作業の注記）、突き合わせ、表の生成、来歴の記録 |
 | [../../../src/rtlsim/structure.py](../../../src/rtlsim/structure.py) | 経路 A（rtl_lite_sim 本体）: 無修正の RTL を本体の前処理・文法で解析し、`Module.specialize` でパラメータを反映して構造を抽出。第3ラウンドまでは試行フォルダーの frontend_rtlsim.py（第1ラウンドのシム S1〜S4 は第2ラウンドで削除） |
 | [frontend_pyslang.py](frontend_pyslang.py) | 経路 B: pyslang でのエラボレーションと構造抽出（pyslang 入りの Python で単独実行） |
