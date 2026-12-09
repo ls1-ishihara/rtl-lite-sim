@@ -18,6 +18,9 @@ dist/
 *.obj
 *.raw
 
+# docs/ の PDF は同名の .md から生成できるため管理しない（正本は .md）
+docs/*.pdf
+
 # 外部ケース: 実行ログ・波形ダンプ等の生成物は除外し、
 # スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果(JSON)を管理する
 external_cases/**/*.txt
