@@ -25,7 +25,8 @@ from rtlsim.parser import parse_source
 from wavedrom_support import ASSETS, chart_html, finish_document, rows_chart, validate_spec
 
 OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[3]
+PROJECT = OUT.parents[2]
+ROOT = PROJECT.parent
 RTL = ROOT / "third_party" / "picorv32" / "picorv32.v"
 SIGNALS = [
     "resetn", "cpu_state", "reg_pc", "reg_next_pc", "mem_state",
@@ -62,7 +63,7 @@ def stamp(stage: str, **details: object) -> None:
 def command(label: str, args: list[str], expected_exit: int = 0) -> str:
     result = subprocess.run(
         args, cwd=ROOT, capture_output=True, encoding="utf-8",
-        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        env=dict(os.environ, PYTHONPATH=str(PROJECT / "src"), PYTHONIOENCODING="utf-8"),
         timeout=120, check=False,
     )
     (OUT / f"{label}.log").write_text(scrub(result.stdout + result.stderr), encoding="utf-8")
@@ -243,7 +244,7 @@ def simulate(source: str, stimulus: dict, wait_cycles: int) -> dict:
 
 
 def validate_exports() -> list[dict]:
-    sys.path.insert(0, str(ROOT / "rtl_lite_sim"))
+    sys.path.insert(0, str(ROOT))
     from waveform_viewer.parser.vcd_parser import VCDParser
 
     checks: list[dict] = []
@@ -577,7 +578,7 @@ def main() -> int:
     commit = command("rtl_commit", ["git", "-C", str(RTL.parent), "rev-parse", "HEAD"]).strip()
     dirty = command("rtl_status", ["git", "-C", str(RTL.parent), "status", "--short"]).strip()
     tools = {name: shutil.which(name) for name in ("iverilog", "vvp", "verilator", "yosys")}
-    simulator_sources = ROOT / "rtl_lite_sim" / "src" / "rtlsim"
+    simulator_sources = PROJECT / "src" / "rtlsim"
     save_json("provenance.json", {
         "rtl_commit": commit, "rtl_dirty": dirty,
         "rtl_sha256": hashlib.sha256(RTL.read_bytes()).hexdigest(),
@@ -642,7 +643,7 @@ def main() -> int:
         ])
     for test in ("test_classify", "test_classify_c4_c5", "test_phase6_runner",
                  "test_phase8_waveform_export"):
-        command(test, [sys.executable, str(ROOT / "rtl_lite_sim" / "tests" / f"{test}.py")])
+        command(test, [sys.executable, str(PROJECT / "tests" / f"{test}.py")])
     summary = {"baseline_passed": baseline.passed, "cases": results,
                "passed": baseline.passed and all(result["passed"] for result in results)
                and all(check["passed"] for check in export_checks)}

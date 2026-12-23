@@ -11,9 +11,9 @@ import os
 import subprocess
 import sys
 
-from common import HERE, REPO, RESULTS, RTL_NAMES, STUB_IO_BUF, WORK, rel, rtl_paths, write_json
+from common import HERE, REPO, RESULTS, RTL_NAMES, SRC, STUB_IO_BUF, WORK, rel, rtl_paths, write_json
 
-sys.path.insert(0, str(HERE / "shim"))
+sys.path[:0] = [str(HERE / "shim"), str(SRC)]
 from make_shim import BY_NAME, TRANSFORMS, apply_all, decode_source  # noqa: E402
 
 from rtlsim import Simulator  # noqa: E402

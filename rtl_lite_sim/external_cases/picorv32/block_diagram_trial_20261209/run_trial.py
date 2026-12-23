@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -22,7 +23,8 @@ from datetime import datetime
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[3]
+PROJECT = OUT.parents[2]
+ROOT = PROJECT.parent
 RESULTS = OUT / "results"
 FIGURES = OUT / "figures"
 
@@ -413,8 +415,11 @@ def main() -> None:
             files, top, params = cli_inputs[scope_name]
             args = ["diagram", *files, "--top", top, *(f"--param={k}={v}" for k, v in params.items()),
                     "--config", config.relative_to(ROOT).as_posix()]
-            done = subprocess.run([sys.executable, "-m", "rtlsim", *args, "--out", str(Path(tmp) / f"{name}.svg")],
-                                  cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+            done = subprocess.run(
+                [sys.executable, "-m", "rtlsim", *args, "--out", str(Path(tmp) / f"{name}.svg")],
+                cwd=ROOT, capture_output=True, encoding="utf-8",
+                env=dict(os.environ, PYTHONPATH=str(PROJECT / "src"), PYTHONIOENCODING="utf-8"),
+            )
             produced = Path(tmp) / f"{name}.svg"
             reproduced[name] = {
                 "command": " ".join(["python -m rtlsim", *args, "--out", f"{name}.svg"]),
@@ -430,7 +435,7 @@ def main() -> None:
 
     dump("trial_log.json", TIMELINE)
     scripts = ["run_trial.py", "frontend_pyslang.py"]
-    rtlsim_src = ROOT / "rtl_lite_sim" / "src" / "rtlsim"
+    rtlsim_src = PROJECT / "src" / "rtlsim"
     provenance = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "rtl_commit": git("-C", str(ROOT / "third_party" / "picorv32"), "rev-parse", "HEAD"),

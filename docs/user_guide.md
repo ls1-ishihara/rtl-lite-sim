@@ -242,7 +242,7 @@ bends: total=2 max=2  straight_edges=13  crossings=1  overlaps=0  through_blocks
 diagram written to picorv32_sections.svg
 ```
 
-全キーを使った設定の例は、[ブロック図作図の試行記録](../external_cases/picorv32/block_diagram_trial_20261209/REPORT.md)の`results/cli/*.json`にあります。
+全キーを使った設定の例は、[ブロック図作図の試行記録](../rtl_lite_sim/external_cases/picorv32/block_diagram_trial_20261209/REPORT.md) の `results/cli/*.json` にあります。
 
 注意:
 
@@ -256,9 +256,9 @@ PicoRV32を取得済みの場合、簡易メモリ応答シナリオを実行で
 ```powershell
 .venv\Scripts\python.exe -m rtlsim run `
     ..\third_party\picorv32\picorv32.v `
-    external_cases\picorv32\picorv32_ez_memory.json `
-    --vcd external_cases\picorv32\picorv32_ez_memory.vcd `
-    --ascii external_cases\picorv32\picorv32_ez_memory.txt
+    rtl_lite_sim\external_cases\picorv32\picorv32_ez_memory.json `
+    --vcd rtl_lite_sim\external_cases\picorv32\picorv32_ez_memory.vcd `
+    --ascii rtl_lite_sim\external_cases\picorv32\picorv32_ez_memory.txt
 ```
 
 ## 11. 結果の見方

@@ -225,7 +225,7 @@ rtl_lite_sim や対象の RTL ではなく、試行のために書いたスク�
        --wavejson-signals "e_rxdv,rxd,state,cnt,update,data_o" --wavejson-start 52 --wavejson-end 60 --wavejson-hscale 3
    ```
 
-過去の PicoRV32 の結果と比較する場合は、`..\third_party\picorv32` に外部 RTL を用意し、元のワークスペースのテストと試行データを使う。詳細は [regress_rtlsim.py](regress_rtlsim.py) に記載した。Ethernet UDP の再現には不要である。
+過去の PicoRV32 の結果と比較する場合は、`..\third_party\picorv32` に外部 RTL を用意する。回帰スクリプトは、単体版にあるテストと [PicoRV32 の試行データ](../../picorv32/) を使う。詳細は [regress_rtlsim.py](regress_rtlsim.py) に記載した。Ethernet UDP の再現には不要である。
 
 R1 の結果（[results/round1/](results/round1/)）は、移動前のワークスペースにあった改修前の本体（`080abfb`）で作った。改修後の本体で `run_round1.py` や `--round 1` を実行すると、H9 などが解消された結果になり、R1 の結果とは一致しない。保存済みの結果と作業記録のパスは当時の配置を示す。
 

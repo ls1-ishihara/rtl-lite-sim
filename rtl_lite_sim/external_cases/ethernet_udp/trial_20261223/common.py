@@ -3,16 +3,13 @@ from __future__ import annotations
 
 import json
 import os
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 THIRD_PARTY = REPO.parent / "third_party"
-PICO_CASE = Path(os.environ.get("PICO_CASE_DIR", REPO.parent / "external_cases" / "picorv32")).resolve()
+PICO_CASE = Path(os.environ.get("PICO_CASE_DIR", REPO / "external_cases" / "picorv32")).resolve()
 SRC = REPO / "src"
-if str(SRC) not in sys.path:
-    sys.path.insert(0, str(SRC))
 
 # 外部 RTL は rtl_lite_sim と同じ階層の third_party/ に置く。
 RTL_DIR = Path(os.environ.get("ETH_RTL_DIR", THIRD_PARTY / "Ethernet-design-verilog")).resolve()

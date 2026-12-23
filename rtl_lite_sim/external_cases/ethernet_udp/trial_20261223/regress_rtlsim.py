@@ -1,11 +1,10 @@
 """rtl_lite_sim 本体の改修（R2）が PicoRV32 の既存成果を壊していないかを確かめる回帰スクリプト。
 
-元のワークスペースで使ったテストと図を基準にする。読み込んだテストの入力先をそろえ、ブロック図 3 枚も
-保存済みの SVG とバイト単位で比べる。試行の基準は既定では親の external_cases/picorv32 を使う。
-別の場所に置いた場合は PICO_CASE_DIR と --tests で指定する。
+単体版のテストと試行データを基準にする。読み込んだテストの入力先をそろえ、ブロック図 3 枚を
+保存済みの SVG とバイト単位で比べる。別の版を使う場合は --src、--tests、PICO_CASE_DIR で指定する。
 
 使い方（試行フォルダから）:
-    ..\\..\\..\\.venv\\Scripts\\python.exe regress_rtlsim.py --label r2
+    ..\\..\\..\\.venv\\Scripts\\python.exe regress_rtlsim.py --label current
     ..\\..\\..\\.venv\\Scripts\\python.exe regress_rtlsim.py --label head --src work\\head\\src --tests work\\head\\tests
 （work\\head は元のリポジトリの `git archive 080abfb src tests` を展開したもの）
 """
@@ -96,7 +95,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--label", required=True, help="結果ファイル名に付ける名前（例: r2, head）")
     parser.add_argument("--src", default=str(REPO / "src"), help="使う rtlsim の src フォルダ")
-    parser.add_argument("--tests", default=str(REPO.parent / "tests"), help="元のワークスペースのテストフォルダ")
+    parser.add_argument("--tests", default=str(REPO / "tests"), help="使うテストのフォルダ")
     args = parser.parse_args()
     src = Path(args.src).resolve()
     tests_dir = Path(args.tests).resolve()

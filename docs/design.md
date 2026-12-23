@@ -183,8 +183,8 @@ PicoRV32内の実モジュールを小さな到達点として順に通す。最
 - 2値モデルでのメモリ範囲外アクセス: 範囲外読み出しは0、範囲外書き込みは無視する。
   PicoRV32の`picorv32_regs`では`~raddr[4:0]`によりx0相当アクセスが`regs[31]`になりうるが、
   実配列は`regs[0:30]`なので、この扱いが必要になる。
-- 成果物: `external_cases/picorv32/picorv32_regs_only.v` と
-  `external_cases/picorv32/picorv32_regs_basic.json` を追加し、`rtlsim run`でPASSED、VCD/ASCII波形出力も確認済み。
+- 成果物: [`picorv32_regs_only.v`](../rtl_lite_sim/external_cases/picorv32/picorv32_regs_only.v) と
+  [`picorv32_regs_basic.json`](../rtl_lite_sim/external_cases/picorv32/picorv32_regs_basic.json) を追加し、`rtlsim run`でPASSED、VCD/ASCII波形出力も確認済み。
 - 追加で対応した構文/機能: `localparam`/`parameter`式の順序付き定数畳み込み、配列範囲式
   （例: `reg [31:0] cpuregs [0:regfile_size-1];`）、`integer`宣言、`initial`/`task`ブロックの構文上の無視、
   `for`/blocking代入の構文受理（実行意味は未実装）。
@@ -220,7 +220,7 @@ PicoRV32内の実モジュールを小さな到達点として順に通す。最
 
 ### PicoRV32フルコア対応に必要な残アイテム（優先順）
 1. PicoRV32公式`testbench_ez.v`相当のメモリ応答シナリオで、命令フェッチ/ロード/ストア波形を確認（完了）。
-  `external_cases/picorv32/picorv32_ez_memory.json`で80サイクル実行し、30メモリトランザクション/5ストアを確認。
+  [`picorv32_ez_memory.json`](../rtl_lite_sim/external_cases/picorv32/picorv32_ez_memory.json) で80サイクル実行し、30メモリトランザクション/5ストアを確認。
 2. Icarus/Verilatorが利用可能になった時点でゴールデン比較を行う
 3. 符号付き演算、幅推論などSystemVerilog式意味論のさらなる拡張
 4. 大規模RTL向けの診断改善（未対応構文位置、対応候補、縮退実行時の警告出力）

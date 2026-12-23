@@ -148,42 +148,42 @@ RTLから第一階層ブロック図をSVGで作図できます。Graphviz等の
 PicoRV32フルコアは、既定構成の小プログラムについて実行・VCD取得・ロード/加算/ストアの
 期待値照合まで確認済みです。標準Verilogシミュレータとの等価性や全構成の対応は未検証です。
 分類からテストベンチ生成、待ち時間あり/なしの実行、内部信号のタイミングチャート作成までの
-[試行記録（2026-11-19、図を内包したHTML）](external_cases/picorv32/flow_trial_20261119/REPORT.html)には、
+[試行記録（2026-11-19、図を内包したHTML）](rtl_lite_sim/external_cases/picorv32/flow_trial_20261119/REPORT.html)には、
 既存雛形の停止原因、イベント抽出の観測位相の問題、再現手順と改善案をまとめています。
 待ちなしの1波形を命令・信号・サイクルごとに追う
-[内部挙動の詳細解説](external_cases/picorv32/flow_trial_20261119/WAVEFORM_DETAIL_WAIT0.html)も参照できます。
+[内部挙動の詳細解説](rtl_lite_sim/external_cases/picorv32/flow_trial_20261119/WAVEFORM_DETAIL_WAIT0.html)も参照できます。
 短時間でCPU全体の動きを把握するには、PC・状態・通常メモリIFに絞った
-[CPU TOP信号から読む動作概略](external_cases/picorv32/flow_trial_20261119/CPU_TOP_OVERVIEW_WAIT0.html)を参照してください。
+[CPU TOP信号から読む動作概略](rtl_lite_sim/external_cases/picorv32/flow_trial_20261119/CPU_TOP_OVERVIEW_WAIT0.html)を参照してください。
 上記3資料の全11図はWaveJSONを内包し、同梱の公式WaveDrom 3.8.0で描画します。
 HTML単体でオフライン閲覧できます（JavaScript有効が必要）。
-[ローカルWaveDrom viewer](external_cases/picorv32/flow_trial_20261119/WAVEDROM_VIEWER.html)では、
+[ローカルWaveDrom viewer](rtl_lite_sim/external_cases/picorv32/flow_trial_20261119/WAVEDROM_VIEWER.html)では、
 図の選択、標準JSONの編集・読込み、再描画、SVG保存が可能です。
-元JSONは各図の展開欄および[wavejson/](external_cases/picorv32/flow_trial_20261119/wavejson/)から参照できます。
+元JSONは各図の展開欄および[wavejson/](rtl_lite_sim/external_cases/picorv32/flow_trial_20261119/wavejson/)から参照できます。
 PRE/POST観測位相と受理イベントを分離して保持します。カウンター図のみ等時間間隔ではなくstoreイベント順です。
 再生成は同フォルダーの`run_trial.py`、`explain_wait0.py`、`overview_wait0.py`をこの順で実行します。
 RTLからPicoSoC第一階層・PicoRV32コア内部のブロック図（SVG）を自動生成できるかを検討した
-[ブロック図作図の試行記録（2026-12-09）](external_cases/picorv32/block_diagram_trial_20261209/REPORT.md)もあります（[概要版](external_cases/picorv32/block_diagram_trial_20261209/SUMMARY.md)）。
+[ブロック図作図の試行記録（2026-12-09）](rtl_lite_sim/external_cases/picorv32/block_diagram_trial_20261209/REPORT.md)もあります（[概要版](rtl_lite_sim/external_cases/picorv32/block_diagram_trial_20261209/SUMMARY.md)）。
 rtl_lite_simとpyslangの2経路で構造を抽出し、両者の一致を確認しています。第1ラウンドでは前処理シムで文法の不足を補い、第2ラウンドでrtl_lite_simの文法を改善してシムを不要にしました。
 第3ラウンドでは配置を見直す後処理を加え、エッジを水平・垂直の線分と90°の曲がり（1本あたり0回か2回）だけで描くようにしました。
 第4ラウンドで作図器と構造抽出を本体（`rtlsim diagram`）へ取り込み、本体のCLIで試行の3図をバイト単位で同一に再現できることを確認しています。
 PicoRV32内の実モジュール`picorv32_regs`を抽出したケースも実行・波形取得まで確認済みです。
 
 ```powershell
-.venv\Scripts\python.exe -m rtlsim run external_cases\picorv32\picorv32_regs_only.v `
-  external_cases\picorv32\picorv32_regs_basic.json `
-  --vcd external_cases\picorv32\picorv32_regs_basic.vcd `
-  --ascii external_cases\picorv32\picorv32_regs_basic.txt
+.venv\Scripts\python.exe -m rtlsim run rtl_lite_sim\external_cases\picorv32\picorv32_regs_only.v `
+  rtl_lite_sim\external_cases\picorv32\picorv32_regs_basic.json `
+  --vcd rtl_lite_sim\external_cases\picorv32\picorv32_regs_basic.vcd `
+  --ascii rtl_lite_sim\external_cases\picorv32\picorv32_regs_basic.txt
 ```
 
-フルコア対応状況は [external_cases/picorv32/compatibility_report.json](external_cases/picorv32/compatibility_report.json) を参照。
+フルコアの対応状況は [compatibility_report.json](rtl_lite_sim/external_cases/picorv32/compatibility_report.json) を参照してください。
 
 公式`testbench_ez.v`相当の簡易メモリ応答シナリオ（6命令メモリ、80サイクル）:
 
 ```powershell
 .venv\Scripts\python.exe -m rtlsim run ..\third_party\picorv32\picorv32.v `
-  external_cases\picorv32\picorv32_ez_memory.json `
-  --vcd external_cases\picorv32\picorv32_ez_memory.vcd `
-  --ascii external_cases\picorv32\picorv32_ez_memory.txt
+  rtl_lite_sim\external_cases\picorv32\picorv32_ez_memory.json `
+  --vcd rtl_lite_sim\external_cases\picorv32\picorv32_ez_memory.vcd `
+  --ascii rtl_lite_sim\external_cases\picorv32\picorv32_ez_memory.txt
 ```
 
 ## 外部RTLケース: Ethernet UDP
@@ -263,8 +263,8 @@ print(classification.evidence)
 
 ## リポジトリ構成と外部RTL
 
-- 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
-- 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`（同名の `.md` が正本。PDFが必要な場合は `.md` から生成する）, 外部ケースの生成ログ・波形ダンプ。再生成は `external_cases/picorv32/flow_trial_20261119/run_trial.py` で可能です。
+- 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`。外部ケースは [単体版の `external_cases`](rtl_lite_sim/external_cases/) で管理します。
+- 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`（同名の `.md` が正本。PDFが必要な場合は `.md` から生成する）, 外部ケースの生成ログ・波形ダンプ。
 - PicoRV32 など外部RTLは同梱しません。PicoRV32関連のテストと試行スクリプトは、このリポジトリの親ディレクトリに `third_party/picorv32` を置いたときだけ実行されます（無い場合、テストはスキップ扱いで通過します）。
 - Ethernet UDP の試行は [単体版の rtl_lite_sim](rtl_lite_sim/README.md) にあります。外部 RTL の配置と実行方法は [Ethernet UDP の試行報告](rtl_lite_sim/external_cases/ethernet_udp/trial_20261223/REPORT.md) を参照してください。
 
