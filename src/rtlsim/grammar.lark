@@ -1,0 +1,197 @@
+// rtl_lite_sim PicoRV32段階対応文法: 組み合わせ+順序回路+階層+Verilog互換構文の一部
+start: module+
+
+module: "module" NAME [parameter_header] "(" [port_list] ")" ";" item* "endmodule"
+
+parameter_header: "#" "(" [header_param_list] ")"
+header_param_list: header_param ("," header_param)*
+header_param: "parameter" ["integer"] [range] NAME "=" expr
+
+port_list: port_entry ("," port_entry)*
+?port_entry: port
+           | NAME -> bare_port
+port: direction [net_kind] [range] NAME
+direction: INPUT -> input_dir
+         | OUTPUT -> output_dir
+         | INOUT -> inout_dir
+
+net_kind: WIRE | REG | LOGIC
+
+range: "[" expr ":" expr "]"
+
+?item: net_decl
+        | net_assign_decl
+     | assign_stmt
+     | always_ff_block
+        | always_comb_block
+     | parameter_decl
+        | integer_decl
+        | initial_block
+        | task_block
+        | generate_block
+     | instance_stmt
+
+net_decl: net_kind [range] decl_name_list ";"
+net_assign_decl: net_kind [range] NAME "=" expr ";"
+decl_name_list: decl_name ("," decl_name)*
+?decl_name: NAME -> scalar_decl_name
+                | NAME range -> memory_decl_name
+name_list: NAME ("," NAME)*
+
+assign_stmt: "assign" NAME "=" expr ";"
+
+parameter_decl: ("parameter" | "localparam") ["integer"] [range] NAME "=" expr ";"
+integer_decl: INTEGER name_list ";"
+initial_block: INITIAL stmt_block
+task_block: TASK NAME ";" stmt_block ENDTASK
+generate_block: GENERATE generate_if_branch generate_elseif_branch* [generate_else_branch] ENDGENERATE
+generate_if_branch: "if" "(" expr ")" "begin" item* "end"
+generate_elseif_branch: "else" "if" "(" expr ")" "begin" item* "end"
+generate_else_branch: "else" "begin" item* "end"
+
+instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" [conn_list] ")" ";"
+
+param_override_list: param_override ("," param_override)*
+param_override: "." NAME "(" expr ")"
+
+conn_list: conn ("," conn)*
+conn: "." NAME "(" conn_value ")"
+?conn_value: NAME -> conn_name
+           | INT -> conn_const
+
+always_ff_block: ("always_ff" | "always") "@" "(" edge NAME ")" stmt_block
+always_comb_block: ("always_comb" | "always" "@" "*") stmt_block
+edge: "posedge" -> posedge
+    | "negedge" -> negedge
+
+stmt_block: "begin" stmt* "end"
+          | stmt
+
+?stmt: nonblocking_assign
+        | blocking_assign
+        | for_stmt
+     | if_stmt
+        | case_stmt
+
+?lvalue: simple_lvalue
+        | "{" lvalue ("," lvalue)* "}" -> concat_lvalue
+simple_lvalue: NAME lvalue_index*
+lvalue_index: "[" expr "]" -> lvalue_bit_index
+            | "[" expr ":" expr "]" -> lvalue_part_index
+            | "[" expr OP_IPART_PLUS expr "]" -> lvalue_indexed_part_plus
+            | "[" expr OP_IPART_MINUS expr "]" -> lvalue_indexed_part_minus
+
+nonblocking_assign: lvalue "<=" expr ";"
+blocking_assign: lvalue "=" expr ";"
+blocking_assign_no_semicolon: lvalue "=" expr
+
+for_stmt: FOR "(" blocking_assign_no_semicolon ";" expr ";" blocking_assign_no_semicolon ")" stmt_block
+
+if_stmt: "if" "(" expr ")" stmt_block ["else" stmt_block]
+
+case_stmt: "case" "(" expr ")" case_item+ "endcase"
+case_item: case_labels ":" stmt_block
+case_labels: expr ("," expr)*
+           | "default"
+
+?expr: ternary
+
+?ternary: logic_or ("?" expr ":" ternary)?
+
+?logic_or: logic_and (OP_OR logic_and)*
+?logic_and: bit_or (OP_AND bit_or)*
+?bit_or: bit_xor (OP_BOR bit_xor)*
+?bit_xor: bit_and (OP_BXOR bit_and)*
+?bit_and: equality (OP_BAND equality)*
+?equality: relational ((OP_EQ | OP_NEQ) relational)*
+?relational: shift ((OP_LT | OP_LE | OP_GT | OP_GE) shift)*
+?shift: additive ((OP_SHL | OP_ASHR | OP_SHR) additive)*
+?additive: multiplicative ((OP_PLUS | OP_MINUS) multiplicative)*
+?multiplicative: unary ((OP_MUL | OP_DIV | OP_MOD) unary)*
+
+?unary: OP_BNOT unary -> bit_not
+      | OP_LNOT unary -> logic_not
+        | OP_BOR unary -> reduce_or
+        | OP_BAND unary -> reduce_and
+        | OP_BXOR unary -> reduce_xor
+      | OP_MINUS unary -> negate
+      | postfix
+
+?postfix: primary
+        | postfix "[" expr "]" -> bit_select
+        | postfix "[" expr ":" expr "]" -> part_select
+        | postfix "[" expr OP_IPART_PLUS expr "]" -> indexed_part_select_plus
+        | postfix "[" expr OP_IPART_MINUS expr "]" -> indexed_part_select_minus
+
+?primary: NUMBER -> number
+        | STRING -> string_literal
+        | NAME -> signal_ref
+        | SIGNED "(" expr ")" -> signed_cast
+        | UNSIGNED "(" expr ")" -> unsigned_cast
+        | "(" expr ")"
+        | concat
+        | replication
+
+concat: "{" expr ("," expr)* "}"
+replication: "{" expr "{" expr ("," expr)* "}" "}"
+
+OP_OR: "||"
+OP_AND: "&&"
+OP_BOR: "|"
+OP_BXOR: "^"
+OP_BAND: "&"
+OP_EQ: "=="
+OP_NEQ: "!="
+OP_LE: "<="
+OP_GE: ">="
+OP_LT: "<"
+OP_GT: ">"
+OP_SHL: "<<"
+OP_ASHR: ">>>"
+OP_SHR: ">>"
+OP_PLUS: "+"
+OP_IPART_PLUS: "+:"
+OP_MINUS: "-"
+OP_IPART_MINUS: "-:"
+OP_MUL: "*"
+OP_DIV: "/"
+OP_MOD: "%"
+OP_BNOT: "~"
+OP_LNOT: "!"
+
+SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
+UNSIZED_BASED_NUM: /'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
+DEC_NUM: /[0-9]+/
+NUMBER: SIZED_NUM | UNSIZED_BASED_NUM | DEC_NUM
+STRING: /"([^"\\]|\\.)*"/
+
+NAME: /(?!(input|output|inout|wire|reg|logic|integer|initial|for|task|endtask|generate|endgenerate)\b)[A-Za-z_][A-Za-z0-9_]*/
+INT: /[0-9]+/
+
+INPUT.10: /input\b/
+OUTPUT.10: /output\b/
+INOUT.10: /inout\b/
+WIRE.10: /wire\b/
+REG.10: /reg\b/
+LOGIC.10: /logic\b/
+INTEGER.10: /integer\b/
+INITIAL.10: /initial\b/
+FOR.10: /for\b/
+TASK.10: /task\b/
+ENDTASK.10: /endtask\b/
+GENERATE.10: /generate\b/
+ENDGENERATE.10: /endgenerate\b/
+SIGNED.10: "$signed"
+UNSIGNED.10: "$unsigned"
+
+COMMENT_LINE: /\/\/[^\n]*/
+COMMENT_BLOCK: /\/\*(.|\n)*?\*\//
+PREPROC_LINE: /`[^\n]*/
+ATTRIBUTE: /\(\*(.|\n)*?\*\)/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT_LINE
+%ignore COMMENT_BLOCK
+%ignore PREPROC_LINE
+%ignore ATTRIBUTE
