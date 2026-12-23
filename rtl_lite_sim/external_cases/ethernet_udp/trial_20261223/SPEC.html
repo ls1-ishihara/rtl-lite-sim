@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethernet UDP 送受信 RTL 仕様（解析版）</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm 13mm; }
+  body {
+    margin: 0;
+    color: #172534;
+    font: 11pt/1.48 "Yu Gothic", Meiryo, sans-serif;
+  }
+  main { max-width: 184mm; margin: auto; padding: 12mm 13mm; }
+  h1 { font-size: 19pt; margin: 0 0 .1em; }
+  h2 {
+    border-bottom: 1px solid #9aabba;
+    font-size: 12pt;
+    margin: .85em 0 .35em;
+  }
+  p, figure { margin: .35em 0; }
+  .source, figcaption, footer { font-size: 9.5pt; }
+  .source { color: #3a5268; }
+  code { font: .96em Consolas, monospace; }
+  svg { display: block; width: 100%; height: auto; }
+  .frame {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: .45em 0;
+    padding: 0;
+    border: 1px solid #9aabba;
+    list-style: none;
+    text-align: center;
+    background: #edf3fa;
+    font-size: 9.5pt;
+  }
+  .frame li { padding: .3em .1em; }
+  .frame li + li { border-left: 1px solid #9aabba; }
+  ul { margin: .35em 0; padding-left: 1.4em; }
+  li + li { margin-top: .16em; }
+  .frame li + li { margin-top: 0; }
+  a { color: #174e7a; }
+  footer { margin-top: .85em; }
+  @media screen and (max-width: 640px) {
+    main { padding: 1rem; }
+    .frame { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media print {
+    main { padding: 0; }
+    figure, .frame { break-inside: avoid; }
+    body { print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ethernet UDP 送受信 RTL 仕様（解析版）</h1>
+    <p class="source">対象: maxs-well/Ethernet-design-verilog v1.2（<code>add9465</code>）／ rtl_lite_sim の最終試行 R3</p>
+    <p>8 ビットの PHY 側データ経路で IPv4/UDP フレームを送受信する。シミュレーションでデータの受け渡しを確認したが、送信 FCS と受信判定に不具合があり、規格適合は確認していない。</p>
+  </header>
+
+  <section>
+    <h2>1. ブロック構成</h2>
+    <figure>
+      <svg viewBox="0 0 700 156" role="img" aria-labelledby="block-title block-description">
+        <title id="block-title">ethernet の主データ経路</title>
+        <desc id="block-description">udp_send は io_buf を通じて PHY へデータを送る。io_buf の出力を crc が取り込み、計算した値を udp_send に戻す。udp_receive は PHY からデータを受けて上位へ渡す。</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L8 4 0 8z" fill="#35516a"/>
+          </marker>
+        </defs>
+        <rect x="119" y="3" width="467" height="150" rx="6" fill="#f3f6fa" stroke="#9aabba"/>
+        <g fill="#e1edf9" stroke="#567491">
+          <rect x="160" y="31" width="116" height="30" rx="4"/>
+          <rect x="338" y="31" width="95" height="30" rx="4"/>
+          <rect x="335" y="76" width="100" height="28" rx="4"/>
+          <rect x="321" y="114" width="130" height="30" rx="4"/>
+          <rect x="642" y="31" width="55" height="113" rx="4"/>
+        </g>
+        <g fill="none" stroke="#35516a" stroke-width="1.5" marker-end="url(#arrow)">
+          <path d="M82 46H160"/>
+          <path d="M276 46H338"/>
+          <path d="M433 46H642"/>
+          <path d="M512 46V90H435"/>
+          <path d="M335 90H218V61"/>
+          <path d="M642 129H451"/>
+          <path d="M321 129H82"/>
+        </g>
+        <g fill="#172534">
+          <text x="8" y="40" font-size="13">送信データ</text>
+          <text x="8" y="125" font-size="13">受信データ</text>
+          <g font-family="Consolas, monospace" text-anchor="middle">
+            <g font-size="14" font-weight="bold">
+              <text x="164" y="21">ethernet</text>
+              <text x="218" y="51">udp_send</text>
+              <text x="385" y="51">io_buf</text>
+              <text x="385" y="95">crc</text>
+              <text x="386" y="134">udp_receive</text>
+              <text x="670" y="92">PHY</text>
+            </g>
+            <g font-size="12">
+              <text x="42" y="56">data_tx</text>
+              <text x="307" y="40">txd_r</text>
+              <text x="515" y="39">e_txd</text>
+              <text x="278" y="84">crc</text>
+              <text x="202" y="123">data_rx / update_rx</text>
+              <text x="550" y="123">e_rxd / e_rxdv</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <figcaption><code>e_rxc</code> を送受信に使い、<code>e_gtxc</code> にも出力する。<code>rst_n</code> は負論理である。デモ用の <code>ethernet_top</code> は固定データを連続送信し、受信結果は使わない。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. フレーム形式と信号</h2>
+    <ol class="frame" aria-label="送信フレームのバイト順">
+      <li>プリアンブル＋SFD<br><strong>8 B</strong></li>
+      <li>MAC ヘッダ<br><strong>14 B</strong></li>
+      <li>IPv4 ヘッダ<br><strong>20 B</strong></li>
+      <li>UDP ヘッダ<br><strong>8 B</strong></li>
+      <li>データ<br><strong>N B</strong></li>
+      <li>FCS<br><strong>4 B</strong></li>
+    </ol>
+    <p><strong>送信:</strong> <code>cvt_tx</code> で開始する。上位は <code>dv_tx</code> に応じて <code>data_tx</code> を 1 バイトずつ供給する。PHY 側は <code>e_txen</code> と <code>e_txd</code> で送信する。UDP チェックサム欄は 0 にする。</p>
+    <p><strong>受信:</strong> 宛先 MAC（ブロードキャストを含む）、宛先 IP、宛先ポート、IP プロトコルで選別する。データは <code>update_rx</code> と <code>data_rx</code> で 1 バイトずつ出す。ただし、下記の受信判定の不具合がある。</p>
+  </section>
+
+  <section>
+    <h2>3. 波形で確かめた動作</h2>
+    <ul>
+      <li>送受信を直結すると、プリアンブルと SFD を含む 70 バイトを送り、データ 16 バイトが一致した。</li>
+      <li>デモ用トップでは 1,054 バイトのフレームを 2 回送り切った。間隔は 16 サイクルで、<code>busy</code> は切れ目ごとに 1 サイクルだけ立った。</li>
+      <li><code>crc</code> 単体では 64 バイトの試験で参照モデルと一致した。送信フレーム全体の FCS は一致しなかった。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 既知の不具合と確認範囲</h2>
+    <ul>
+      <li><strong>送信:</strong> CRC 計算から最後のデータバイトが抜ける。FCS のビット割り当てと IPv4 ヘッダチェックサムの桁上がり処理にも誤りがある。</li>
+      <li><strong>受信:</strong> 宛先ポートが不一致でもデータ有効信号が 1 サイクル立つ。SFD と FCS を検査せず、受信長と IP フラグの出力にも誤りがある。</li>
+    </ul>
+    <p>試行では <code>io_buf</code> を素通しのスタブに置き換えた。実機での動作、他のシミュレータでの再現、送受信で別のクロックを使う構成は未検証である。</p>
+  </section>
+
+  <footer>
+    根拠: <a href="figures/ethernet.svg">ブロック図</a> ／
+    <a href="figures/ethernet_top.svg">トップ階層図</a> ／
+    <a href="TIMING.html">WaveDrom 波形（6 図）</a> ／
+    <a href="REPORT.md">試行報告・修正案</a> ／ <a href="WORKLOG.md">作業記録</a>
+  </footer>
+</main>
+</body>
+</html>
