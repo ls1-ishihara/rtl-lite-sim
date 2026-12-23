@@ -5,7 +5,7 @@ AIエージェントがRTL挙動を解析できるようにするための、軽
 初めて使う場合は [docs/user_guide.md](docs/user_guide.md) を参照。
 開発経緯・検証結果・申し送りは [docs/internal_development_history.md](docs/internal_development_history.md) を参照。
 RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方を選ぶ`classify`機能の開発方針は
-[docs/classify_roadmap.md](docs/classify_roadmap.md) を参照。
+[docs/classify_roadmap.md](docs/classify_roadmap.md)、実装状況は [docs/classify_status.md](docs/classify_status.md) を参照。
 
 ## 現状（フェーズ8まで完了）
 
@@ -248,6 +248,7 @@ print(classification.evidence)
 .venv\Scripts\python.exe tests\test_examples_suite.py
 .venv\Scripts\python.exe tests\test_verilog_grammar_ext.py
 .venv\Scripts\python.exe tests\test_blockdiag.py
+.venv\Scripts\python.exe -m unittest discover -s waveform_viewer\tests -t .
 ```
 
 
@@ -255,10 +256,10 @@ print(classification.evidence)
 ## リポジトリ構成と外部RTL
 
 - 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
-- 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`, 外部ケースの生成ログ・波形ダンプ。
+- 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`, `*.log`, `docs/*.pdf`, 外部ケースの生成ログ・波形ダンプ。VCD は CLI の例とテストで生成します。
 - 外部 RTL は同梱しません。このフォルダと同じ階層の `third_party` に置きます。PicoRV32 を使うテストは、対応するクローンがなければスキップします。
 - PicoRV32 と Ethernet UDP の試行データは、このフォルダの `external_cases/` にあります。
-- [Ethernet UDP の試行報告](external_cases/ethernet_udp/trial_20261223/REPORT.md) に、外部 RTL の取得と成果物の再生成手順を記載しています。Ethernet UDP の再現に PicoRV32 の試行は不要です。
+- [Ethernet UDP の試行報告](external_cases/ethernet_udp/trial_20261223/REPORT.md) に、外部 RTL の取得と成果物の再生成手順を記載しています。Ethernet UDP の再現に PicoRV32 の試行は不要です。解析結果は [1 枚の仕様書](external_cases/ethernet_udp/trial_20261223/SPEC.html) にまとめています。
 
 ```powershell
 git clone https://github.com/YosysHQ/picorv32 ..\third_party\picorv32

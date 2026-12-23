@@ -12,7 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE.parents[2]))
 
 from waveform_viewer.parser.vcd_parser import VCDParser
 from wavedrom_support import finish_document, rows_chart, slug

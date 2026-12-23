@@ -244,7 +244,7 @@ def simulate(source: str, stimulus: dict, wait_cycles: int) -> dict:
 
 
 def validate_exports() -> list[dict]:
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(PROJECT))
     from waveform_viewer.parser.vcd_parser import VCDParser
 
     checks: list[dict] = []
