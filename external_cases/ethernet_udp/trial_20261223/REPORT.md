@@ -25,7 +25,7 @@ RTL には、送信フレームの FCS が全フレームで標準の値と一�
 ## 対象と環境
 
 - 対象: `third_party/Ethernet-design-verilog`（コミット `add9465`）。`hdl/` の v1.0 は使っていない。ライセンスが GPL-2.0 なので、RTL 本体はこのリポジトリへ複製していない。出自は [provenance.json](provenance.json) に記録した。
-- rtl_lite_sim: ブランチ `rtl-lite-sim-standalone`、HEAD `080abfb` のルートの `src/rtlsim` に、この試行の改修（R2）を加えたもの。
+- rtl_lite_sim: ブランチ `rtl-lite-sim-standalone` の HEAD `080abfb` にあるルートの `src/rtlsim` を使い、この試行の改修（R2）を加えた。
 - 実行環境: Python 3.14.6、lark 1.3.1、Windows 11。iverilog、Verilator、Yosys、GTKWave、Node.js は入っていない。
 
 試行は 3 段階で進めた。
@@ -56,7 +56,13 @@ RTL を読んで推定し、テストベンチで動作を確かめた。「確�
 
 ## ブロック図
 
-`run_flow.py` で 5 モジュールの図を出力した（[figures/](figures/)）。`ethernet` の図では、4 つのインスタンス（`io_inst`、`udp_s_inst`、`crc_inst`、`udp_r_inst`）、グルー論理（`e_gtxc`、`e_mdio`、`e_reset` の `assign`）、13 本の接続が読める。`crc_inst` が `io_inst` の出力（`e_txd`）を入力に取ることも図から分かる。
+`run_flow.py` で 5 モジュールの図を出力した（[figures/](figures/)）。`ethernet` の図からは、次の 3 つが読める。
+
+- 4 つのインスタンス（`io_inst`、`udp_s_inst`、`crc_inst`、`udp_r_inst`）
+- グルー論理（`e_gtxc`、`e_mdio`、`e_reset` の `assign`）
+- 13 本の接続
+
+`crc_inst` が `io_inst` の出力（`e_txd`）を入力に取ることも図から分かる。
 
 R3 で元の RTL から作った図は、R1 で行数を保つシムから作った図とバイト単位で一致した。図中の行番号（`udp_r_inst` は `ethernet.v:184`）は元の RTL と一致する。
 
@@ -180,7 +186,7 @@ rtl_lite_sim や対象の RTL ではなく、試行のために書いたスク�
 
 ## 再現手順
 
-リポジトリルートで実行する。テストは環境変数 `PYTHONIOENCODING` を設定せずに実行する（設定すると `tests/test_phase7_cli.py` の子プロセスの出力を cp932 で読めずに失敗する）。
+リポジトリルートで実行する。テストは環境変数 `PYTHONIOENCODING` を設定せずに実行する。設定すると、`tests/test_phase7_cli.py` が子プロセスの出力を cp932 で読めずに失敗する。
 
 1. 対象をクローンする。
 
