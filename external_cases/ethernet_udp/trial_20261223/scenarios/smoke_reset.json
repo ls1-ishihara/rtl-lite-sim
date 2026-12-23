@@ -1,0 +1,10 @@
+{
+  "description": "リセットを 3 サイクル保持してから解除し、5 サイクル進めるだけの起動確認",
+  "steps": [
+    {"set": {"rst_n": 0}},
+    {"tick": 3},
+    {"set": {"rst_n": 1}},
+    {"tick": 5},
+    {"expect": {"signal": "e_txen", "value": 0, "message": "cvt_tx=0 なので送信しない"}}
+  ]
+}

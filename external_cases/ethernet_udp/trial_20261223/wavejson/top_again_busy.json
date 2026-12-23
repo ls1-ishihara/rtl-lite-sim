@@ -1,0 +1,70 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "p.................."
+    },
+    {
+      "name": "state",
+      "wave": "=.....====.......=.",
+      "data": [
+        "IDLE_CODE",
+        "T_AGAIN",
+        "MAKE_IP",
+        "IDLE",
+        "SEND_PRE",
+        "SEND_MAC"
+      ]
+    },
+    {
+      "name": "cnt",
+      "wave": "=======...=========",
+      "data": [
+        "7",
+        "8",
+        "9",
+        "a",
+        "b",
+        "c",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "busy",
+      "wave": "0.......10........."
+    },
+    {
+      "name": "e_txen",
+      "wave": "0.........1........"
+    },
+    {
+      "name": "e_txd",
+      "wave": "=.........=......==",
+      "data": [
+        "0",
+        "55",
+        "d5",
+        "30"
+      ]
+    }
+  ],
+  "head": {
+    "text": "ethernet_top: IDLE_CODE → T_AGAIN → MAKE_IP → IDLE → SEND_PRE（busy は 1 周期だけ）",
+    "tick": 1065
+  },
+  "foot": {
+    "text": "列 n = エッジ n の後の 1 周期（tick 番号）。バスは 16 進"
+  },
+  "config": {
+    "hscale": 3
+  }
+}

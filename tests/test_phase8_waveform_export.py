@@ -58,9 +58,43 @@ def test_ascii_waveform_shows_signal_rows():
     assert count_line.strip().endswith("3")
 
 
+def test_export_wavejson_uses_pre_edge_periods():
+    sim = _load_counter()
+    chart = sim.export_wavejson(title="counter")
+    lanes = {lane["name"]: lane for lane in chart["signal"]}
+    assert [lane["name"] for lane in chart["signal"]] == ["clk", "rst", "enable", "count"]
+    assert lanes["clk"]["wave"] == "p..."
+    # 周期 n はエッジ n+1 直前の値: 周期1でenable=1を設定し、countは周期2から増える
+    assert (lanes["rst"]["wave"], lanes["enable"]["wave"]) == ("10..", "01..")
+    assert lanes["count"] == {"name": "count", "wave": "=.==", "data": ["0", "1", "2"]}
+    assert chart["head"] == {"text": "counter", "tick": 0}
+
+    window = sim.export_wavejson([("cnt", "count")], start=2, end=3, labels={"count": {1: "one"}}, hscale=2)
+    assert window["signal"] == [{"name": "clk", "wave": "p."}, {"name": "cnt", "wave": "==", "data": ["one", "2"]}]
+    assert (window["head"], window["config"]) == ({"tick": 2}, {"hscale": 2})
+
+
+def test_export_wavejson_rejects_bad_requests():
+    sim = Simulator()
+    sim.load((EXAMPLE_DIR / "counter.sv").read_text(encoding="utf-8"))
+    for call, error in (
+        (lambda: sim.export_wavejson(), ValueError),
+        (lambda: (sim.tick(2), sim.export_wavejson(start=1, end=2)), ValueError),
+        (lambda: sim.export_wavejson(["no_such"]), KeyError),
+    ):
+        try:
+            call()
+        except error:
+            pass
+        else:
+            raise AssertionError(f"{error.__name__} が送出されなかった")
+
+
 if __name__ == "__main__":
     test_export_vcd_contains_header_and_changes()
     test_export_vcd_multibit_value_format()
     test_export_vcd_requires_recorded_waveform()
     test_ascii_waveform_shows_signal_rows()
+    test_export_wavejson_uses_pre_edge_periods()
+    test_export_wavejson_rejects_bad_requests()
     print("All phase8 tests passed.")

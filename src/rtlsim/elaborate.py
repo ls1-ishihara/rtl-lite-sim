@@ -197,7 +197,7 @@ def _flatten_into(
     for pname, default in module.parameters.items():
         value = param_overrides.get(pname, default)
         flat.assigns.append(Assign(target=rename(pname), expr=Number(value=value, width=None)))
-        flat.nets.append(NetDecl(names=[rename(pname)], msb=31, lsb=0))
+        flat.nets.append(NetDecl(names=[rename(pname)], msb=module.param_widths.get(pname, 32) - 1, lsb=0))
 
     if not is_top:
         for port in module.ports:
@@ -232,6 +232,9 @@ def _flatten_into(
                 clock_signal=rename(block.clock_signal) if block.clock_signal in symbols else block.clock_signal,
                 clock_edge=block.clock_edge,
                 body=_rename_stmts(block.body, rename, symbols),
+                async_resets=[
+                    (edge, rename(signal) if signal in symbols else signal) for edge, signal in block.async_resets
+                ],
             )
         )
 
@@ -241,7 +244,7 @@ def _flatten_into(
     for inst in module.instances:
         if inst.module_name not in modules:
             raise ElaborationError(f"未知のモジュールをインスタンス化しています: {inst.module_name}")
-        child_module = modules[inst.module_name].specialize(inst.param_overrides)
+        child_module = modules[inst.module_name].specialize(inst.param_overrides, inst.param_override_widths)
         child_prefix = rename(inst.instance_name)
         _flatten_into(modules, child_module, child_prefix, inst.param_overrides, flat, stack)
 

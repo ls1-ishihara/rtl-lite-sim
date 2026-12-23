@@ -13,9 +13,15 @@ RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方
   モジュール階層（インスタンス化・パラメータ）に対応
 - PicoSoC（`picosoc.v`ほか3ファイル）を無修正で読み込める程度のVerilog構文
   （`` `define``/`` `elsif``、接続式、部分assign、`casez`/`casex`、インスタンスごとのパラメータ特殊化）に対応
+- Verilog-2001 形式の RTL で多い構文に対応（Ethernet UDP の試行で追加）。
+  - `always @(posedge clk or negedge rst_n)`（`,` 区切りも可）の非同期リセット。本体先頭の `if` 条件で参照する信号をリセットとみなす。
+    リセットが有効な間は、`eval()`・`tick()`・`load()` の評価のたびにリセット側の代入を反映する（クロックは従来どおり1系統）
+  - `always @(*)`、非 ANSI ポート宣言（`module m(a, b); input a;`）、`parameter`/`localparam` の列挙、空文（`default: ;`）、マクロ外の行末 `\`
+  - パラメータを宣言幅で展開する（範囲指定があればその幅、なければ値の式の幅。上書き時は上書き値の幅）。従来は一律32ビットだった
+  - UTF-8 で読めないソース（GB2312 のコメントなど）は Latin-1 として読み込む
 - 信号値: 0/1の2値のみ（X/Z非対応）
 - 刺激シナリオ（JSON）と`Simulator` APIによるテストベンチ駆動
-- CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形）
+- CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形/WaveDrom形式のタイミングチャート）
 - `classify_rtl()`によるRTL種別の静的分類、根拠、推奨シナリオの取得（C1/C2実装済み）
 - 分類結果からのシナリオ雛形生成（C4）、波形イベント抽出（C5）
 - RTLからの第一階層ブロック図（SVG）の作図（`rtlsim diagram`。水平・垂直の線分だけの直交配線、外部ツール不要）
@@ -41,6 +47,10 @@ python -m venv .venv
 - `--out`: 波形をJSON形式で出力
 - `--vcd`: GTKWave等の波形ビューアで開けるVCD形式で出力
 - `--ascii`: 追加ツール不要のテキスト波形表を出力
+- `--wavejson`: WaveDrom で描けるタイミングチャート（WaveJSON）を出力。列 n はエッジ n の後の1周期で、
+  エッジ n+1 の直前の値を置く（エッジ n+1 で取り込まれる入力と、エッジ n で更新されたレジスタが同じ列に並ぶ）。
+  `--wavejson-signals count,st=state`（`表示名=信号名` も可。省略時はクロック以外のトップのポート）、
+  `--wavejson-start`/`--wavejson-end`（周期の範囲）、`--wavejson-hscale`（横倍率）で調整できる
 
 同梱の軽量GUIビューアで波形を開く場合:
 
@@ -176,6 +186,16 @@ PicoRV32内の実モジュール`picorv32_regs`を抽出したケースも実行
   --ascii external_cases\picorv32\picorv32_ez_memory.txt
 ```
 
+## 外部RTLケース: Ethernet UDP
+
+ギガビット Ethernet の UDP 送受信 RTL（[maxs-well/Ethernet-design-verilog](https://github.com/maxs-well/Ethernet-design-verilog)、GPL-2.0）を
+`third_party/Ethernet-design-verilog` にクローンし、内容推定、ブロック図、内部信号を駆動するテストベンチ、VCD、
+WaveDrom のタイミングチャートを試しました。
+結論と問題の一覧は [試行報告（2026-12-23）](external_cases/ethernet_udp/trial_20261223/REPORT.md) に、
+実行の経過は [作業記録](external_cases/ethernet_udp/trial_20261223/WORKLOG.md) にあります。
+この試行で見つかった構文の不足（非同期リセット、非 ANSI ポートなど）とパラメータ幅の問題は本体で解消し、
+元の RTL を書き換えずに実行できます（Quartus の IP `io_buf` だけはスタブで補います）。
+
 ## Python APIとしての使い方
 
 ```python
@@ -194,6 +214,7 @@ print(sim.signal_info())           # 信号一覧(種別・ビット幅)
 print(sim.expect("count", 3))      # 期待値チェック結果
 print(sim.export_vcd())            # VCD形式の波形
 print(sim.ascii_waveform())        # テキスト形式の波形
+print(sim.export_wavejson(["count", "enable"], title="counter"))  # WaveDrom形式(WaveJSONのdict)
 ```
 
 階層設計の例（`top` を明示指定）:
@@ -245,6 +266,7 @@ print(classification.evidence)
 - 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
 - 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`（同名の `.md` が正本。PDFが必要な場合は `.md` から生成する）, 外部ケースの生成ログ・波形ダンプ。再生成は `external_cases/picorv32/flow_trial_20261119/run_trial.py` で可能です。
 - PicoRV32 など外部RTLは同梱しません。PicoRV32関連のテストと試行スクリプトは、このリポジトリの親ディレクトリに `third_party/picorv32` を置いたときだけ実行されます（無い場合、テストはスキップ扱いで通過します）。
+  `third_party/` をリポジトリ直下に置いた場合は、`external_cases/ethernet_udp/trial_20261223/regress_rtlsim.py` がテストのパスを差し替えて PicoRV32 関連のテストとブロック図の再現を実行します。
 
 ```powershell
 git clone https://github.com/YosysHQ/picorv32 ..\third_party\picorv32

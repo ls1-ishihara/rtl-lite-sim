@@ -213,6 +213,8 @@ class AlwaysFF:
     clock_signal: str
     clock_edge: str  # "posedge" | "negedge"
     body: list[Stmt]
+    # 非同期リセット（always @(posedge clk or negedge rst_n) の rst_n 側）。(エッジ, 信号名) の並び
+    async_resets: list[tuple[str, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -224,6 +226,8 @@ class AlwaysComb:
 class ParamDecl:
     name: str
     value: int
+    range_expr: RangeExpr | None = None  # parameter [7:0] P = ... の宣言範囲
+    is_integer: bool = False  # parameter integer P = ...
 
 
 @dataclass
@@ -233,6 +237,8 @@ class Instance:
     param_overrides: dict[str, int] = field(default_factory=dict)
     # port名 -> 接続先（識別子 / サイズなし定数 / それ以外の式）。`.port()` の未接続は含めない
     connections: dict[str, str | int | Expr] = field(default_factory=dict)
+    # #(.P(式)) の式の幅（サイズなし定数は None）。範囲・型なしのパラメータはこの幅を引き継ぐ
+    param_override_widths: dict[str, int | None] = field(default_factory=dict)
 
 
 @dataclass
@@ -246,22 +252,34 @@ class Module:
     always_comb_blocks: list[AlwaysComb] = field(default_factory=list)
     parameters: dict[str, int] = field(default_factory=dict)
     instances: list[Instance] = field(default_factory=list)
-    _builder: Callable[[dict[str, int]], "Module"] | None = field(default=None, compare=False, repr=False)
+    param_widths: dict[str, int] = field(default_factory=dict)  # パラメータのビット幅（宣言範囲・値の式から決める）
+    _builder: Callable[..., "Module"] | None = field(default=None, compare=False, repr=False)
     _specializations: dict = field(default_factory=dict, compare=False, repr=False)
 
-    def specialize(self, overrides: dict[str, int]) -> "Module":
+    def specialize(self, overrides: dict[str, int], widths: dict[str, int | None] | None = None) -> "Module":
         """パラメータ上書き(#(...))を反映して再構築したModuleを返す（generate・ビット幅も再評価）。
 
-        上書きが無い、または既定値と同じ場合は自身を返す。
+        widths は上書き式の幅（Instance.param_override_widths。サイズなし定数は None）。範囲・型なしの
+        パラメータはこの幅になる。widths を省略した上書き（CLI の --param など）は既定値の式の幅を保つ。
+        上書きが無い、または既定値・既定幅と同じ場合は自身を返す。
         """
+
+        def width_changed(name: str, value: int) -> bool:
+            if widths is None:
+                return False
+            width = widths.get(name)
+            effective = width if width is not None else max(32, value.bit_length())
+            return effective != self.param_widths.get(name, 32)
+
         relevant = {
             name: value
             for name, value in overrides.items()
-            if name in self.parameters and self.parameters[name] != value
+            if name in self.parameters and (self.parameters[name] != value or width_changed(name, value))
         }
         if not relevant or self._builder is None:
             return self
-        key = tuple(sorted(relevant.items()))
+        relevant_widths = None if widths is None else {name: widths.get(name) for name in relevant}
+        key = (tuple(sorted(relevant.items())), None if relevant_widths is None else tuple(sorted(relevant_widths.items())))
         if key not in self._specializations:
-            self._specializations[key] = self._builder(relevant)
+            self._specializations[key] = self._builder(relevant, relevant_widths)
         return self._specializations[key]

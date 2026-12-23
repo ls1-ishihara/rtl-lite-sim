@@ -1,0 +1,56 @@
+{
+  "dut": "ethernet",
+  "config": {
+    "payload_len": 16,
+    "dst_mac": "00003501fec0",
+    "dst_addr": "c0a80002",
+    "dst_port": 8000,
+    "DF": 1,
+    "MF": 0
+  },
+  "start_cycle": 5,
+  "tx": {
+    "length": 70,
+    "expected_length": 70,
+    "field_diffs": [
+      {
+        "field": "fcs",
+        "offset": 66,
+        "expected": "34 04 38 4b",
+        "actual": "13 03 ba 13"
+      }
+    ],
+    "ip_checksum": {
+      "sent": "796c",
+      "full_fold_over_sent_header": "796c",
+      "single_fold_over_sent_header": "796c"
+    },
+    "fcs": {
+      "sent": "13 03 ba 13",
+      "variants": {
+        "standard": "34 04 38 4b",
+        "standard_dup_crc1": "34 04 38 6b",
+        "without_last_byte": "13 03 ba 33",
+        "without_last_byte_dup_crc1": "13 03 ba 13"
+      },
+      "matches": [
+        "without_last_byte_dup_crc1"
+      ]
+    },
+    "passed": false,
+    "start_cycle": 7,
+    "end_cycle": 76,
+    "frames": 1,
+    "dv_tx_cycles": 17,
+    "data_tx_requests": 17
+  },
+  "tx_bytes": "55 55 55 55 55 55 55 d5 00 00 35 01 fe c0 00 0a 35 01 fe c0 08 00 45 00 00 2c 00 00 40 00 80 11 79 6c c0 a8 00 02 c0 a8 00 02 1f 40 1f 40 00 18 00 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 13 03 ba 13",
+  "rx": {
+    "bytes_received": 0,
+    "payload_ok": false
+  },
+  "rx_payload": "",
+  "elapsed_s": 0.27,
+  "ticks": 97,
+  "vcd": "external_cases/ethernet_udp/trial_20261223/work/round3/vcd/ethernet_loopback_mac16.vcd"
+}

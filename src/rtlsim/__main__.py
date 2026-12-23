@@ -9,6 +9,7 @@ from pathlib import Path
 from .classify import classify_rtl, recommend_scenario_template
 from .literals import parse_number_literal
 from .runner import run_manifest, run_scenario_file
+from .source_io import read_rtl_text
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -25,6 +26,16 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--vcd", default=None, help="VCD形式の出力先ファイルパス(GTKWave等で表示可能)")
     run_parser.add_argument("--ascii", default=None, help="ASCII波形テキストの出力先ファイルパス")
     run_parser.add_argument("--indent", type=int, default=2, help="波形JSON出力のインデント幅")
+    run_parser.add_argument(
+        "--wavejson", default=None, help="WaveDrom形式(WaveJSON)タイミングチャートの出力先ファイルパス"
+    )
+    run_parser.add_argument(
+        "--wavejson-signals", default=None, metavar="SIG[,SIG...]",
+        help="WaveJSONに載せる信号（カンマ区切り。表示名=信号名 も可。省略時はクロック以外のトップのポート）",
+    )
+    run_parser.add_argument("--wavejson-start", type=int, default=0, help="WaveJSONの最初の周期(既定0)")
+    run_parser.add_argument("--wavejson-end", type=int, default=None, help="WaveJSONの最後の周期(既定は最終周期)")
+    run_parser.add_argument("--wavejson-hscale", type=int, default=1, help="WaveJSONの横倍率(config.hscale)")
 
     suite_parser = subparsers.add_parser("suite", help="manifest.jsonに列挙されたRTL+シナリオを一括実行する")
     suite_parser.add_argument("manifest", help="manifest.jsonのパス")
@@ -125,7 +136,7 @@ def _run_diagram(args) -> int:
             if "section_file" in user_cfg:
                 user_cfg["section_file"] = _match_rtl_path(user_cfg["section_file"], args.rtl, config_path.parent)
         scope = load_scope(args.rtl, top=args.top, overrides=dict(args.param))
-        texts = {Path(p).as_posix(): Path(p).read_text(encoding="utf-8") for p in args.rtl}
+        texts = {Path(p).as_posix(): read_rtl_text(p) for p in args.rtl}
         cfg = blockdiag.complete_config(scope, user_cfg, texts)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -176,6 +187,25 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.ascii).write_text(result.simulator.ascii_waveform(), encoding="utf-8")
             print(f"ASCII waveform written to {args.ascii}")
 
+        if args.wavejson:
+            signals = None
+            if args.wavejson_signals:
+                signals = [
+                    tuple(item.split("=", 1)) if "=" in item else item
+                    for item in (part.strip() for part in args.wavejson_signals.split(","))
+                    if item
+                ]
+            try:
+                chart = result.simulator.export_wavejson(
+                    signals, start=args.wavejson_start, end=args.wavejson_end,
+                    title=Path(args.scenario).stem, hscale=args.wavejson_hscale,
+                )
+            except (KeyError, ValueError) as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 1
+            Path(args.wavejson).write_text(json.dumps(chart, ensure_ascii=False, indent=args.indent), encoding="utf-8")
+            print(f"WaveJSON written to {args.wavejson}")
+
         return 0 if result.passed else 1
 
     if args.command == "suite":
@@ -193,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all_passed else 1
 
     if args.command == "classify":
-        source = Path(args.rtl).read_text(encoding="utf-8")
+        source = read_rtl_text(args.rtl)
         result = classify_rtl(source, top=args.top)
         if args.template:
             print(json.dumps(recommend_scenario_template(result), ensure_ascii=False, indent=2))

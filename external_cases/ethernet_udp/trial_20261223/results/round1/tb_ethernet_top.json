@@ -1,0 +1,143 @@
+{
+  "dut": "ethernet_top",
+  "cycles": 2300,
+  "frames_started": 3,
+  "frame_checks": [
+    {
+      "length": 1054,
+      "expected_length": 1054,
+      "field_diffs": [
+        {
+          "field": "src_mac",
+          "offset": 14,
+          "expected": "00 0a 35 01 fe c0",
+          "actual": "35 01 fe c0 00 00"
+        },
+        {
+          "field": "ip.ver_ihl",
+          "offset": 22,
+          "expected": "45",
+          "actual": "05"
+        },
+        {
+          "field": "ip.checksum",
+          "offset": 32,
+          "expected": "75 93",
+          "actual": "b5 93"
+        },
+        {
+          "field": "fcs",
+          "offset": 1050,
+          "expected": "91 b5 0f b3",
+          "actual": "db 11 33 ef"
+        }
+      ],
+      "ip_checksum": {
+        "sent": "b593",
+        "full_fold_over_sent_header": "b593",
+        "single_fold_over_sent_header": "b593"
+      },
+      "fcs": {
+        "sent": "db 11 33 ef",
+        "variants": {
+          "standard": "ad 13 3d 67",
+          "standard_dup_crc1": "ad 13 3d 67",
+          "without_last_byte": "db 11 33 ef",
+          "without_last_byte_dup_crc1": "db 11 33 ef"
+        },
+        "matches": [
+          "without_last_byte",
+          "without_last_byte_dup_crc1"
+        ]
+      },
+      "passed": false,
+      "start": 5,
+      "end": 1058
+    },
+    {
+      "length": 1054,
+      "expected_length": 1054,
+      "field_diffs": [
+        {
+          "field": "src_mac",
+          "offset": 14,
+          "expected": "00 0a 35 01 fe c0",
+          "actual": "35 01 fe c0 00 00"
+        },
+        {
+          "field": "ip.ver_ihl",
+          "offset": 22,
+          "expected": "45",
+          "actual": "05"
+        },
+        {
+          "field": "ip.checksum",
+          "offset": 32,
+          "expected": "75 93",
+          "actual": "b5 93"
+        },
+        {
+          "field": "fcs",
+          "offset": 1050,
+          "expected": "91 b5 0f b3",
+          "actual": "db 11 33 ef"
+        }
+      ],
+      "ip_checksum": {
+        "sent": "b593",
+        "full_fold_over_sent_header": "b593",
+        "single_fold_over_sent_header": "b593"
+      },
+      "fcs": {
+        "sent": "db 11 33 ef",
+        "variants": {
+          "standard": "ad 13 3d 67",
+          "standard_dup_crc1": "ad 13 3d 67",
+          "without_last_byte": "db 11 33 ef",
+          "without_last_byte_dup_crc1": "db 11 33 ef"
+        },
+        "matches": [
+          "without_last_byte",
+          "without_last_byte_dup_crc1"
+        ]
+      },
+      "passed": false,
+      "start": 1075,
+      "end": 2128
+    }
+  ],
+  "inter_frame_gaps": [
+    16,
+    16
+  ],
+  "busy_high_cycles": [
+    1073,
+    2143
+  ],
+  "busy_high_count": 2,
+  "state_sequence_head": [
+    "SEND_PRE",
+    "SEND_MAC",
+    "SEND_HEADER",
+    "SEND_DATA",
+    "SEND_CRC",
+    "IDLE_CODE",
+    "T_AGAIN",
+    "MAKE_IP",
+    "IDLE",
+    "SEND_PRE",
+    "SEND_MAC",
+    "SEND_HEADER",
+    "SEND_DATA",
+    "SEND_CRC",
+    "IDLE_CODE",
+    "T_AGAIN",
+    "MAKE_IP",
+    "IDLE",
+    "SEND_PRE",
+    "SEND_MAC"
+  ],
+  "elapsed_s": 5.27,
+  "ticks": 2303,
+  "vcd": "external_cases/ethernet_udp/trial_20261223/work/round1/vcd/ethernet_top.vcd"
+}

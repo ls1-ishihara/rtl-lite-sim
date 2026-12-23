@@ -1,0 +1,61 @@
+{
+  "dut": "udp_send",
+  "config": {
+    "payload_len": 16,
+    "dst_addr": "c0a8b96f",
+    "crc_override": null
+  },
+  "tx": {
+    "length": 70,
+    "expected_length": 70,
+    "field_diffs": [
+      {
+        "field": "src_mac",
+        "offset": 14,
+        "expected": "00 0a 35 01 fe c0",
+        "actual": "35 01 fe c0 00 00"
+      },
+      {
+        "field": "ip.ver_ihl",
+        "offset": 22,
+        "expected": "45",
+        "actual": "05"
+      },
+      {
+        "field": "ip.checksum",
+        "offset": 32,
+        "expected": "bf fe",
+        "actual": "ff ff"
+      },
+      {
+        "field": "fcs",
+        "offset": 66,
+        "expected": "be 6c a4 74",
+        "actual": "74 ef bb 77"
+      }
+    ],
+    "ip_checksum": {
+      "sent": "ffff",
+      "full_fold_over_sent_header": "fffe",
+      "single_fold_over_sent_header": "ffff"
+    },
+    "fcs": {
+      "sent": "74 ef bb 77",
+      "variants": {
+        "standard": "23 f1 8a 98",
+        "standard_dup_crc1": "23 f1 8a 98",
+        "without_last_byte": "74 ef bb 57",
+        "without_last_byte_dup_crc1": "74 ef bb 77"
+      },
+      "matches": [
+        "without_last_byte_dup_crc1"
+      ]
+    },
+    "passed": false
+  },
+  "tx_bytes": "55 55 55 55 55 55 55 d5 00 0a 35 01 fe c0 35 01 fe c0 00 00 08 00 05 00 00 2c 00 00 40 00 80 11 ff ff c0 a8 00 02 c0 a8 b9 6f 1f 40 1f 40 00 18 00 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 74 ef bb 77",
+  "note": "IP チェックサムの折り返しで再び桁上がりが出る宛先 IP（先頭バイト 0x05 を前提に探索）",
+  "elapsed_s": 0.1,
+  "ticks": 97,
+  "vcd": "external_cases/ethernet_udp/trial_20261223/work/round1/vcd/udp_send_checksum_carry.vcd"
+}

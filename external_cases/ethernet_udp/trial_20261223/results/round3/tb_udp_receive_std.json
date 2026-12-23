@@ -1,0 +1,346 @@
+{
+  "dut": "udp_receive",
+  "local_mac": "000a3501fec0",
+  "cases": {
+    "normal": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [
+        {
+          "cycle": 56,
+          "data": 48,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 57,
+          "data": 49,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 58,
+          "data": 50,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        "..."
+      ],
+      "received": "30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "expected": "30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "matches_standard_behavior": true,
+      "update_cycles": 16,
+      "last_update_outputs": {
+        "cycle": "47",
+        "data": "3f",
+        "state": "R_FIHISH",
+        "rx_data_len": "1f40",
+        "rx_total_len": "c0a8",
+        "src_mac": "e04c680001",
+        "src_addr": "c0a80064",
+        "src_port": "4d2",
+        "DF": "0",
+        "MF": "1"
+      },
+      "output_check": {
+        "src_mac": {
+          "actual": "e04c680001",
+          "expected": "e04c680001",
+          "match": true,
+          "equals": []
+        },
+        "src_addr": {
+          "actual": "c0a80064",
+          "expected": "c0a80064",
+          "match": true,
+          "equals": []
+        },
+        "src_port": {
+          "actual": "4d2",
+          "expected": "4d2",
+          "match": true,
+          "equals": []
+        },
+        "rx_total_len": {
+          "actual": "c0a8",
+          "expected": "2c",
+          "match": false,
+          "equals": [
+            "dst_ip_upper16"
+          ]
+        },
+        "rx_data_len": {
+          "actual": "1f40",
+          "expected": "18",
+          "match": false,
+          "equals": [
+            "dst_port"
+          ]
+        },
+        "DF": {
+          "actual": "0",
+          "expected": "1",
+          "match": false,
+          "equals": [
+            "src_ip_bit1"
+          ]
+        },
+        "MF": {
+          "actual": "1",
+          "expected": "0",
+          "match": false,
+          "equals": [
+            "src_ip_bit2"
+          ]
+        }
+      }
+    },
+    "broadcast": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [
+        {
+          "cycle": 56,
+          "data": 48,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 57,
+          "data": 49,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 58,
+          "data": 50,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        "..."
+      ],
+      "received": "30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "expected": "30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "matches_standard_behavior": true,
+      "update_cycles": 16,
+      "last_update_outputs": {
+        "cycle": "47",
+        "data": "3f",
+        "state": "R_FIHISH",
+        "rx_data_len": "1f40",
+        "rx_total_len": "c0a8",
+        "src_mac": "e04c680001",
+        "src_addr": "c0a80064",
+        "src_port": "4d2",
+        "DF": "0",
+        "MF": "1"
+      }
+    },
+    "wrong_mac": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [],
+      "received": "",
+      "expected": "",
+      "matches_standard_behavior": true,
+      "update_cycles": 0
+    },
+    "wrong_port": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [
+        {
+          "cycle": 56,
+          "data": 48,
+          "state": "IDLE",
+          "rx_data_len": 8001,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        }
+      ],
+      "received": "30",
+      "expected": "",
+      "matches_standard_behavior": false,
+      "update_cycles": 1,
+      "last_update_outputs": {
+        "cycle": "38",
+        "data": "30",
+        "state": "IDLE",
+        "rx_data_len": "1f41",
+        "rx_total_len": "c0a8",
+        "src_mac": "e04c680001",
+        "src_addr": "c0a80064",
+        "src_port": "4d2",
+        "DF": "0",
+        "MF": "1"
+      }
+    },
+    "bad_sfd_and_fcs": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [
+        {
+          "cycle": 56,
+          "data": 48,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 57,
+          "data": 49,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 58,
+          "data": 50,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        "..."
+      ],
+      "received": "30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "expected": "",
+      "matches_standard_behavior": false,
+      "update_cycles": 16,
+      "last_update_outputs": {
+        "cycle": "47",
+        "data": "3f",
+        "state": "R_FIHISH",
+        "rx_data_len": "1f40",
+        "rx_total_len": "c0a8",
+        "src_mac": "e04c680001",
+        "src_addr": "c0a80064",
+        "src_port": "4d2",
+        "DF": "0",
+        "MF": "1"
+      }
+    },
+    "fcs_contains_55_then_next": {
+      "frame_start_cycles": [
+        6,
+        88
+      ],
+      "updates": [
+        {
+          "cycle": 56,
+          "data": 48,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 57,
+          "data": 1,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        {
+          "cycle": 58,
+          "data": 50,
+          "state": "R_DATA",
+          "rx_data_len": 8000,
+          "rx_total_len": 49320,
+          "src_mac": 963354558465,
+          "src_addr": 3232235620,
+          "src_port": 1234,
+          "DF": 0,
+          "MF": 1
+        },
+        "..."
+      ],
+      "received": "30 01 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "expected": "30 01 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "matches_standard_behavior": false,
+      "update_cycles": 16,
+      "last_update_outputs": {
+        "cycle": "47",
+        "data": "3f",
+        "state": "R_FIHISH",
+        "rx_data_len": "1f40",
+        "rx_total_len": "c0a8",
+        "src_mac": "e04c680001",
+        "src_addr": "c0a80064",
+        "src_port": "4d2",
+        "DF": "0",
+        "MF": "1"
+      },
+      "trap_fcs": "52 51 a2 55"
+    }
+  },
+  "elapsed_s": 0.27
+}

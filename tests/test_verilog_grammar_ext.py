@@ -1,10 +1,12 @@
 """PicoSoC取り込みのために拡張したVerilog構文（接続式・部分assign・casez/casex・マクロ・パラメータ特殊化）の回帰テスト。"""
 import pathlib
 import sys
+import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 from rtlsim import Simulator  # noqa: E402
+from lark.exceptions import VisitError  # noqa: E402
 from rtlsim.evaluator import MultipleDriversError  # noqa: E402
 from rtlsim.parser import parse_source, preprocess_source  # noqa: E402
 
@@ -204,6 +206,131 @@ def test_picosoc_sources_load_as_is():
     assert (cfgreg_do >> 16) & 0xF == 8
 
 
+CLASSIC_VERILOG = """
+module seq (clk, rst_n, clr, en, q, sum, flag);
+    parameter W = 4, STEP = 1;
+    localparam [1:0] IDLE = 2'd0, RUN = 2'd1;
+    input clk, rst_n, clr;
+    input en;
+    output reg [W-1:0] q;
+    output reg [7:0] sum;
+    output flag;
+    reg [1:0] state;
+    (* keep = "true" *) reg [1:0] next_state;
+    always @ (posedge clk or negedge rst_n)
+        if (!rst_n) begin
+            q <= 0;
+            state <= IDLE;
+        end else begin
+            q <= q + STEP;
+            state <= next_state;
+        end
+    always @ (posedge clk, posedge clr)
+        if (clr) sum <= 8'hff;
+        else sum <= sum + q;
+    always @ (*) begin
+        next_state = state;
+        case (state)
+            IDLE: if (en) next_state = RUN;
+            default: ;
+        endcase
+    end
+    assign flag = (state == RUN) \\
+        && en;
+endmodule
+"""
+
+
+def test_classic_verilog_constructs_load_as_is():
+    sim = Simulator()
+    sim.load(CLASSIC_VERILOG, top="seq")
+    info = sim.signal_info()
+    assert info["q"] == {"kind": "register", "width": 4}
+    assert info["clr"]["kind"] == "input"
+    assert info["flag"]["kind"] == "output"
+    # 入力の初期値は0なので、負論理リセットはload直後から効いている
+    assert (sim.get("q"), sim.get("state")) == (0, 0)
+    sim.set("rst_n", 1)
+    sim.set("en", 1)
+    sim.tick(3)
+    assert (sim.get("q"), sim.get("state"), sim.get("flag")) == (3, 1, 1)
+
+
+def test_async_reset_applies_without_clock_edge():
+    sim = Simulator()
+    sim.load(CLASSIC_VERILOG, top="seq")
+    sim.set("rst_n", 1)
+    sim.tick(2)
+    sim.set("rst_n", 0)
+    sim.set("clr", 1)
+    values = sim.eval()
+    assert (values["q"], values["sum"]) == (0, 0xFF)
+    # リセット中のクロックエッジでも保持され、解除後のエッジから動き出す
+    sim.tick()
+    assert (sim.get("q"), sim.get("sum")) == (0, 0xFF)
+    sim.set("rst_n", 1)
+    sim.set("clr", 0)
+    sim.tick()
+    assert (sim.get("q"), sim.get("sum")) == (1, 0xFF)
+
+
+def test_classic_verilog_rejects_undeclared_port_and_ambiguous_clock():
+    try:
+        parse_source("module m (a); input a; output b; endmodule")
+    except VisitError as exc:
+        assert isinstance(exc.orig_exc, ValueError) and "b" in str(exc.orig_exc)
+    else:
+        raise AssertionError("ポートリストにないポート宣言を受理してしまった")
+    try:
+        parse_source(
+            "module m (input a, input b, output reg y);"
+            " always @(posedge a or posedge b) y <= 1'b1; endmodule"
+        )
+    except VisitError as exc:
+        assert isinstance(exc.orig_exc, ValueError) and "クロック" in str(exc.orig_exc)
+    else:
+        raise AssertionError("クロックを特定できない感度リストを受理してしまった")
+
+
+def test_parameter_width_follows_range_and_override_value():
+    source = """
+    module child (output [23:0] y, output [23:0] z);
+        parameter MAC = 16'h1234;
+        parameter [15:0] FIXED = 16'h0001;
+        assign y = {8'h11, MAC};
+        assign z = {8'h22, FIXED};
+    endmodule
+    module top (output [23:0] y0, output [23:0] z0, output [23:0] y1, output [23:0] z1);
+        parameter M = 16'h00ab;
+        child #(.MAC(M), .FIXED(8'h05)) sized (.y(y0), .z(z0));
+        child #(.MAC(5), .FIXED(5)) unsized (.y(y1), .z(z1));
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source, top="top")
+    values = sim.eval()
+    assert (values["y0"], values["z0"]) == (0x1100AB, 0x220005)
+    # 範囲のないパラメータは上書き値（無サイズ数値は32ビット）の幅に従い、範囲付きは宣言幅を保つ
+    assert (values["y1"], values["z1"]) == (0x000005, 0x220005)
+    assert sim.width_of("sized.MAC") == 16
+    assert sim.width_of("unsized.MAC") == 32
+
+
+def test_read_rtl_text_falls_back_for_non_utf8_source():
+    from rtlsim.source_io import read_rtl_text
+
+    raw = "// \u6821\u9a8c\r\nmodule m (input a, output y);\r\n    assign y = ~a;\r\nendmodule\r\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "gb2312.v"
+        path.write_bytes(raw.encode("gb2312"))
+        text = read_rtl_text(path)
+    assert "\r" not in text
+    assert text.splitlines()[1] == "module m (input a, output y);"
+    sim = Simulator()
+    sim.load(text, top="m")
+    assert sim.eval()["y"] == 1
+
+
 if __name__ == "__main__":
     test_instance_connection_expressions()
     test_constant_on_output_port_is_rejected()
@@ -214,4 +341,9 @@ if __name__ == "__main__":
     test_preprocessor_rejects_unbalanced_directives()
     test_parameter_specialization_per_instance()
     test_picosoc_sources_load_as_is()
+    test_classic_verilog_constructs_load_as_is()
+    test_async_reset_applies_without_clock_edge()
+    test_classic_verilog_rejects_undeclared_port_and_ambiguous_clock()
+    test_parameter_width_follows_range_and_override_value()
+    test_read_rtl_text_falls_back_for_non_utf8_source()
     print("All Verilog grammar-extension tests passed.")

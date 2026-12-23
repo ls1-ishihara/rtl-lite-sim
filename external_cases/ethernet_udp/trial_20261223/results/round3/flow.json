@@ -1,0 +1,272 @@
+{
+  "round": 3,
+  "classify": {
+    "crc.v": {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/crc.v --json",
+      "returncode": 0,
+      "stderr": [],
+      "elapsed_s": 1.94,
+      "summary": {
+        "module": null,
+        "primary_type": "control",
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.58,
+          "timing": 0.0,
+          "bus": 0.0,
+          "memory": 0.0,
+          "peripheral": 0.0
+        },
+        "mixed": false,
+        "recommended_scenario": "pulse/window/sequence_check",
+        "evidence": [
+          "wide data ports detected",
+          "datapath-like names: data, data_in",
+          "procedural control statements: 2",
+          "clocked procedural logic detected",
+          "control-like names: enable"
+        ],
+        "unknowns": [
+          "classification is static and does not prove functional correctness"
+        ]
+      }
+    },
+    "udp_send.v": {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/udp_send.v --json",
+      "returncode": 0,
+      "stderr": [],
+      "elapsed_s": 0.9,
+      "summary": {
+        "module": null,
+        "primary_type": "datapath",
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.85,
+          "control": 0.8,
+          "timing": 0.55,
+          "bus": 0.25,
+          "memory": 0.0,
+          "peripheral": 0.0
+        },
+        "mixed": true,
+        "recommended_scenario": "vector_stream",
+        "evidence": [
+          "protocol-like names: dst_addr, src_addr",
+          "arithmetic/shift operators: 23",
+          "wide data ports detected",
+          "datapath-like names: checksum_r, checksum_r1, checksum_r2, checksum_r3, checksum_r4, checksum_r5",
+          "procedural control statements: 27",
+          "clocked procedural logic detected",
+          "control-like names: busy, nxt_state, prestart, start, state",
+          "timing-like names: code_cnt, flag_ide_over, idle_code, ip_header, ip_header_len, send_header"
+        ],
+        "unknowns": [
+          "classification is static and does not prove functional correctness",
+          "secondary evidence: control, timing"
+        ]
+      }
+    },
+    "udp_receive.v": {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/udp_receive.v --json",
+      "returncode": 0,
+      "stderr": [],
+      "elapsed_s": 1.37,
+      "summary": {
+        "module": null,
+        "primary_type": "control",
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.79,
+          "control": 0.8,
+          "timing": 0.55,
+          "bus": 0.25,
+          "memory": 0.0,
+          "peripheral": 0.0
+        },
+        "mixed": true,
+        "recommended_scenario": "pulse/window/sequence_check",
+        "evidence": [
+          "protocol-like names: dst_addr, dst_addr_w, rdata_len, src_addr",
+          "arithmetic/shift operators: 8",
+          "wide data ports detected",
+          "datapath-like names: broad_mac, data_o, dst_mac, dst_mac_w, flag_mac_over, mac",
+          "procedural control statements: 24",
+          "clocked procedural logic detected",
+          "control-like names: is_cur_state_n, is_dat_state, is_hrd_state, is_prestart, nxt_state, prestart",
+          "timing-like names: code_cnt, ip_header, r_header, udp_header"
+        ],
+        "unknowns": [
+          "classification is static and does not prove functional correctness",
+          "secondary evidence: datapath, timing"
+        ]
+      }
+    },
+    "ethernet.v": {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/ethernet.v --json",
+      "returncode": 0,
+      "stderr": [],
+      "elapsed_s": 1.87,
+      "summary": {
+        "module": null,
+        "primary_type": "datapath",
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.4,
+          "timing": 0.0,
+          "bus": 0.25,
+          "memory": 0.0,
+          "peripheral": 0.0
+        },
+        "mixed": false,
+        "recommended_scenario": "vector_stream",
+        "evidence": [
+          "protocol-like names: dst_addr, rx_dst_addr, src_addr, tx_src_addr",
+          "wide data ports detected",
+          "datapath-like names: data_len_tx, data_rx, data_tx, dst_mac, r_mac, rx_data_len",
+          "control-like names: busy_tx",
+          "hierarchical control modules detected"
+        ],
+        "unknowns": [
+          "classification is static and does not prove functional correctness",
+          "sequential behavior was not observed"
+        ]
+      }
+    },
+    "ethernet_top.v": {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/ethernet_top.v --json",
+      "returncode": 0,
+      "stderr": [],
+      "elapsed_s": 2.15,
+      "summary": {
+        "module": null,
+        "primary_type": "datapath",
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.15,
+          "control": 0.0,
+          "timing": 0.0,
+          "bus": 0.0,
+          "memory": 0.0,
+          "peripheral": 0.0
+        },
+        "mixed": false,
+        "recommended_scenario": "vector_stream",
+        "evidence": [
+          "wide data ports detected"
+        ],
+        "unknowns": [
+          "classification is static and does not prove functional correctness",
+          "sequential behavior was not observed"
+        ]
+      }
+    }
+  },
+  "diagram": {
+    "ethernet_top": {
+      "command": "python -m rtlsim diagram third_party/Ethernet-design-verilog/crc.v third_party/Ethernet-design-verilog/udp_send.v third_party/Ethernet-design-verilog/udp_receive.v third_party/Ethernet-design-verilog/ethernet.v third_party/Ethernet-design-verilog/ethernet_top.v external_cases/ethernet_udp/trial_20261223/stubs/io_buf.v --top ethernet_top --out external_cases/ethernet_udp/trial_20261223/figures/ethernet_top.svg --graph-json external_cases/ethernet_udp/trial_20261223/work/round3/graphs/ethernet_top.graph.json",
+      "returncode": 0,
+      "stdout": [
+        "module: ethernet_top  style: ortho",
+        "blocks: 3  edges: 2  size: 960x357",
+        "bends: total=0 max=0  straight_edges=2  crossings=0  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\figures\\ethernet_top.svg",
+        "graph written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\round3\\graphs\\ethernet_top.graph.json"
+      ],
+      "stderr": [],
+      "elapsed_s": 3.55,
+      "blocks": [
+        "in:other",
+        "out:other",
+        "inst:e_inst"
+      ],
+      "edges": 2,
+      "svg": "external_cases/ethernet_udp/trial_20261223/figures/ethernet_top.svg"
+    },
+    "ethernet": {
+      "command": "python -m rtlsim diagram third_party/Ethernet-design-verilog/crc.v third_party/Ethernet-design-verilog/udp_send.v third_party/Ethernet-design-verilog/udp_receive.v third_party/Ethernet-design-verilog/ethernet.v third_party/Ethernet-design-verilog/ethernet_top.v external_cases/ethernet_udp/trial_20261223/stubs/io_buf.v --top ethernet --out external_cases/ethernet_udp/trial_20261223/figures/ethernet.svg --graph-json external_cases/ethernet_udp/trial_20261223/work/round3/graphs/ethernet.graph.json",
+      "returncode": 0,
+      "stdout": [
+        "module: ethernet  style: ortho",
+        "blocks: 7  edges: 13  size: 1815x705",
+        "bends: total=2 max=2  straight_edges=12  crossings=1  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\figures\\ethernet.svg",
+        "graph written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\round3\\graphs\\ethernet.graph.json"
+      ],
+      "stderr": [],
+      "elapsed_s": 3.14,
+      "blocks": [
+        "in:other",
+        "out:other",
+        "inst:io_inst",
+        "inst:udp_s_inst",
+        "inst:crc_inst",
+        "inst:udp_r_inst",
+        "glue:2"
+      ],
+      "edges": 13,
+      "svg": "external_cases/ethernet_udp/trial_20261223/figures/ethernet.svg"
+    },
+    "udp_send": {
+      "command": "python -m rtlsim diagram third_party/Ethernet-design-verilog/crc.v third_party/Ethernet-design-verilog/udp_send.v third_party/Ethernet-design-verilog/udp_receive.v third_party/Ethernet-design-verilog/ethernet.v third_party/Ethernet-design-verilog/ethernet_top.v external_cases/ethernet_udp/trial_20261223/stubs/io_buf.v --top udp_send --out external_cases/ethernet_udp/trial_20261223/figures/udp_send.svg --graph-json external_cases/ethernet_udp/trial_20261223/work/round3/graphs/udp_send.graph.json",
+      "returncode": 0,
+      "stdout": [
+        "module: udp_send  style: ortho",
+        "blocks: 3  edges: 2  size: 1105x372",
+        "bends: total=0 max=0  straight_edges=2  crossings=0  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\figures\\udp_send.svg",
+        "graph written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\round3\\graphs\\udp_send.graph.json"
+      ],
+      "stderr": [],
+      "elapsed_s": 2.34,
+      "blocks": [
+        "in:other",
+        "out:other",
+        "glue:14"
+      ],
+      "edges": 2,
+      "svg": "external_cases/ethernet_udp/trial_20261223/figures/udp_send.svg"
+    },
+    "udp_receive": {
+      "command": "python -m rtlsim diagram third_party/Ethernet-design-verilog/crc.v third_party/Ethernet-design-verilog/udp_send.v third_party/Ethernet-design-verilog/udp_receive.v third_party/Ethernet-design-verilog/ethernet.v third_party/Ethernet-design-verilog/ethernet_top.v external_cases/ethernet_udp/trial_20261223/stubs/io_buf.v --top udp_receive --out external_cases/ethernet_udp/trial_20261223/figures/udp_receive.svg --graph-json external_cases/ethernet_udp/trial_20261223/work/round3/graphs/udp_receive.graph.json",
+      "returncode": 0,
+      "stdout": [
+        "module: udp_receive  style: ortho",
+        "blocks: 3  edges: 2  size: 960x388",
+        "bends: total=0 max=0  straight_edges=2  crossings=0  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\figures\\udp_receive.svg",
+        "graph written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\round3\\graphs\\udp_receive.graph.json"
+      ],
+      "stderr": [],
+      "elapsed_s": 2.77,
+      "blocks": [
+        "in:other",
+        "out:other",
+        "glue:5"
+      ],
+      "edges": 2,
+      "svg": "external_cases/ethernet_udp/trial_20261223/figures/udp_receive.svg"
+    },
+    "crc": {
+      "command": "python -m rtlsim diagram third_party/Ethernet-design-verilog/crc.v third_party/Ethernet-design-verilog/udp_send.v third_party/Ethernet-design-verilog/udp_receive.v third_party/Ethernet-design-verilog/ethernet.v third_party/Ethernet-design-verilog/ethernet_top.v external_cases/ethernet_udp/trial_20261223/stubs/io_buf.v --top crc --out external_cases/ethernet_udp/trial_20261223/figures/crc.svg --graph-json external_cases/ethernet_udp/trial_20261223/work/round3/graphs/crc.graph.json",
+      "returncode": 0,
+      "stdout": [
+        "module: crc  style: ortho",
+        "blocks: 3  edges: 2  size: 960x317",
+        "bends: total=0 max=0  straight_edges=2  crossings=0  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\figures\\crc.svg",
+        "graph written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\round3\\graphs\\crc.graph.json"
+      ],
+      "stderr": [],
+      "elapsed_s": 1.43,
+      "blocks": [
+        "in:other",
+        "out:other",
+        "glue:33"
+      ],
+      "edges": 2,
+      "svg": "external_cases/ethernet_udp/trial_20261223/figures/crc.svg"
+    }
+  }
+}

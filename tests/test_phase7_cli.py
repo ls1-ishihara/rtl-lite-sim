@@ -109,9 +109,37 @@ def test_cli_vcd_and_ascii_output():
                 p.unlink()
 
 
+def test_cli_wavejson_output():
+    chart_path = pathlib.Path("_tmp_phase7_timing.json")
+    base = ["run", str(EXAMPLE_DIR / "counter.sv"), str(SCENARIO_DIR / "counter_basic.json"), "--wavejson", str(chart_path)]
+    try:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            exit_code = main(base + ["--wavejson-signals", "cnt=count,rst", "--wavejson-start", "1"])
+        assert exit_code == 0, buf.getvalue()
+        chart = json.loads(chart_path.read_text(encoding="utf-8"))
+        assert chart["head"] == {"text": "counter_basic", "tick": 1}
+        assert chart["signal"] == [
+            {"name": "clk", "wave": "p.."},
+            {"name": "cnt", "wave": "===", "data": ["0", "1", "2"]},
+            {"name": "rst", "wave": "0.."},
+        ]
+        chart_path.unlink()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            exit_code = main(base + ["--wavejson-signals", "no_such"])
+        assert exit_code == 1
+        assert "no_such" in buf.getvalue()
+        assert not chart_path.exists()
+    finally:
+        if chart_path.exists():
+            chart_path.unlink()
+
+
 if __name__ == "__main__":
     test_cli_run_passes_and_prints_summary()
     test_cli_run_reports_failure_exit_code()
     test_cli_subprocess_smoke()
     test_cli_vcd_and_ascii_output()
+    test_cli_wavejson_output()
     print("All phase7 tests passed.")

@@ -1,0 +1,341 @@
+{
+  "asis_cli": [
+    {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/crc.v --json",
+      "exit": 1,
+      "tail": [
+        "    return f.read()",
+        "           ~~~~~~^^",
+        "  File \"<frozen codecs>\", line 325, in decode",
+        "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa1 in position 74: invalid start byte"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/udp_send.v --json",
+      "exit": 1,
+      "tail": [
+        "    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)",
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('COMMA', ',') at line 67, column 24.",
+        "Expected one of: ",
+        "\t* SEMICOLON"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/udp_receive.v --json",
+      "exit": 1,
+      "tail": [
+        "    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)",
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('COMMA', ',') at line 62, column 26.",
+        "Expected one of: ",
+        "\t* SEMICOLON"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/ethernet.v --json",
+      "exit": 0,
+      "tail": [
+        "    \"classification is static and does not prove functional correctness\",",
+        "    \"sequential behavior was not observed\"",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify third_party/Ethernet-design-verilog/ethernet_top.v --json",
+      "exit": 0,
+      "tail": [
+        "    \"classification is static and does not prove functional correctness\",",
+        "    \"sequential behavior was not observed\"",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "command": "python -m rtlsim diagram third_party/Ethernet-design-verilog/crc.v third_party/Ethernet-design-verilog/udp_send.v third_party/Ethernet-design-verilog/udp_receive.v third_party/Ethernet-design-verilog/ethernet.v third_party/Ethernet-design-verilog/ethernet_top.v external_cases/ethernet_udp/trial_20261223/stubs/io_buf.v --top ethernet --out external_cases/ethernet_udp/trial_20261223/work/asis_ethernet.svg",
+      "exit": 1,
+      "tail": [
+        "error: 'utf-8' codec can't decode byte 0xa1 in position 74: invalid start byte"
+      ]
+    },
+    {
+      "command": "python -m rtlsim run third_party/Ethernet-design-verilog/crc.v third_party/Ethernet-design-verilog/udp_send.v third_party/Ethernet-design-verilog/udp_receive.v third_party/Ethernet-design-verilog/ethernet.v third_party/Ethernet-design-verilog/ethernet_top.v external_cases/ethernet_udp/trial_20261223/stubs/io_buf.v external_cases/ethernet_udp/trial_20261223/scenarios/smoke_reset.json --top ethernet",
+      "exit": 1,
+      "tail": [
+        "    return f.read()",
+        "           ~~~~~~^^",
+        "  File \"<frozen codecs>\", line 325, in decode",
+        "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa1 in position 74: invalid start byte"
+      ]
+    }
+  ],
+  "isolation": {
+    "crc.v": [
+      {
+        "stage": "read",
+        "issue": "H7",
+        "error": "UnicodeDecodeError: invalid start byte (byte 74, line 3)",
+        "fix": "decode_gb18030"
+      },
+      {
+        "stage": "parse",
+        "issue": "H3",
+        "error": "UnexpectedToken: Unexpected token Token('INPUT', 'input') at line 10, column 1.",
+        "line": 10,
+        "source": "input Clk;",
+        "fix": "non_ansi_ports"
+      },
+      {
+        "stage": "parse",
+        "issue": "H1",
+        "error": "UnexpectedToken: Unexpected token Token('COMMA', ',') at line 58, column 22.",
+        "line": 58,
+        "source": "always @ (posedge Clk, posedge Reset)",
+        "fix": "async_to_sync"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "udp_send.v": [
+      {
+        "stage": "parse",
+        "issue": "H4",
+        "error": "UnexpectedToken: Unexpected token Token('COMMA', ',') at line 67, column 24.",
+        "line": 67,
+        "source": "localparam\tSUM_CNT\t\t=\t5,",
+        "fix": "split_param_list"
+      },
+      {
+        "stage": "parse",
+        "issue": "H1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'or') at line 123, column 23.",
+        "line": 123,
+        "source": "always @ (posedge clk or negedge rst_n)",
+        "fix": "async_to_sync"
+      },
+      {
+        "stage": "parse",
+        "issue": "H2",
+        "error": "UnexpectedToken: Unexpected token Token('OP_MUL', '*') at line 131, column 11.",
+        "line": 131,
+        "source": "always @ (*)",
+        "fix": "star_paren"
+      },
+      {
+        "stage": "parse",
+        "issue": "H5",
+        "error": "UnexpectedToken: Unexpected token Token('SEMICOLON', ';') at line 218, column 11.",
+        "line": 218,
+        "source": "default: ;",
+        "fix": "empty_statement"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "udp_receive.v": [
+      {
+        "stage": "parse",
+        "issue": "H4",
+        "error": "UnexpectedToken: Unexpected token Token('COMMA', ',') at line 62, column 26.",
+        "line": 62,
+        "source": "localparam\tPRE_CNT\t\t=\t7\t\t,",
+        "fix": "split_param_list"
+      },
+      {
+        "stage": "parse",
+        "issue": "H6",
+        "error": "UnexpectedCharacters: No terminal matches '\\' in the current parser context, at line 123 col 87",
+        "line": 123,
+        "source": "assign\tflag_hrd_idle = (dst_mac_w != DST_MAC && dst_mac_w != BROAD_MAC) ? 1'b1 : 1'b0;\\",
+        "fix": "trailing_backslash"
+      },
+      {
+        "stage": "parse",
+        "issue": "H1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'or') at line 139, column 23.",
+        "line": 139,
+        "source": "always @ (posedge clk or negedge rst_n)",
+        "fix": "async_to_sync"
+      },
+      {
+        "stage": "parse",
+        "issue": "H2",
+        "error": "UnexpectedToken: Unexpected token Token('OP_MUL', '*') at line 147, column 11.",
+        "line": 147,
+        "source": "always @ (*)",
+        "fix": "star_paren"
+      },
+      {
+        "stage": "parse",
+        "issue": "H5",
+        "error": "UnexpectedToken: Unexpected token Token('SEMICOLON', ';') at line 241, column 12.",
+        "line": 241,
+        "source": "default:;",
+        "fix": "empty_statement"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "ethernet.v": [
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "ethernet_top.v": [
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ]
+  },
+  "elaboration_after_shim": [
+    {
+      "top": "ethernet",
+      "io_buf_stub": false,
+      "result": "error",
+      "error": "ElaborationError: 未知のモジュールをインスタンス化しています: io_buf"
+    },
+    {
+      "top": "ethernet",
+      "io_buf_stub": true,
+      "result": "ok",
+      "signals": 183
+    },
+    {
+      "top": "ethernet_top",
+      "io_buf_stub": true,
+      "result": "ok",
+      "signals": 197
+    },
+    {
+      "top": "udp_send",
+      "io_buf_stub": false,
+      "result": "ok",
+      "signals": 65
+    },
+    {
+      "top": "udp_receive",
+      "io_buf_stub": false,
+      "result": "ok",
+      "signals": 58
+    },
+    {
+      "top": "crc",
+      "io_buf_stub": false,
+      "result": "ok",
+      "signals": 8
+    }
+  ],
+  "shim_applied": {
+    "crc.v": {
+      "async_to_sync": [
+        58
+      ],
+      "non_ansi_ports": [
+        5,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        18
+      ]
+    },
+    "udp_send.v": {
+      "async_to_sync": [
+        123
+      ],
+      "star_paren": [
+        131
+      ],
+      "split_param_list": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "empty_statement": [
+        218,
+        248,
+        289,
+        324,
+        337,
+        346,
+        362,
+        423
+      ]
+    },
+    "udp_receive.v": {
+      "async_to_sync": [
+        139
+      ],
+      "star_paren": [
+        147
+      ],
+      "split_param_list": [
+        62,
+        63,
+        64,
+        65,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "empty_statement": [
+        241,
+        276,
+        279
+      ],
+      "trailing_backslash": [
+        123
+      ]
+    },
+    "ethernet.v": {},
+    "ethernet_top.v": {}
+  },
+  "transforms": {
+    "async_to_sync": {
+      "issue": "H1",
+      "note": "非同期リセットを同期リセットへ変える（意味が変わる。リセットを複数サイクル保持すれば解除後は同じ）"
+    },
+    "star_paren": {
+      "issue": "H2",
+      "note": "`@ (*)` を `@*` へ置き換える（意味は同じ）"
+    },
+    "non_ansi_ports": {
+      "issue": "H3",
+      "note": "非 ANSI のポート宣言を ANSI 見出しへ畳む（意味は同じ）"
+    },
+    "split_param_list": {
+      "issue": "H4",
+      "note": "パラメータの列挙を 1 宣言ずつに分ける（意味は同じ）"
+    },
+    "empty_statement": {
+      "issue": "H5",
+      "note": "空文 `default: ;` を `default: begin end` にする（意味は同じ）"
+    },
+    "trailing_backslash": {
+      "issue": "H6",
+      "note": "マクロ外の行末 `\\` を削る（意味は同じ。Quartus は受け付ける）"
+    }
+  }
+}
