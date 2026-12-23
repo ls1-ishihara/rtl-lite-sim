@@ -1,20 +1,18 @@
 """rtl_lite_sim 本体の改修（R2）が PicoRV32 の既存成果を壊していないかを確かめる回帰スクリプト。
 
-tests/ の PicoRV32 系テストは third_party/ をリポジトリの親フォルダから探すため、third_party/ を
-リポジトリ直下に置いたこの環境では何もせずに成功扱いになる（H10）。ここではテストファイルを書き換えずに、
-読み込んだテストモジュールのパス定数をリポジトリ直下の third_party/picorv32 に差し替えて全テスト関数を実行する。
-あわせて、block_diagram_trial_20261209 のブロック図 3 枚を CLI で再生成し、保存済みの SVG とバイト単位で比べる。
+元のワークスペースで使ったテストと図を基準にする。読み込んだテストの入力先をそろえ、ブロック図 3 枚も
+保存済みの SVG とバイト単位で比べる。試行の基準は既定では親の external_cases/picorv32 を使う。
+別の場所に置いた場合は PICO_CASE_DIR と --tests で指定する。
 
 使い方（試行フォルダから）:
     ..\\..\\..\\.venv\\Scripts\\python.exe regress_rtlsim.py --label r2
     ..\\..\\..\\.venv\\Scripts\\python.exe regress_rtlsim.py --label head --src work\\head\\src --tests work\\head\\tests
-（work\\head は `git archive HEAD src tests` を展開したもの）
+（work\\head は元のリポジトリの `git archive 080abfb src tests` を展開したもの）
 """
 from __future__ import annotations
 
 import argparse
 import importlib.util
-import json
 import os
 import subprocess
 import sys
@@ -22,10 +20,10 @@ import time
 import traceback
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
-PICO = REPO / "third_party" / "picorv32"
-DIAGRAM_CASE = REPO / "external_cases" / "picorv32" / "block_diagram_trial_20261209"
+from common import HERE, PICO_CASE, REPO, THIRD_PARTY, rel, write_json
+
+PICO = THIRD_PARTY / "picorv32"
+DIAGRAM_CASE = PICO_CASE / "block_diagram_trial_20261209"
 PICOSOC_FILES = ["picosoc/picosoc.v", "picorv32.v", "picosoc/spimemio.v", "picosoc/simpleuart.v"]
 PICOSOC_PARAMS = [
     "STACKADDR=1024", "PROGADDR_RESET=1048576", "PROGADDR_IRQ=0", "BARREL_SHIFTER=1", "COMPRESSED_ISA=1",
@@ -36,14 +34,11 @@ DIAGRAMS = {
     "picorv32_core_picosoc_cfg": (PICOSOC_FILES, ["--top", "picorv32"] + [f"--param={p}" for p in PICOSOC_PARAMS]),
     "picorv32_core_default": (["picorv32.v"], ["--top", "picorv32"]),
 }
-# テストモジュールごとの差し替え。third_party の場所を決める定数と、--tests で別の場所のテストを使うときの
-# 入力フォルダ（examples/、external_cases/picorv32/）をリポジトリの実体へ向ける。
-FAKE_ROOT = REPO / "_fake_root_for_parent_lookup"
+# 読み込むテストの版にかかわらず、同じ RTL と試行データを使う。
 PATCHES = {
     "test_classify": {"PICO_PATH": PICO / "picorv32.v", "EXAMPLE_DIR": REPO / "examples"},
-    # ROOT_DIR.parent / "third_party" を REPO 直下へ向ける
-    "test_picorv32_regs_case": {"ROOT_DIR": FAKE_ROOT, "CASE_DIR": REPO / "external_cases" / "picorv32"},
-    "test_verilog_always_comb": {"__file__": str(FAKE_ROOT / "tests" / "test_verilog_always_comb.py")},
+    "test_picorv32_regs_case": {"ROOT_DIR": REPO, "CASE_DIR": PICO_CASE},
+    "test_verilog_always_comb": {"__file__": str(REPO / "tests" / "test_verilog_always_comb.py")},
     "test_verilog_grammar_ext": {"PICORV32_DIR": PICO},
 }
 
@@ -101,22 +96,29 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--label", required=True, help="結果ファイル名に付ける名前（例: r2, head）")
     parser.add_argument("--src", default=str(REPO / "src"), help="使う rtlsim の src フォルダ")
-    parser.add_argument("--tests", default=str(REPO / "tests"), help="使うテストのフォルダ")
+    parser.add_argument("--tests", default=str(REPO.parent / "tests"), help="元のワークスペースのテストフォルダ")
     args = parser.parse_args()
     src = Path(args.src).resolve()
+    tests_dir = Path(args.tests).resolve()
     missing = [str(PICO / f) for f in PICOSOC_FILES if not (PICO / f).exists()]
     if missing:
         print("PicoRV32 のファイルがありません: " + ", ".join(missing), file=sys.stderr)
+        return 2
+    missing = [tests_dir / f"{name}.py" for name in PATCHES if not (tests_dir / f"{name}.py").is_file()]
+    if not DIAGRAM_CASE.is_dir():
+        missing.append(DIAGRAM_CASE)
+    if missing:
+        print("回帰の基準がありません: " + ", ".join(map(str, missing)), file=sys.stderr)
         return 2
     sys.path.insert(0, str(src))
     import rtlsim  # テストモジュールより先に読み込み、指定した src の rtlsim を使わせる
 
     print(f"rtlsim: {Path(rtlsim.__file__).parent}", flush=True)
-    tests = run_tests(Path(args.tests).resolve())
+    tests = run_tests(tests_dir)
     diagrams = run_diagrams(src, HERE / "work" / "regress" / args.label)
     summary = {
         "label": args.label,
-        "rtlsim": str(Path(rtlsim.__file__).parent.relative_to(REPO)),
+        "rtlsim": rel(Path(rtlsim.__file__).parent),
         "tests_passed": sum(t["status"] == "passed" for t in tests),
         "tests_total": len(tests),
         "diagrams_identical": sum(d["identical_to_figure"] for d in diagrams.values()),
@@ -125,14 +127,12 @@ def main() -> int:
         "diagrams": diagrams,
     }
     path = HERE / "results" / "round2" / f"regress_{args.label}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(summary, ensure_ascii=False, indent=2)
-    for form in (str(REPO), REPO.as_posix()):  # ユーザー名を含むローカルパスを記録に残さない
-        text = text.replace(json.dumps(form, ensure_ascii=False)[1:-1], "<repo>")
-    path.write_text(text + "\n", encoding="utf-8")
+    write_json(path, summary)
     print(f"tests {summary['tests_passed']}/{summary['tests_total']}, "
           f"diagrams {summary['diagrams_identical']}/{summary['diagrams_total']} -> {path.relative_to(HERE)}")
-    return 0 if summary["tests_passed"] == summary["tests_total"] else 1
+    return 0 if all(t["status"] == "passed" for t in tests) and all(
+        diagram["returncode"] == 0 and diagram["identical_to_figure"] for diagram in diagrams.values()
+    ) else 1
 
 
 if __name__ == "__main__":

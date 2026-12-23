@@ -14,7 +14,7 @@ from pathlib import Path
 
 from common import HERE, REPO, WORK, write_json
 
-VENDOR_JS = REPO / "external_cases" / "picorv32" / "flow_trial_20261119" / "wavedrom_vendor" / "wavedrom-3.8.0.min.js"
+VENDOR_JS = HERE / "wavedrom_vendor" / "wavedrom-3.8.0.min.js"
 LANE_CHARS = set("01=.pxzhlnPNHL|")
 
 BOOTSTRAP = r"""<script>

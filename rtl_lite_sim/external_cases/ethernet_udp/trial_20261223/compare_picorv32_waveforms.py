@@ -3,22 +3,20 @@
 R2 でパラメータを宣言幅で展開するようにしたため、パラメータ信号の幅が変わる。それ以外の信号の値が
 全サイクルで変わらないことを、波形（waveform）とエッジ直前の波形（pre_edge_waveform）の両方で確かめる。
 
-使い方（試行フォルダから。work\\head は `git archive HEAD src tests` を展開したもの）:
+使い方（試行フォルダから。work\\head は元のリポジトリの `git archive 080abfb src tests` を展開したもの）:
     ..\\..\\..\\.venv\\Scripts\\python.exe compare_picorv32_waveforms.py work\\head\\src ..\\..\\..\\src
 """
 from __future__ import annotations
 
-import json
 import os
 import pickle
 import subprocess
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
-RTL = REPO / "third_party" / "picorv32" / "picorv32.v"
-CASE = REPO / "external_cases" / "picorv32"
+from common import HERE, PICO_CASE, REPO, THIRD_PARTY, WORK, rel, write_json
+
+RTL = THIRD_PARTY / "picorv32" / "picorv32.v"
 SCENARIOS = ["picorv32_reset_smoke.json", "picorv32_ez_memory.json"]
 
 
@@ -27,7 +25,7 @@ def dump(out: Path) -> None:
 
     data = {}
     for name in SCENARIOS:
-        result = run_scenario_file(RTL, CASE / name)
+        result = run_scenario_file(RTL, PICO_CASE / name)
         sim = result.simulator
         data[name] = {"passed": result.passed, "wf": result.waveform, "pe": sim.pre_edge_waveform(), "info": sim.signal_info()}
     out.write_bytes(pickle.dumps(data))
@@ -58,16 +56,15 @@ def main() -> int:
         dump(Path(sys.argv[2]))
         return 0
     base_src, new_src = (Path(p).resolve() for p in sys.argv[1:3])
-    work = HERE / "work"
-    work.mkdir(exist_ok=True)
+    WORK.mkdir(exist_ok=True)
     dumps = []
     for label, src in (("base", base_src), ("new", new_src)):
-        path = work / f"picorv32_wf_{label}.pkl"
+        path = WORK / f"picorv32_wf_{label}.pkl"
         env = dict(os.environ, PYTHONPATH=str(src), PYTHONIOENCODING="utf-8")
         subprocess.run([sys.executable, __file__, "--dump", str(path)], cwd=str(REPO), env=env, check=True)
         dumps.append(pickle.loads(path.read_bytes()))
     base, new = dumps
-    report = {"base_src": str(base_src.relative_to(REPO)), "new_src": str(new_src.relative_to(REPO)), "scenarios": {}}
+    report = {"base_src": rel(base_src), "new_src": rel(new_src), "scenarios": {}}
     for name in SCENARIOS:
         a, b = base[name], new[name]
         report["scenarios"][name] = {
@@ -79,8 +76,7 @@ def main() -> int:
             "value_diffs_pre_edge": value_diffs(a["pe"], b["pe"]),
         }
     out = HERE / "results" / "round2" / "picorv32_waveform_diff.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json(out, report)
     for name, entry in report["scenarios"].items():
         print(f"{name}: passed={entry['passed']} width_changes={len(entry['width_changes'])} "
               f"value_diffs={entry['value_diffs_waveform']}")

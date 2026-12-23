@@ -1,11 +1,12 @@
 // rtl_lite_sim PicoRV32段階対応文法: 組み合わせ+順序回路+階層+Verilog互換構文の一部
+// (assign左辺の選択/連結、インスタンス接続の式/未接続、casez/casex、?桁リテラルを含む)
 start: module+
 
 module: "module" NAME [parameter_header] "(" [port_list] ")" ";" item* "endmodule"
 
 parameter_header: "#" "(" [header_param_list] ")"
 header_param_list: header_param ("," header_param)*
-header_param: "parameter" ["integer"] [range] NAME "=" expr
+header_param: "parameter" [INTEGER] [range] NAME "=" expr
 
 port_list: port_entry ("," port_entry)*
 ?port_entry: port
@@ -20,6 +21,7 @@ net_kind: WIRE | REG | LOGIC
 range: "[" expr ":" expr "]"
 
 ?item: net_decl
+        | port_decl
         | net_assign_decl
      | assign_stmt
      | always_ff_block
@@ -32,15 +34,18 @@ range: "[" expr ":" expr "]"
      | instance_stmt
 
 net_decl: net_kind [range] decl_name_list ";"
+// 非ANSI形式のポート宣言（module m(a, b); input a; output reg [7:0] b;）
+port_decl: direction [net_kind] [range] name_list ";"
 net_assign_decl: net_kind [range] NAME "=" expr ";"
 decl_name_list: decl_name ("," decl_name)*
 ?decl_name: NAME -> scalar_decl_name
                 | NAME range -> memory_decl_name
 name_list: NAME ("," NAME)*
 
-assign_stmt: "assign" NAME "=" expr ";"
+assign_stmt: "assign" lvalue "=" expr ";"
 
-parameter_decl: ("parameter" | "localparam") ["integer"] [range] NAME "=" expr ";"
+parameter_decl: ("parameter" | "localparam") [INTEGER] [range] param_assign ("," param_assign)* ";"
+param_assign: NAME "=" expr
 integer_decl: INTEGER name_list ";"
 initial_block: INITIAL stmt_block
 task_block: TASK NAME ";" stmt_block ENDTASK
@@ -55,12 +60,12 @@ param_override_list: param_override ("," param_override)*
 param_override: "." NAME "(" expr ")"
 
 conn_list: conn ("," conn)*
-conn: "." NAME "(" conn_value ")"
-?conn_value: NAME -> conn_name
-           | INT -> conn_const
+conn: "." NAME "(" [expr] ")"
 
-always_ff_block: ("always_ff" | "always") "@" "(" edge NAME ")" stmt_block
-always_comb_block: ("always_comb" | "always" "@" "*") stmt_block
+always_ff_block: ("always_ff" | "always") "@" "(" event_list ")" stmt_block
+event_list: event_expr (("or" | ",") event_expr)*
+event_expr: edge NAME
+always_comb_block: ("always_comb" | "always" "@" "*" | "always" "@" "(" "*" ")") stmt_block
 edge: "posedge" -> posedge
     | "negedge" -> negedge
 
@@ -72,6 +77,7 @@ stmt_block: "begin" stmt* "end"
         | for_stmt
      | if_stmt
         | case_stmt
+        | ";" -> empty_stmt
 
 ?lvalue: simple_lvalue
         | "{" lvalue ("," lvalue)* "}" -> concat_lvalue
@@ -89,7 +95,7 @@ for_stmt: FOR "(" blocking_assign_no_semicolon ";" expr ";" blocking_assign_no_s
 
 if_stmt: "if" "(" expr ")" stmt_block ["else" stmt_block]
 
-case_stmt: "case" "(" expr ")" case_item+ "endcase"
+case_stmt: CASE_KW "(" expr ")" case_item+ "endcase"
 case_item: case_labels ":" stmt_block
 case_labels: expr ("," expr)*
            | "default"
@@ -159,15 +165,15 @@ OP_MOD: "%"
 OP_BNOT: "~"
 OP_LNOT: "!"
 
-SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
-UNSIZED_BASED_NUM: /'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ]+/
+SIZED_NUM: /[0-9]+'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ?]+/
+UNSIZED_BASED_NUM: /'\s*[bBhHdDoO]\s*[0-9a-fA-F_xXzZ?]+/
 DEC_NUM: /[0-9]+/
 NUMBER: SIZED_NUM | UNSIZED_BASED_NUM | DEC_NUM
 STRING: /"([^"\\]|\\.)*"/
 
 NAME: /(?!(input|output|inout|wire|reg|logic|integer|initial|for|task|endtask|generate|endgenerate)\b)[A-Za-z_][A-Za-z0-9_]*/
-INT: /[0-9]+/
 
+CASE_KW.10: /case[zx]?\b/
 INPUT.10: /input\b/
 OUTPUT.10: /output\b/
 INOUT.10: /inout\b/
@@ -187,7 +193,8 @@ UNSIGNED.10: "$unsigned"
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//
 PREPROC_LINE: /`[^\n]*/
-ATTRIBUTE: /\(\*(.|\n)*?\*\)/
+// (* ... *) 属性。@(*) の "(*)" を属性の開始と誤認しないよう、"(*" の直後の ")" を除く
+ATTRIBUTE: /\(\*(?!\))(.|\n)*?\*\)/
 
 %import common.WS
 %ignore WS

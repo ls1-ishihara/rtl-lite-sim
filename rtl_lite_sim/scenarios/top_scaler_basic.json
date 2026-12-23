@@ -1,0 +1,11 @@
+{
+  "top": "top_scaler",
+  "description": "パラメータ上書き(SHIFT=2)による左シフト量の確認",
+  "steps": [
+    { "set": { "x": 3 } },
+    { "expect": { "signal": "y", "value": 12, "message": "3 << 2" } },
+
+    { "set": { "x": 10 } },
+    { "expect": { "signal": "y", "value": 40 } }
+  ]
+}

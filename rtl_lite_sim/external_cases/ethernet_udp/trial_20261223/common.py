@@ -8,12 +8,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+THIRD_PARTY = REPO.parent / "third_party"
+PICO_CASE = Path(os.environ.get("PICO_CASE_DIR", REPO.parent / "external_cases" / "picorv32")).resolve()
 SRC = REPO / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-# 対象 RTL のクローン先。既定はワークスペース直下の third_party/（依頼どおりの配置）。
-RTL_DIR = Path(os.environ.get("ETH_RTL_DIR", REPO / "third_party" / "Ethernet-design-verilog"))
+# 外部 RTL は rtl_lite_sim と同じ階層の third_party/ に置く。
+RTL_DIR = Path(os.environ.get("ETH_RTL_DIR", THIRD_PARTY / "Ethernet-design-verilog")).resolve()
 # v1.2（ルート直下）の 5 ファイル。hdl/ は v1.0 の旧版なので使わない。
 RTL_NAMES = ["crc.v", "udp_send.v", "udp_receive.v", "ethernet.v", "ethernet_top.v"]
 STUB_IO_BUF = HERE / "stubs" / "io_buf.v"
@@ -46,9 +48,12 @@ def read_design(paths: list[Path]) -> str:
 
 
 def redact_repo(text: str) -> str:
-    """JSON 文字列中のローカルのリポジトリルート（ユーザー名を含む）を <repo> に置き換える。"""
-    for form in (str(REPO), REPO.as_posix()):
-        text = text.replace(json.dumps(form, ensure_ascii=False)[1:-1], "<repo>")
+    """JSON 文字列中のローカルの絶対パスを置き換える。"""
+    paths = ((RTL_DIR, "<ethernet-rtl>"), (PICO_CASE, "<pico-case>"),
+             (THIRD_PARTY, "<third-party>"), (REPO, "<repo>"))
+    for path, label in paths:
+        for form in (str(path), path.as_posix()):
+            text = text.replace(json.dumps(form, ensure_ascii=False)[1:-1], label)
     return text
 
 
@@ -60,6 +65,6 @@ def write_json(path: Path, data) -> None:
 def rel(path: Path) -> str:
     """記録用に、リポジトリルートからの相対パス（'/' 区切り）を返す。"""
     try:
-        return Path(path).resolve().relative_to(REPO).as_posix()
-    except ValueError:
-        return Path(path).as_posix()
+        return Path(os.path.relpath(path.resolve(), REPO)).as_posix()
+    except ValueError:  # Windows ではドライブが異なると相対パスを作れない。
+        return path.resolve().as_posix()

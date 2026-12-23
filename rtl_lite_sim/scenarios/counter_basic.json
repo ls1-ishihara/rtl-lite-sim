@@ -1,0 +1,19 @@
+{
+  "top": "counter",
+  "description": "同期リセット後にenableでカウントアップすることを確認する",
+  "steps": [
+    { "set": { "rst": 1, "enable": 0 } },
+    { "tick": 1 },
+    { "expect": { "signal": "count", "value": 0 } },
+
+    { "set": { "rst": 0, "enable": 1 } },
+    { "tick": 3 },
+    { "expect": { "signal": "count", "value": 3, "message": "3サイクル後は3" } },
+
+    { "expect_all": [
+        { "signal": "count", "value": "4'b0011" },
+        { "signal": "enable", "value": 1 }
+      ]
+    }
+  ]
+}
