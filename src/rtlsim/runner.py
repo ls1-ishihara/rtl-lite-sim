@@ -8,6 +8,7 @@ from collections.abc import Sequence
 
 from .api import Simulator
 from .scenario import ExpectAllStep, ExpectStep, MemoryModelStep, Scenario, SetStep, TableStep, TickStep, parse_scenario
+from .source_io import read_rtl_text
 
 
 @dataclass
@@ -105,11 +106,8 @@ def run_scenario(rtl_source: str, scenario: Scenario | dict, top: str | None = N
 
     passed = all(check["passed"] for check in checks) if checks else True
     return RunResult(
-        passed=passed,
-        checks=checks,
-        waveform=sim.waveform(),
-        pre_edge_waveform=sim.pre_edge_waveform(),
-        simulator=sim,
+        passed=passed, checks=checks, waveform=sim.waveform(),
+        pre_edge_waveform=sim.pre_edge_waveform(), simulator=sim,
     )
 
 
@@ -122,7 +120,7 @@ def run_scenario_file(
     paths = [rtl_path] if isinstance(rtl_path, (str, Path)) else list(rtl_path)
     if not paths:
         raise ValueError("RTLファイルが1つ以上必要です")
-    rtl_source = "\n".join(Path(path).read_text(encoding="utf-8") for path in paths)
+    rtl_source = "\n".join(read_rtl_text(path) for path in paths)
     scenario_data = json.loads(Path(scenario_path).read_text(encoding="utf-8"))
     return run_scenario(rtl_source, scenario_data, top=top)
 

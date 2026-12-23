@@ -1,0 +1,17 @@
+{
+  "top": "counter",
+  "description": "table糖衣構文でrst/enableの推移をまとめて指定する",
+  "steps": [
+    { "table": {
+        "columns": ["rst", "enable"],
+        "rows": [
+          [1, 0],
+          [0, 1],
+          [0, 1],
+          [0, 1]
+        ]
+      }
+    },
+    { "expect": { "signal": "count", "value": 3 } }
+  ]
+}

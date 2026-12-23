@@ -15,6 +15,7 @@ from lark import Lark, Tree
 from lark.exceptions import LarkError, UnexpectedInput, VisitError
 
 from . import parser as rp
+from .source_io import read_rtl_text
 from .ast_nodes import (
     BinOp,
     BitSelect,
@@ -264,6 +265,7 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
             node = transformer.transform(item)
             kind = "always_ff"
             reads.add(node.clock_signal)
+            reads.update(signal for _, signal in node.async_resets)
             stmts_rw(node.body, reads, writes)
         elif item.data == "always_comb_block":
             node = transformer.transform(item)
@@ -282,7 +284,7 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
     inst_records: list[dict] = []
     for entry in instances:
         inst: Instance = evaluated[entry["name"]]
-        child = modules[inst.module_name].specialize(inst.param_overrides)
+        child = modules[inst.module_name].specialize(inst.param_overrides, inst.param_override_widths)
         ports = []
         for port in child.ports:
             conn = inst.connections.get(port.name)
@@ -353,7 +355,7 @@ def load_scope(paths, top: str | None = None, overrides: dict[str, int] | None =
     文・インスタンスの "file" には、渡したパスを '/' 区切りにした文字列が入る（作図設定 section_file もこの形で指定する）。
     overrides はトップモジュール自身のパラメータ上書き（#(...) 相当）。
     """
-    sources = SourceSet([(Path(p).as_posix(), Path(p).read_text(encoding="utf-8")) for p in paths])
+    sources = SourceSet([(Path(p).as_posix(), read_rtl_text(p)) for p in paths])
     result = parse_sources(sources)
     if not result["ok"]:
         raise ValueError(f"RTL の解析に失敗しました（{result['where']}）: {result['error']}")

@@ -1,0 +1,246 @@
+{
+  "label": "head",
+  "rtlsim": "external_cases\\ethernet_udp\\trial_20261223\\work\\head\\src\\rtlsim",
+  "tests_passed": 33,
+  "tests_total": 33,
+  "diagrams_identical": 3,
+  "diagrams_total": 3,
+  "tests": [
+    {
+      "test": "test_classify.test_extract_features_counter",
+      "status": "passed",
+      "seconds": 0.01,
+      "detail": ""
+    },
+    {
+      "test": "test_classify.test_extract_features_captures_memory_and_hierarchy",
+      "status": "passed",
+      "seconds": 0.01,
+      "detail": ""
+    },
+    {
+      "test": "test_classify.test_classify_representative_examples",
+      "status": "passed",
+      "seconds": 0.01,
+      "detail": ""
+    },
+    {
+      "test": "test_classify.test_classify_hierarchical_control_example",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_classify.test_classify_picorv32_when_clone_exists",
+      "status": "passed",
+      "seconds": 0.24,
+      "detail": ""
+    },
+    {
+      "test": "test_classify.test_classification_result_is_json_ready",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_picorv32_regs_case.test_picorv32_regs_basic_scenario_passes",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_picorv32_regs_case.test_picorv32_regs_waveform_exports",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_picorv32_regs_case.test_full_picorv32_reset_smoke_when_third_party_repo_exists",
+      "status": "passed",
+      "seconds": 0.26,
+      "detail": ""
+    },
+    {
+      "test": "test_picorv32_regs_case.test_full_picorv32_ez_memory_scenario_when_third_party_repo_exists",
+      "status": "passed",
+      "seconds": 0.42,
+      "detail": ""
+    },
+    {
+      "test": "test_picorv32_regs_case.test_parameter_dependent_memory_range_is_resolved",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_picorv32_regs_case.test_generate_if_selects_parameter_enabled_branch",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_picorv32_regs_case.test_x_z_literals_are_mapped_to_zero_in_two_value_model",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_always_star_blocking_assign_executes_immediately",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_attribute_inside_always_star_is_ignored",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_for_loop_executes_in_always_star",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_scalar_part_select_lvalue_assignment",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_memory_part_select_lvalue_assignment",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_concat_lvalue_nonblocking_assignment",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_indexed_part_select_expr_and_lvalue_assignment",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_reduction_operators",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_signed_cast_sign_extends_into_part_assignment",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_conditional_preprocessor_prunes_inactive_blocks",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_always_comb.test_picorv32_parse_progresses_past_generate_to_always_star",
+      "status": "passed",
+      "seconds": 0.22,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_instance_connection_expressions",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_constant_on_output_port_is_rejected",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_partial_and_concat_assigns_are_merged",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_overlapping_partial_assigns_are_rejected",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_casez_and_casex_wildcards",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_preprocessor_macros_and_elsif",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_preprocessor_rejects_unbalanced_directives",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_parameter_specialization_per_instance",
+      "status": "passed",
+      "seconds": 0.0,
+      "detail": ""
+    },
+    {
+      "test": "test_verilog_grammar_ext.test_picosoc_sources_load_as_is",
+      "status": "passed",
+      "seconds": 0.34,
+      "detail": ""
+    }
+  ],
+  "diagrams": {
+    "picosoc_level1": {
+      "returncode": 0,
+      "seconds": 1.64,
+      "identical_to_figure": true,
+      "stdout": [
+        "module: picosoc  style: ortho",
+        "blocks: 13  edges: 19  size: 2402x975",
+        "bends: total=8 max=2  straight_edges=15  crossings=6  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\regress\\head\\picosoc_level1.svg"
+      ],
+      "stderr": ""
+    },
+    "picorv32_core_picosoc_cfg": {
+      "returncode": 0,
+      "seconds": 6.13,
+      "identical_to_figure": true,
+      "stdout": [
+        "module: picorv32  style: ortho",
+        "blocks: 19  edges: 34  size: 3224x2004",
+        "bends: total=16 max=2  straight_edges=26  crossings=16  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\regress\\head\\picorv32_core_picosoc_cfg.svg"
+      ],
+      "stderr": ""
+    },
+    "picorv32_core_default": {
+      "returncode": 0,
+      "seconds": 2.05,
+      "identical_to_figure": true,
+      "stdout": [
+        "module: picorv32  style: ortho",
+        "blocks: 16  edges: 24  size: 2509x1336",
+        "bends: total=4 max=2  straight_edges=22  crossings=3  overlaps=0  through_blocks=0",
+        "diagram written to <repo>\\external_cases\\ethernet_udp\\trial_20261223\\work\\regress\\head\\picorv32_core_default.svg"
+      ],
+      "stderr": ""
+    }
+  }
+}

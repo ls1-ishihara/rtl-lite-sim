@@ -1,0 +1,14 @@
+{
+  "top": "bit_reverse",
+  "description": "8bit入力のビット順を反転する組み合わせ回路の確認",
+  "steps": [
+    { "set": { "in": "8'b00000001" } },
+    { "expect": { "signal": "out", "value": "8'b10000000" } },
+
+    { "set": { "in": "8'b11000000" } },
+    { "expect": { "signal": "out", "value": "8'b00000011" } },
+
+    { "set": { "in": "8'b10110001" } },
+    { "expect": { "signal": "out", "value": "8'b10001101" } }
+  ]
+}

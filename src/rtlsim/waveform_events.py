@@ -107,14 +107,13 @@ def extract_waveform_events(
 
 
 def extract_events_for_classification(
-    classification,
-    waveform: list[dict],
-    pre_edge_waveform: list[dict] | None = None,
+    classification, waveform: list[dict], pre_edge_waveform: list[dict] | None = None
 ) -> dict:
     """ClassificationResultの推奨方針に従って、利用可能なイベントを抽出する。
 
-    CPUのvalid/ready転送はedge直前の値で数える。pre_edge_waveformがあれば優先し、
-    なければpost-edge波形を使うが取りこぼし警告を付ける。
+    CPUのvalid/ready転送はエッジ直前の値が必要なため、`pre_edge_waveform`
+    （`Simulator.pre_edge_waveform()`/`RunResult.pre_edge_waveform`）を渡すと正しく数えられる。
+    省略時はエッジ後の波形を使い、結果に`transaction_sampling: "post_edge"`と取りこぼし警告を付ける。
     """
     features = classification.features
     names = {name.lower() for name in features.get("port_names", [])}
@@ -124,9 +123,7 @@ def extract_events_for_classification(
             transaction_pair=("mem_valid", "mem_ready"),
         )
         events["pulses"] = {
-            name: extract_pulses(waveform, name)
-            for name in ("resetn", "trap")
-            if name in names
+            name: extract_pulses(waveform, name) for name in ("resetn", "trap") if name in names
         }
         if pre_edge_waveform is not None:
             events["transaction_sampling"] = "pre_edge"

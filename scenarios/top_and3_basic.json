@@ -1,0 +1,17 @@
+{
+  "top": "top_and3",
+  "description": "2段のand_gateインスタンスによる3入力ANDの真理値表を確認する",
+  "steps": [
+    { "set": { "a": 0, "b": 0, "c": 0 } },
+    { "expect": { "signal": "y", "value": 0 } },
+
+    { "set": { "a": 1, "b": 1, "c": 0 } },
+    { "expect": { "signal": "y", "value": 0 } },
+
+    { "set": { "a": 1, "b": 1, "c": 1 } },
+    { "expect": { "signal": "y", "value": 1 } },
+
+    { "set": { "a": 1, "b": 0, "c": 1 } },
+    { "expect": { "signal": "y", "value": 0 } }
+  ]
+}

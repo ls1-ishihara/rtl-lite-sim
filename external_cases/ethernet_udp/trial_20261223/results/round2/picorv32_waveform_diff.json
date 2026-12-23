@@ -1,0 +1,350 @@
+{
+  "base_src": "external_cases\\ethernet_udp\\trial_20261223\\work\\head\\src",
+  "new_src": "src",
+  "scenarios": {
+    "picorv32_reset_smoke.json": {
+      "passed": [
+        true,
+        true
+      ],
+      "waveform_entries": [
+        10,
+        10
+      ],
+      "width_changes": {
+        "BARREL_SHIFTER": [
+          32,
+          1
+        ],
+        "CATCH_ILLINSN": [
+          32,
+          1
+        ],
+        "CATCH_MISALIGN": [
+          32,
+          1
+        ],
+        "COMPRESSED_ISA": [
+          32,
+          1
+        ],
+        "ENABLE_COUNTERS": [
+          32,
+          1
+        ],
+        "ENABLE_COUNTERS64": [
+          32,
+          1
+        ],
+        "ENABLE_DIV": [
+          32,
+          1
+        ],
+        "ENABLE_FAST_MUL": [
+          32,
+          1
+        ],
+        "ENABLE_IRQ": [
+          32,
+          1
+        ],
+        "ENABLE_IRQ_QREGS": [
+          32,
+          1
+        ],
+        "ENABLE_IRQ_TIMER": [
+          32,
+          1
+        ],
+        "ENABLE_MUL": [
+          32,
+          1
+        ],
+        "ENABLE_PCPI": [
+          32,
+          1
+        ],
+        "ENABLE_REGS_16_31": [
+          32,
+          1
+        ],
+        "ENABLE_REGS_DUALPORT": [
+          32,
+          1
+        ],
+        "ENABLE_TRACE": [
+          32,
+          1
+        ],
+        "LATCHED_MEM_RDATA": [
+          32,
+          1
+        ],
+        "REGS_INIT_ZERO": [
+          32,
+          1
+        ],
+        "TRACE_ADDR": [
+          32,
+          36
+        ],
+        "TRACE_BRANCH": [
+          32,
+          36
+        ],
+        "TRACE_IRQ": [
+          32,
+          36
+        ],
+        "TWO_CYCLE_ALU": [
+          32,
+          1
+        ],
+        "TWO_CYCLE_COMPARE": [
+          32,
+          1
+        ],
+        "TWO_STAGE_SHIFT": [
+          32,
+          1
+        ],
+        "WITH_PCPI": [
+          32,
+          1
+        ],
+        "cpu_state_exec": [
+          32,
+          8
+        ],
+        "cpu_state_fetch": [
+          32,
+          8
+        ],
+        "cpu_state_ld_rs1": [
+          32,
+          8
+        ],
+        "cpu_state_ld_rs2": [
+          32,
+          8
+        ],
+        "cpu_state_ldmem": [
+          32,
+          8
+        ],
+        "cpu_state_shift": [
+          32,
+          8
+        ],
+        "cpu_state_stmem": [
+          32,
+          8
+        ],
+        "cpu_state_trap": [
+          32,
+          8
+        ]
+      },
+      "value_diffs_waveform": {
+        "TRACE_ADDR": [
+          "0x0",
+          "0x200000000"
+        ],
+        "TRACE_BRANCH": [
+          "0x0",
+          "0x100000000"
+        ],
+        "TRACE_IRQ": [
+          "0x0",
+          "0x800000000"
+        ]
+      },
+      "value_diffs_pre_edge": {
+        "TRACE_ADDR": [
+          "0x0",
+          "0x200000000"
+        ],
+        "TRACE_BRANCH": [
+          "0x0",
+          "0x100000000"
+        ],
+        "TRACE_IRQ": [
+          "0x0",
+          "0x800000000"
+        ]
+      }
+    },
+    "picorv32_ez_memory.json": {
+      "passed": [
+        true,
+        true
+      ],
+      "waveform_entries": [
+        82,
+        82
+      ],
+      "width_changes": {
+        "BARREL_SHIFTER": [
+          32,
+          1
+        ],
+        "CATCH_ILLINSN": [
+          32,
+          1
+        ],
+        "CATCH_MISALIGN": [
+          32,
+          1
+        ],
+        "COMPRESSED_ISA": [
+          32,
+          1
+        ],
+        "ENABLE_COUNTERS": [
+          32,
+          1
+        ],
+        "ENABLE_COUNTERS64": [
+          32,
+          1
+        ],
+        "ENABLE_DIV": [
+          32,
+          1
+        ],
+        "ENABLE_FAST_MUL": [
+          32,
+          1
+        ],
+        "ENABLE_IRQ": [
+          32,
+          1
+        ],
+        "ENABLE_IRQ_QREGS": [
+          32,
+          1
+        ],
+        "ENABLE_IRQ_TIMER": [
+          32,
+          1
+        ],
+        "ENABLE_MUL": [
+          32,
+          1
+        ],
+        "ENABLE_PCPI": [
+          32,
+          1
+        ],
+        "ENABLE_REGS_16_31": [
+          32,
+          1
+        ],
+        "ENABLE_REGS_DUALPORT": [
+          32,
+          1
+        ],
+        "ENABLE_TRACE": [
+          32,
+          1
+        ],
+        "LATCHED_MEM_RDATA": [
+          32,
+          1
+        ],
+        "REGS_INIT_ZERO": [
+          32,
+          1
+        ],
+        "TRACE_ADDR": [
+          32,
+          36
+        ],
+        "TRACE_BRANCH": [
+          32,
+          36
+        ],
+        "TRACE_IRQ": [
+          32,
+          36
+        ],
+        "TWO_CYCLE_ALU": [
+          32,
+          1
+        ],
+        "TWO_CYCLE_COMPARE": [
+          32,
+          1
+        ],
+        "TWO_STAGE_SHIFT": [
+          32,
+          1
+        ],
+        "WITH_PCPI": [
+          32,
+          1
+        ],
+        "cpu_state_exec": [
+          32,
+          8
+        ],
+        "cpu_state_fetch": [
+          32,
+          8
+        ],
+        "cpu_state_ld_rs1": [
+          32,
+          8
+        ],
+        "cpu_state_ld_rs2": [
+          32,
+          8
+        ],
+        "cpu_state_ldmem": [
+          32,
+          8
+        ],
+        "cpu_state_shift": [
+          32,
+          8
+        ],
+        "cpu_state_stmem": [
+          32,
+          8
+        ],
+        "cpu_state_trap": [
+          32,
+          8
+        ]
+      },
+      "value_diffs_waveform": {
+        "TRACE_ADDR": [
+          "0x0",
+          "0x200000000"
+        ],
+        "TRACE_BRANCH": [
+          "0x0",
+          "0x100000000"
+        ],
+        "TRACE_IRQ": [
+          "0x0",
+          "0x800000000"
+        ]
+      },
+      "value_diffs_pre_edge": {
+        "TRACE_ADDR": [
+          "0x0",
+          "0x200000000"
+        ],
+        "TRACE_BRANCH": [
+          "0x0",
+          "0x100000000"
+        ],
+        "TRACE_IRQ": [
+          "0x0",
+          "0x800000000"
+        ]
+      }
+    }
+  }
+}

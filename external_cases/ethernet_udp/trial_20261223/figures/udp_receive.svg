@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="388" viewBox="0 0 960 388" font-family="Meiryo, &#x27;Yu Gothic&#x27;, &#x27;Noto Sans CJK JP&#x27;, sans-serif">
+<defs>
+<marker id="arr2ca02c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2ca02c"/></marker>
+<marker id="arr607d8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker>
+<marker id="arrd62728" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="388" fill="#ffffff"/>
+<text x="30" y="32" font-size="19" font-weight="bold" fill="#212121">udp_receive 第一階層ブロック図（RTL から自動生成）</text>
+<text x="30" y="54" font-size="12" fill="#455a64">clk は全ブロックへ分配されるため図から省略。</text>
+<rect x="319.1" y="85.0" width="304.5" height="167.0" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="329.1" y="77.0" font-size="13" font-weight="bold" fill="#546e7a">udp_receive</text>
+<path d="M597.6,168.0 L737.6,168.0" fill="none" stroke="#d62728" stroke-width="6.00" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>DF, MF, data_o, ip_header, mac, rx_data_len, rx_total_len, src_addr, src_mac, src_port, udp_header, update</title></path>
+<path d="M205.1,168.0 L345.1,168.0" fill="none" stroke="#607d8b" stroke-width="3.79" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>e_rxdv, rst_n, rxd</title></path>
+<rect x="40.0" y="127.0" width="165.1" height="83.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="122.5" y="151.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">その他ポート（入力）</text>
+<text x="122.5" y="168.0" font-size="11" text-anchor="middle" fill="#455a64">e_rxdv</text>
+<text x="122.5" y="183.0" font-size="11" text-anchor="middle" fill="#455a64">rst_n</text>
+<text x="122.5" y="198.0" font-size="11" text-anchor="middle" fill="#455a64">rxd</text>
+<rect x="737.6" y="97.0" width="165.1" height="143.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="820.1" y="121.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">その他ポート（出力）</text>
+<text x="820.1" y="138.0" font-size="11" text-anchor="middle" fill="#455a64">DF</text>
+<text x="820.1" y="153.0" font-size="11" text-anchor="middle" fill="#455a64">MF</text>
+<text x="820.1" y="168.0" font-size="11" text-anchor="middle" fill="#455a64">data_o</text>
+<text x="820.1" y="183.0" font-size="11" text-anchor="middle" fill="#455a64">ip_header</text>
+<text x="820.1" y="198.0" font-size="11" text-anchor="middle" fill="#455a64">mac</text>
+<text x="820.1" y="213.0" font-size="11" text-anchor="middle" fill="#455a64">rx_data_len</text>
+<text x="820.1" y="228.0" font-size="11" text-anchor="middle" fill="#455a64">…他6</text>
+<rect x="345.1" y="134.0" width="252.5" height="68.0" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8"/>
+<text x="471.3" y="158.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">グルー論理: DF, MF, cnt, …他19</text>
+<text x="471.3" y="175.0" font-size="11" text-anchor="middle" fill="#455a64">assign×23 / always(FF)×4 / always@*×1</text>
+<text x="471.3" y="190.0" font-size="11" text-anchor="middle" fill="#455a64">udp_receive.v:87–284</text>
+<circle cx="667.6" cy="168.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="667.6" y="171.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<circle cx="275.1" cy="168.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="275.1" y="171.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<line x1="30" y1="278.0" x2="930.0" y2="278.0" stroke="#cfd8dc"/>
+<text x="30" y="298.0" font-size="13" font-weight="bold" fill="#37474f">エッジ凡例（番号 = 図中のバッジ。実線: 左→右、破線: 右→左に戻る接続。線幅 ∝ log2(ビット幅)）</text>
+<circle cx="40" cy="316.0" r="9" fill="#607d8b"/>
+<text x="40" y="320.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="58" y="320.0" font-size="11" fill="#263238">その他ポート（入力） → グルー論理: DF, MF, cnt, …他19（10 bit）: e_rxdv, rst_n, rxd</text>
+<circle cx="40" cy="336.0" r="9" fill="#d62728"/>
+<text x="40" y="340.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="58" y="340.0" font-size="11" fill="#263238">グルー論理: DF, MF, cnt, …他19 → その他ポート（出力）（477 bit）: DF, MF, data_o, ip_header, mac, rx_data_len, rx_total_len, src_addr,</text>
+<text x="58" y="356.0" font-size="11" fill="#263238">src_mac, src_port, udp_header, update</text>
+</svg>

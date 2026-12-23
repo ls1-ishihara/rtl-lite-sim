@@ -1,0 +1,132 @@
+{
+  "dut": "ethernet",
+  "config": {
+    "payload_len": 16,
+    "dst_mac": "00003501fec0",
+    "dst_addr": "c0a80002",
+    "dst_port": 8000,
+    "DF": 1,
+    "MF": 0
+  },
+  "start_cycle": 5,
+  "tx": {
+    "length": 70,
+    "expected_length": 70,
+    "field_diffs": [
+      {
+        "field": "src_mac",
+        "offset": 14,
+        "expected": "00 0a 35 01 fe c0",
+        "actual": "35 01 fe c0 00 00"
+      },
+      {
+        "field": "ip.ver_ihl",
+        "offset": 22,
+        "expected": "45",
+        "actual": "05"
+      },
+      {
+        "field": "ip.checksum",
+        "offset": 32,
+        "expected": "79 6c",
+        "actual": "b9 6c"
+      },
+      {
+        "field": "fcs",
+        "offset": 66,
+        "expected": "34 04 38 4b",
+        "actual": "ad bf e2 f7"
+      }
+    ],
+    "ip_checksum": {
+      "sent": "b96c",
+      "full_fold_over_sent_header": "b96c",
+      "single_fold_over_sent_header": "b96c"
+    },
+    "fcs": {
+      "sent": "ad bf e2 f7",
+      "variants": {
+        "standard": "03 c2 25 67",
+        "standard_dup_crc1": "03 c2 25 67",
+        "without_last_byte": "ad bf e2 f7",
+        "without_last_byte_dup_crc1": "ad bf e2 f7"
+      },
+      "matches": [
+        "without_last_byte",
+        "without_last_byte_dup_crc1"
+      ]
+    },
+    "passed": false,
+    "start_cycle": 7,
+    "end_cycle": 76,
+    "frames": 1,
+    "dv_tx_cycles": 17,
+    "data_tx_requests": 17
+  },
+  "tx_bytes": "55 55 55 55 55 55 55 d5 00 00 35 01 fe c0 35 01 fe c0 00 00 08 00 05 00 00 2c 00 00 40 00 80 11 b9 6c c0 a8 00 02 c0 a8 00 02 1f 40 1f 40 00 18 00 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 ad bf e2 f7",
+  "rx": {
+    "bytes_received": 16,
+    "payload_ok": true,
+    "outputs_at_last_update": {
+      "src_mac": {
+        "actual": "3501fec00000",
+        "expected": "a3501fec0",
+        "match": false,
+        "equals": []
+      },
+      "src_addr": {
+        "actual": "c0a80002",
+        "expected": "c0a80002",
+        "match": true,
+        "equals": []
+      },
+      "src_port": {
+        "actual": "1f40",
+        "expected": "1f40",
+        "match": true,
+        "equals": [
+          "dst_port"
+        ]
+      },
+      "rx_total_len": {
+        "actual": "c0a8",
+        "expected": "2c",
+        "match": false,
+        "equals": [
+          "dst_ip_upper16"
+        ]
+      },
+      "rx_data_len": {
+        "actual": "1f40",
+        "expected": "18",
+        "match": false,
+        "equals": [
+          "dst_port"
+        ]
+      },
+      "DF_rx": {
+        "actual": "1",
+        "expected": "1",
+        "match": true,
+        "equals": [
+          "src_ip_bit1"
+        ]
+      },
+      "MF_rx": {
+        "actual": "0",
+        "expected": "0",
+        "match": true,
+        "equals": [
+          "src_ip_bit2"
+        ]
+      },
+      "r_mac_matches_sent": true,
+      "r_ip_matches_sent": true,
+      "r_udp_matches_sent": true
+    }
+  },
+  "rx_payload": "01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10",
+  "elapsed_s": 0.29,
+  "ticks": 97,
+  "vcd": "external_cases/ethernet_udp/trial_20261223/work/round1/vcd/ethernet_loopback_mac16.vcd"
+}

@@ -1,0 +1,25 @@
+{
+  "top": "alu",
+  "description": "op(2bit)によるcase選択で加減算/AND/ORを検証する",
+  "steps": [
+    { "set": { "rst": 1, "op": 0, "a": 0, "b": 0 } },
+    { "tick": 1 },
+    { "expect": { "signal": "result", "value": 0 } },
+
+    { "set": { "rst": 0, "op": 0, "a": 5, "b": 3 } },
+    { "tick": 1 },
+    { "expect": { "signal": "result", "value": 8, "message": "5+3" } },
+
+    { "set": { "op": 1, "a": 10, "b": 4 } },
+    { "tick": 1 },
+    { "expect": { "signal": "result", "value": 6, "message": "10-4" } },
+
+    { "set": { "op": 2, "a": "8'b00001100", "b": "8'b00001010" } },
+    { "tick": 1 },
+    { "expect": { "signal": "result", "value": "8'b00001000", "message": "AND" } },
+
+    { "set": { "op": 3, "a": "8'b00001100", "b": "8'b00001010" } },
+    { "tick": 1 },
+    { "expect": { "signal": "result", "value": "8'b00001110", "message": "OR" } }
+  ]
+}

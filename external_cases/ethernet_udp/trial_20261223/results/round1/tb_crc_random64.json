@@ -1,0 +1,12 @@
+{
+  "dut": "crc",
+  "bytes": 64,
+  "register_mismatches": [],
+  "mismatch_count": 0,
+  "fcs_from_register": "a1 a2 05 30",
+  "zlib_fcs": "a1 a2 05 30",
+  "passed": true,
+  "elapsed_s": 0.14,
+  "ticks": 67,
+  "vcd": "external_cases/ethernet_udp/trial_20261223/work/round1/vcd/crc_random64.vcd"
+}

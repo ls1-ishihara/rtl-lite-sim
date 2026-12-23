@@ -1,0 +1,69 @@
+{
+  "dut": "udp_receive",
+  "local_mac": "000a3501fec0",
+  "cases": {
+    "normal": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [],
+      "received": "",
+      "expected": "30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "matches_standard_behavior": false,
+      "update_cycles": 0
+    },
+    "broadcast": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [],
+      "received": "",
+      "expected": "30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "matches_standard_behavior": false,
+      "update_cycles": 0
+    },
+    "wrong_mac": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [],
+      "received": "",
+      "expected": "",
+      "matches_standard_behavior": true,
+      "update_cycles": 0
+    },
+    "wrong_port": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [],
+      "received": "",
+      "expected": "",
+      "matches_standard_behavior": true,
+      "update_cycles": 0
+    },
+    "bad_sfd_and_fcs": {
+      "frame_start_cycles": [
+        6
+      ],
+      "updates": [],
+      "received": "",
+      "expected": "",
+      "matches_standard_behavior": true,
+      "update_cycles": 0
+    },
+    "fcs_contains_55_then_next": {
+      "frame_start_cycles": [
+        6,
+        88
+      ],
+      "updates": [],
+      "received": "",
+      "expected": "30 01 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f",
+      "matches_standard_behavior": false,
+      "update_cycles": 0,
+      "trap_fcs": "52 51 a2 55"
+    }
+  },
+  "elapsed_s": 0.32
+}

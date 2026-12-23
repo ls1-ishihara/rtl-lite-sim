@@ -1,0 +1,61 @@
+{
+  "dut": "udp_send",
+  "config": {
+    "payload_len": 16,
+    "dst_addr": "c0a80002",
+    "crc_override": null
+  },
+  "tx": {
+    "length": 70,
+    "expected_length": 70,
+    "field_diffs": [
+      {
+        "field": "src_mac",
+        "offset": 14,
+        "expected": "00 0a 35 01 fe c0",
+        "actual": "35 01 fe c0 00 00"
+      },
+      {
+        "field": "ip.ver_ihl",
+        "offset": 22,
+        "expected": "45",
+        "actual": "05"
+      },
+      {
+        "field": "ip.checksum",
+        "offset": 32,
+        "expected": "79 6c",
+        "actual": "b9 6c"
+      },
+      {
+        "field": "fcs",
+        "offset": 66,
+        "expected": "dc 33 3b bf",
+        "actual": "bb 06 60 00"
+      }
+    ],
+    "ip_checksum": {
+      "sent": "b96c",
+      "full_fold_over_sent_header": "b96c",
+      "single_fold_over_sent_header": "b96c"
+    },
+    "fcs": {
+      "sent": "bb 06 60 00",
+      "variants": {
+        "standard": "eb f5 26 93",
+        "standard_dup_crc1": "eb f5 26 93",
+        "without_last_byte": "bb 06 60 20",
+        "without_last_byte_dup_crc1": "bb 06 60 00"
+      },
+      "matches": [
+        "without_last_byte_dup_crc1"
+      ]
+    },
+    "passed": false
+  },
+  "tx_bytes": "55 55 55 55 55 55 55 d5 00 0a 35 01 fe c0 35 01 fe c0 00 00 08 00 05 00 00 2c 00 00 40 00 80 11 b9 6c c0 a8 00 02 c0 a8 00 02 1f 40 1f 40 00 18 00 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 bb 06 60 00",
+  "same_bytes_as_ethernet_loopback": true,
+  "elapsed_s": 0.07,
+  "ticks": 97,
+  "vcd": "external_cases/ethernet_udp/trial_20261223/work/round1/vcd/udp_send_crcmodel.vcd"
+}

@@ -1,0 +1,37 @@
+{
+  "html": "external_cases/ethernet_udp/trial_20261223/TIMING.html",
+  "vendor_js": "wavedrom_vendor/wavedrom-3.8.0.min.js",
+  "charts": {
+    "eth_rx_data": {
+      "lanes": 8,
+      "periods": 23,
+      "problems": []
+    },
+    "eth_tx_data_fcs": {
+      "lanes": 8,
+      "periods": 26,
+      "problems": []
+    },
+    "eth_tx_start": {
+      "lanes": 8,
+      "periods": 15,
+      "problems": []
+    },
+    "rx_fcs55_loss": {
+      "lanes": 5,
+      "periods": 29,
+      "problems": []
+    },
+    "rx_wrong_port_pulse": {
+      "lanes": 7,
+      "periods": 9,
+      "problems": []
+    },
+    "top_again_busy": {
+      "lanes": 6,
+      "periods": 19,
+      "problems": []
+    }
+  },
+  "all_valid": true
+}

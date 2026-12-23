@@ -43,6 +43,7 @@ class FeatureSummary:
     port_names: list[str] = field(default_factory=list)
     internal_signal_names: list[str] = field(default_factory=list)
     port_widths: dict[str, int] = field(default_factory=dict)
+    port_directions: dict[str, str] = field(default_factory=dict)
     operator_counts: dict[str, int] = field(default_factory=dict)
     statement_counts: dict[str, int] = field(default_factory=dict)
     always_ff_count: int = 0
@@ -77,30 +78,48 @@ class ClassificationResult:
 def recommend_scenario_template(classification: ClassificationResult) -> dict:
     """分類結果から、人間/AIが具体値を埋めて使うシナリオJSON雛形を返す。"""
     top = classification.top
+    ports = classification.features["port_names"]
+    directions = classification.features.get("port_directions", {})
+    # setできるのは入力ポートのみ（出力をsetするとKeyErrorで停止する）
+    inputs = [name for name in ports if directions.get(name, "input") == "input"]
+    notes = ["This is a template, not a proof of functional correctness."]
+    # 全入力0のままだとactive-lowリセットが解除されず、DUTが動作しない
+    release = [name for name in inputs if name.lower() in {"resetn", "rst_n", "rstn", "reset_n", "nreset"}]
+    release_step = [{"set": {name: 1 for name in release}}] if release else []
+    if release:
+        notes.append(f"Active-low reset inputs {release} are released to 1 after the initial ticks.")
+
+    def expect_step(signal: str) -> list[dict]:
+        if signal in ports:
+            return [{"expect": {"signal": signal, "value": 0}}]
+        notes.append(f"Expected signal '{signal}' is absent; add an expect step for a real output port.")
+        return []
+
     if classification.primary_type == "cpu":
         steps = [
-            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"set": {name: 0 for name in inputs}},
             {"tick": 4},
+            *release_step,
             {"memory_model": {"cycles": 40, "max_bytes": 1024, "words": {}}},
-            {"expect": {"signal": "trap", "value": 0}},
+            *expect_step("trap"),
         ]
     elif classification.primary_type == "datapath":
         steps = [
-            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"set": {name: 0 for name in inputs}},
             {"tick": 1},
-            {"expect": {"signal": "out_valid", "value": 0}},
+            *expect_step("out_valid"),
         ]
     elif classification.primary_type in {"control", "timing"}:
         steps = [
-            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"set": {name: 0 for name in inputs}},
             {"tick": 4},
-            {"expect": {"signal": "done", "value": 0}},
+            *expect_step("done"),
         ]
     elif classification.primary_type == "memory":
         steps = [
-            {"set": {name: 0 for name in classification.features["port_names"]}},
+            {"set": {name: 0 for name in inputs}},
             {"tick": 1},
-            {"expect": {"signal": "rdata", "value": 0}},
+            *expect_step("rdata"),
         ]
     else:
         steps = [{"tick": 1}]
@@ -110,7 +129,7 @@ def recommend_scenario_template(classification: ClassificationResult) -> dict:
         "description": f"Generated template for {classification.primary_type}; fill signal values and expectations.",
         "steps": steps,
         "recommended_checks": classification.recommended_checks,
-        "notes": ["This is a template, not a proof of functional correctness."],
+        "notes": notes,
     }
 
 
@@ -245,6 +264,7 @@ def extract_features(source: str, top: str | None = None) -> FeatureSummary:
     features = FeatureSummary(module_name=module.name)
     features.port_names = [port.name for port in module.ports]
     features.port_widths = {port.name: port.width for port in module.ports}
+    features.port_directions = {port.name: port.direction for port in module.ports}
     features.internal_signal_names = [name for net in module.nets for name in net.names]
     features.internal_signal_names += [memory.name for memory in module.memories]
     features.assign_count = len(module.assigns)
