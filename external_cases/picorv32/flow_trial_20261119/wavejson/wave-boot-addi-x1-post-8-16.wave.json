@@ -1,0 +1,136 @@
+{
+  "signal": [
+    [
+      "POST samples",
+      {
+        "name": "cpu_state",
+        "wave": "2...32323",
+        "data": [
+          "40",
+          "20",
+          "8",
+          "40",
+          "20",
+          "2"
+        ]
+      },
+      {
+        "name": "reg_pc",
+        "wave": "2......3.",
+        "data": [
+          "0",
+          "4"
+        ]
+      },
+      {
+        "name": "reg_next_pc",
+        "wave": "2...3..2.",
+        "data": [
+          "0",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "name": "decoder_trigger",
+        "wave": "0..10.10."
+      },
+      {
+        "name": "decoded_imm",
+        "wave": "2...3..2.",
+        "data": [
+          "0",
+          "3fc",
+          "0"
+        ]
+      },
+      {
+        "name": "decoded_rd",
+        "wave": "2..3..2..",
+        "data": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "name": "latched_rd",
+        "wave": "2...3..2.",
+        "data": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "name": "reg_op1",
+        "wave": "2.......3",
+        "data": [
+          "0",
+          "3fc"
+        ]
+      },
+      {
+        "name": "reg_op2",
+        "wave": "2....3..2",
+        "data": [
+          "0",
+          "3fc",
+          "0"
+        ]
+      },
+      {
+        "name": "alu_out",
+        "wave": "2....3.2.",
+        "data": [
+          "0",
+          "3fc",
+          "0"
+        ]
+      },
+      {
+        "name": "alu_out_q",
+        "wave": "2.....3.2",
+        "data": [
+          "0",
+          "3fc",
+          "0"
+        ]
+      },
+      {
+        "name": "latched_stalu",
+        "wave": "0.....10."
+      },
+      {
+        "name": "cpuregs_write",
+        "wave": "0.....10."
+      },
+      {
+        "name": "cpuregs_wrdata",
+        "wave": "2.....32.",
+        "data": [
+          "0",
+          "3fc",
+          "0"
+        ]
+      }
+    ],
+    [
+      "Pre-edge event",
+      {
+        "name": "accepted (Cn)",
+        "wave": "0..10.10."
+      }
+    ]
+  ],
+  "head": {
+    "text": "Boot / addi x1",
+    "tick": 8
+  },
+  "foot": {
+    "text": "POST; buses HEX; accepted=event at Cn; tick index, NOT physical ns"
+  },
+  "config": {
+    "hscale": 2
+  }
+}

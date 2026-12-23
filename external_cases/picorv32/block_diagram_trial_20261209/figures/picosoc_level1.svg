@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2402" height="975" viewBox="0 0 2402 975" font-family="Meiryo, &#x27;Yu Gothic&#x27;, &#x27;Noto Sans CJK JP&#x27;, sans-serif">
+<defs>
+<marker id="arr00897b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00897b"/></marker>
+<marker id="arr17becf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17becf"/></marker>
+<marker id="arr3949ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3949ab"/></marker>
+<marker id="arr5e35b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker>
+<marker id="arr607d8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker>
+<marker id="arr6d4c41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4c41"/></marker>
+<marker id="arr8c564b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c564b"/></marker>
+<marker id="arrc0ca33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0ca33"/></marker>
+<marker id="arre377c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e377c2"/></marker>
+<marker id="arrff7f0e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff7f0e"/></marker>
+</defs>
+<rect x="0" y="0" width="2402" height="975" fill="#ffffff"/>
+<text x="30" y="32" font-size="19" font-weight="bold" fill="#212121">PicoSoC 第一階層ブロック図（RTL から自動生成 / module picosoc 直下）</text>
+<text x="30" y="54" font-size="12" fill="#455a64">clk / resetn は全ブロックへ分配されるため図から省略。</text>
+<text x="30" y="71" font-size="12" fill="#455a64">ブロック = インスタンス / グルー論理（文の読み書き関係で自動クラスタ化）/ 外部ポート群。ブロック名の日本語は人手注記、それ以外は RTL から抽出。</text>
+<rect x="380.6" y="102.0" width="1641.3" height="413.0" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="390.6" y="94.0" font-size="13" font-weight="bold" fill="#546e7a">module picosoc（third_party/picorv32/picosoc/picosoc.v）</text>
+<path d="M1626.0,233.0 L2135.9,233.0" fill="none" stroke="#8c564b" stroke-width="5.88" stroke-opacity="0.85" marker-end="url(#arr8c564b)"><title>iomem_addr, iomem_valid, iomem_wdata, iomem_wstrb</title></path>
+<path d="M1168.9,269.0 L1308.9,269.0" fill="none" stroke="#17becf" stroke-width="5.88" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>mem_addr, mem_valid, mem_wdata, mem_wstrb</title></path>
+<path d="M1800.7,445.0 L1684.0,445.0 L1684.0,307.0 L1626.0,307.0" fill="none" stroke="#00897b" stroke-width="5.82" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arr00897b)"><title>simpleuart_reg_dat_do, simpleuart_reg_dat_wait, simpleuart_reg_div_do</title></path>
+<path d="M1766.0,275.0 L1626.0,275.0" fill="none" stroke="#3949ab" stroke-width="5.82" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arr3949ab)"><title>spimem_rdata, spimem_ready, spimemio_cfgreg_do</title></path>
+<path d="M1168.9,237.0 L1250.9,237.0 L1250.9,156.0 L1769.3,156.0" fill="none" stroke="#17becf" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>mem_addr, mem_wdata</title></path>
+<path d="M1168.9,333.0 L1766.0,333.0" fill="none" stroke="#17becf" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>mem_addr, mem_wdata</title></path>
+<path d="M1308.9,253.0 L1168.9,253.0" fill="none" stroke="#8c564b" stroke-width="5.08" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arr8c564b)"><title>mem_rdata, mem_ready</title></path>
+<path d="M266.6,201.0 L1308.9,201.0" fill="none" stroke="#607d8b" stroke-width="5.08" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>iomem_rdata, iomem_ready</title></path>
+<path d="M583.9,274.0 L723.9,274.0" fill="none" stroke="#ff7f0e" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>irq</title></path>
+<path d="M1168.9,349.0 L1226.9,349.0 L1226.9,461.0 L1800.7,461.0" fill="none" stroke="#17becf" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>mem_wdata</title></path>
+<path d="M1769.3,198.0 L1626.0,198.0" fill="none" stroke="#e377c2" stroke-width="5.05" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arre377c2)"><title>ram_rdata</title></path>
+<path d="M1995.9,331.0 L2152.8,331.0" fill="none" stroke="#3949ab" stroke-width="3.79" stroke-opacity="0.85" marker-end="url(#arr3949ab)"><title>flash_clk, flash_csb, flash_io0_do, flash_io0_oe, flash_io1_do, flash_io1_oe, flash_io2_do, flash_io2_oe, flash_io3_do, flash_io3_oe</title></path>
+<path d="M1626.0,291.0 L1708.0,291.0 L1708.0,429.0 L1800.7,429.0" fill="none" stroke="#8c564b" stroke-width="3.24" stroke-opacity="0.85" marker-end="url(#arr8c564b)"><title>simpleuart.reg_dat_re, simpleuart.reg_dat_we, simpleuart.reg_div_we</title></path>
+<path d="M1626.0,259.0 L1766.0,259.0" fill="none" stroke="#8c564b" stroke-width="3.04" stroke-opacity="0.85" marker-end="url(#arr8c564b)"><title>spimemio.cfgreg_we, spimemio.valid</title></path>
+<path d="M1626.0,182.0 L1769.3,182.0" fill="none" stroke="#8c564b" stroke-width="2.80" stroke-opacity="0.85" marker-end="url(#arr8c564b)"><title>memory.wen</title></path>
+<path d="M249.7,375.0 L1766.0,375.0" fill="none" stroke="#607d8b" stroke-width="2.80" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>flash_io0_di, flash_io1_di, flash_io2_di, flash_io3_di</title></path>
+<path d="M228.9,278.0 L406.6,278.0" fill="none" stroke="#607d8b" stroke-width="2.49" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>irq_5, irq_6, irq_7</title></path>
+<path d="M235.8,477.0 L1800.7,477.0" fill="none" stroke="#607d8b" stroke-width="1.30" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>ser_rx</title></path>
+<path d="M1961.2,453.0 L2166.7,453.0" fill="none" stroke="#00897b" stroke-width="1.30" stroke-opacity="0.85" marker-end="url(#arr00897b)"><title>ser_tx</title></path>
+<rect x="2135.9" y="163.0" width="226.6" height="98.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="2249.2" y="187.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">iomem ユーザ回路I/F（出力）</text>
+<text x="2249.2" y="204.0" font-size="11" text-anchor="middle" fill="#455a64">iomem_addr</text>
+<text x="2249.2" y="219.0" font-size="11" text-anchor="middle" fill="#455a64">iomem_valid</text>
+<text x="2249.2" y="234.0" font-size="11" text-anchor="middle" fill="#455a64">iomem_wdata</text>
+<text x="2249.2" y="249.0" font-size="11" text-anchor="middle" fill="#455a64">iomem_wstrb</text>
+<rect x="40.0" y="154.0" width="226.6" height="68.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="153.3" y="178.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">iomem ユーザ回路I/F（入力）</text>
+<text x="153.3" y="195.0" font-size="11" text-anchor="middle" fill="#455a64">iomem_rdata</text>
+<text x="153.3" y="210.0" font-size="11" text-anchor="middle" fill="#455a64">iomem_ready</text>
+<rect x="77.7" y="252.0" width="151.2" height="53.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="153.3" y="276.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">外部割込み（入力）</text>
+<text x="153.3" y="293.0" font-size="11" text-anchor="middle" fill="#455a64">irq_[5-7]</text>
+<rect x="2166.7" y="419.0" width="165.1" height="53.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="2249.2" y="443.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">シリアル端子（出力）</text>
+<text x="2249.2" y="460.0" font-size="11" text-anchor="middle" fill="#455a64">ser_tx</text>
+<rect x="70.7" y="436.0" width="165.1" height="53.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="153.3" y="460.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">シリアル端子（入力）</text>
+<text x="153.3" y="477.0" font-size="11" text-anchor="middle" fill="#455a64">ser_rx</text>
+<rect x="2152.8" y="291.0" width="192.8" height="98.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="2249.2" y="315.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">SPI Flash 端子（出力）</text>
+<text x="2249.2" y="332.0" font-size="11" text-anchor="middle" fill="#455a64">flash_clk</text>
+<text x="2249.2" y="347.0" font-size="11" text-anchor="middle" fill="#455a64">flash_csb</text>
+<text x="2249.2" y="362.0" font-size="11" text-anchor="middle" fill="#455a64">flash_io[0-3]_do</text>
+<text x="2249.2" y="377.0" font-size="11" text-anchor="middle" fill="#455a64">flash_io[0-3]_oe</text>
+<rect x="56.9" y="343.0" width="192.8" height="53.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="153.3" y="367.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">SPI Flash 端子（入力）</text>
+<text x="153.3" y="384.0" font-size="11" text-anchor="middle" fill="#455a64">flash_io[0-3]_di</text>
+<rect x="723.9" y="225.0" width="445.0" height="136.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="946.4" y="275.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PicoRV32 CPU</text>
+<text x="946.4" y="292.5" font-size="11" text-anchor="middle" fill="#455a64">cpu : picorv32</text>
+<text x="946.4" y="307.5" font-size="11" text-anchor="middle" fill="#455a64">COMPRESSED_ISA=1, ENABLE_MUL=1, ENABLE_DIV=1, ENABLE_IRQ=1</text>
+<text x="946.4" y="322.5" font-size="11" text-anchor="middle" fill="#455a64">picosoc.v:134</text>
+<rect x="1766.0" y="247.0" width="229.9" height="140.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1881.0" y="307.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">XIP SPI Flash コントローラ</text>
+<text x="1881.0" y="324.0" font-size="11" text-anchor="middle" fill="#455a64">spimemio : spimemio</text>
+<text x="1881.0" y="339.0" font-size="11" text-anchor="middle" fill="#455a64">picosoc.v:159</text>
+<rect x="1800.7" y="417.0" width="160.4" height="72.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1881.0" y="443.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">UART</text>
+<text x="1881.0" y="460.0" font-size="11" text-anchor="middle" fill="#455a64">simpleuart : simpleuart</text>
+<text x="1881.0" y="475.0" font-size="11" text-anchor="middle" fill="#455a64">picosoc.v:190</text>
+<rect x="1769.3" y="136.0" width="223.3" height="83.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1881.0" y="160.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">オンチップ SRAM</text>
+<text x="1881.0" y="177.0" font-size="11" text-anchor="middle" fill="#455a64">memory : picosoc_mem</text>
+<text x="1881.0" y="192.0" font-size="11" text-anchor="middle" fill="#455a64">WORDS=256（256×32bit = 1024 B）</text>
+<text x="1881.0" y="207.0" font-size="11" text-anchor="middle" fill="#455a64">picosoc.v:211</text>
+<rect x="406.6" y="233.0" width="177.4" height="83.0" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8"/>
+<text x="495.3" y="257.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">IRQ ベクタ組立</text>
+<text x="495.3" y="274.0" font-size="11" text-anchor="middle" fill="#455a64">irq[31:0] の組立</text>
+<text x="495.3" y="289.0" font-size="11" text-anchor="middle" fill="#455a64">wire初期化×2 / always@*×1</text>
+<text x="495.3" y="304.0" font-size="11" text-anchor="middle" fill="#455a64">picosoc.v:86–89</text>
+<rect x="1308.9" y="170.0" width="317.1" height="149.0" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8"/>
+<text x="1467.5" y="227.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">システムバス制御</text>
+<text x="1467.5" y="244.0" font-size="11" text-anchor="middle" fill="#455a64">アドレスデコード・ready/rdata 選択</text>
+<text x="1467.5" y="259.0" font-size="11" text-anchor="middle" fill="#455a64">assign×6 / wire初期化×3 / 接続式×6 / always(FF)×1</text>
+<text x="1467.5" y="274.0" font-size="11" text-anchor="middle" fill="#455a64">picosoc.v:112–215</text>
+<circle cx="1881.0" cy="233.0" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1881.0" y="236.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">11</text>
+<circle cx="1238.9" cy="269.0" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1238.9" y="272.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<circle cx="1742.4" cy="445.0" r="9.5" fill="#00897b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1742.4" y="448.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">18</text>
+<circle cx="1696.0" cy="275.0" r="9.5" fill="#3949ab" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1696.0" y="278.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">16</text>
+<circle cx="1510.1" cy="156.0" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1510.1" y="159.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<circle cx="1467.5" cy="333.0" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1467.5" y="336.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<circle cx="1259.9" cy="253.0" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1259.9" y="256.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>
+<circle cx="787.8" cy="201.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="787.8" y="204.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<circle cx="653.9" cy="274.0" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="653.9" y="277.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<circle cx="1513.8" cy="461.0" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1513.8" y="464.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<circle cx="1697.6" cy="198.0" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1697.6" y="201.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">15</text>
+<circle cx="2074.4" cy="331.0" r="9.5" fill="#3949ab" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2074.4" y="334.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">17</text>
+<circle cx="1768.3" cy="429.0" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1768.3" y="432.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">14</text>
+<circle cx="1675.0" cy="259.0" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1675.0" y="262.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">13</text>
+<circle cx="1676.1" cy="182.0" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1676.1" y="185.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<circle cx="1007.8" cy="375.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1007.8" y="378.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<circle cx="317.7" cy="278.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="317.7" y="281.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<circle cx="1018.3" cy="477.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1018.3" y="480.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<circle cx="2063.9" cy="453.0" r="9.5" fill="#00897b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2063.9" y="456.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">19</text>
+<line x1="30" y1="541.0" x2="2372.5" y2="541.0" stroke="#cfd8dc"/>
+<text x="30" y="561.0" font-size="13" font-weight="bold" fill="#37474f">エッジ凡例（番号 = 図中のバッジ。実線: 左→右、破線: 右→左に戻る接続。線幅 ∝ log2(ビット幅)）</text>
+<circle cx="40" cy="579.0" r="9" fill="#607d8b"/>
+<text x="40" y="583.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="58" y="583.0" font-size="11" fill="#263238">iomem ユーザ回路I/F（入力） → システムバス制御（33 bit）: iomem_rdata, iomem_ready</text>
+<circle cx="40" cy="599.0" r="9" fill="#607d8b"/>
+<text x="40" y="603.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="58" y="603.0" font-size="11" fill="#263238">外部割込み（入力） → IRQ ベクタ組立（3 bit）: irq_[5-7]</text>
+<circle cx="40" cy="619.0" r="9" fill="#607d8b"/>
+<text x="40" y="623.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="58" y="623.0" font-size="11" fill="#263238">SPI Flash 端子（入力） → XIP SPI Flash コントローラ（4 bit）: flash_io[0-3]_di</text>
+<circle cx="40" cy="639.0" r="9" fill="#607d8b"/>
+<text x="40" y="643.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<text x="58" y="643.0" font-size="11" fill="#263238">シリアル端子（入力） → UART（1 bit）: ser_rx</text>
+<circle cx="40" cy="659.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="663.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<text x="58" y="663.0" font-size="11" fill="#263238">IRQ ベクタ組立 → PicoRV32 CPU（32 bit）: irq</text>
+<circle cx="40" cy="679.0" r="9" fill="#17becf"/>
+<text x="40" y="683.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<text x="58" y="683.0" font-size="11" fill="#263238">PicoRV32 CPU → オンチップ SRAM（64 bit）: mem_addr, mem_wdata</text>
+<circle cx="40" cy="699.0" r="9" fill="#17becf"/>
+<text x="40" y="703.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<text x="58" y="703.0" font-size="11" fill="#263238">PicoRV32 CPU → システムバス制御（69 bit）: mem_addr, mem_valid, mem_wdata, mem_wstrb</text>
+<circle cx="40" cy="719.0" r="9" fill="#17becf"/>
+<text x="40" y="723.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<text x="58" y="723.0" font-size="11" fill="#263238">PicoRV32 CPU → XIP SPI Flash コントローラ（64 bit）: mem_addr, mem_wdata</text>
+<circle cx="40" cy="739.0" r="9" fill="#17becf"/>
+<text x="40" y="743.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<text x="58" y="743.0" font-size="11" fill="#263238">PicoRV32 CPU → UART（32 bit）: mem_wdata</text>
+<circle cx="40" cy="759.0" r="9" fill="#8c564b"/>
+<text x="40" y="763.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<text x="58" y="763.0" font-size="11" fill="#263238">システムバス制御 → オンチップ SRAM（4 bit）: wen(接続式)</text>
+<circle cx="40" cy="779.0" r="9" fill="#8c564b"/>
+<text x="40" y="783.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">11</text>
+<text x="58" y="783.0" font-size="11" fill="#263238">システムバス制御 → iomem ユーザ回路I/F（出力）（69 bit）: iomem_addr, iomem_valid, iomem_wdata, iomem_wstrb</text>
+<circle cx="40" cy="799.0" r="9" fill="#8c564b"/>
+<text x="40" y="803.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>
+<text x="58" y="803.0" font-size="11" fill="#263238">システムバス制御 → PicoRV32 CPU（33 bit）: mem_rdata, mem_ready</text>
+<circle cx="40" cy="819.0" r="9" fill="#8c564b"/>
+<text x="40" y="823.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">13</text>
+<text x="58" y="823.0" font-size="11" fill="#263238">システムバス制御 → XIP SPI Flash コントローラ（5 bit）: cfgreg_we(接続式), valid(接続式)</text>
+<circle cx="40" cy="839.0" r="9" fill="#8c564b"/>
+<text x="40" y="843.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">14</text>
+<text x="58" y="843.0" font-size="11" fill="#263238">システムバス制御 → UART（6 bit）: reg_dat_re(接続式), reg_dat_we(接続式), reg_div_we(接続式)</text>
+<circle cx="40" cy="859.0" r="9" fill="#e377c2"/>
+<text x="40" y="863.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">15</text>
+<text x="58" y="863.0" font-size="11" fill="#263238">オンチップ SRAM → システムバス制御（32 bit）: ram_rdata</text>
+<circle cx="40" cy="879.0" r="9" fill="#3949ab"/>
+<text x="40" y="883.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">16</text>
+<text x="58" y="883.0" font-size="11" fill="#263238">XIP SPI Flash コントローラ → システムバス制御（65 bit）: spimem_rdata, spimem_ready, spimemio_cfgreg_do</text>
+<circle cx="40" cy="899.0" r="9" fill="#3949ab"/>
+<text x="40" y="903.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">17</text>
+<text x="58" y="903.0" font-size="11" fill="#263238">XIP SPI Flash コントローラ → SPI Flash 端子（出力）（10 bit）: flash_clk, flash_csb, flash_io[0-3]_do, flash_io[0-3]_oe</text>
+<circle cx="40" cy="919.0" r="9" fill="#00897b"/>
+<text x="40" y="923.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">18</text>
+<text x="58" y="923.0" font-size="11" fill="#263238">UART → システムバス制御（65 bit）: simpleuart_reg_dat_do, simpleuart_reg_dat_wait, simpleuart_reg_div_do</text>
+<circle cx="40" cy="939.0" r="9" fill="#00897b"/>
+<text x="40" y="943.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">19</text>
+<text x="58" y="943.0" font-size="11" fill="#263238">UART → シリアル端子（出力）（1 bit）: ser_tx</text>
+</svg>

@@ -1,0 +1,85 @@
+[
+ {
+  "case": "picorv32.v 単体",
+  "ok": true,
+  "modules": {
+   "picorv32": {
+    "ports": 27,
+    "instances": []
+   },
+   "picorv32_regs": {
+    "ports": 8,
+    "instances": []
+   },
+   "picorv32_pcpi_mul": {
+    "ports": 10,
+    "instances": []
+   },
+   "picorv32_pcpi_fast_mul": {
+    "ports": 10,
+    "instances": []
+   },
+   "picorv32_pcpi_div": {
+    "ports": 10,
+    "instances": []
+   },
+   "picorv32_axi": {
+    "ports": 32,
+    "instances": [
+     [
+      "axi_adapter",
+      "picorv32_axi_adapter"
+     ],
+     [
+      "picorv32_core",
+      "picorv32"
+     ]
+    ]
+   },
+   "picorv32_axi_adapter": {
+    "ports": 26,
+    "instances": []
+   },
+   "picorv32_wb": {
+    "ports": 24,
+    "instances": [
+     [
+      "picorv32_core",
+      "picorv32"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "case": "simpleuart.v 単体",
+  "ok": true,
+  "modules": {
+   "simpleuart": {
+    "ports": 12,
+    "instances": []
+   }
+  }
+ },
+ {
+  "case": "spimemio.v 単体",
+  "ok": false,
+  "error": "UnexpectedToken: Unexpected token Token('LSQB', '[') at line 86, column 18.",
+  "where": "third_party/picorv32/picosoc/spimemio.v:86",
+  "source_line": "assign cfgreg_do[31] = config_en;"
+ },
+ {
+  "case": "picosoc.v 単体",
+  "ok": false,
+  "error": "UnexpectedToken: Unexpected token Token('OP_AND', '&&') at line 162, column 22.",
+  "where": "third_party/picorv32/picosoc/picosoc.v:162",
+  "source_line": ".valid  (mem_valid && mem_addr >= 4*MEM_WORDS && mem_addr < 32'h 0200_0000),"
+ },
+ {
+  "case": "picosoc 一式（4ファイル連結）",
+  "ok": false,
+  "error": "UnexpectedToken: Unexpected token Token('OP_AND', '&&') at line 162, column 22.",
+  "where": "third_party/picorv32/picosoc/picosoc.v:162",
+  "source_line": ".valid  (mem_valid && mem_addr >= 4*MEM_WORDS && mem_addr < 32'h 0200_0000),"
+ }
+]

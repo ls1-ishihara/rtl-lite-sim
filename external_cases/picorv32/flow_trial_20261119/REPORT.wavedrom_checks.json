@@ -1,0 +1,20 @@
+{
+  "trial-boot": {
+    "lanes": 14,
+    "samples": 16,
+    "values_checked": 224,
+    "sha256": "fa282fed6f8280e2b14f9d696859ec09c34f2ed75219212c7ccb52ec4fadd43b"
+  },
+  "trial-increment": {
+    "lanes": 14,
+    "samples": 12,
+    "values_checked": 168,
+    "sha256": "7c650b9eedb2880cada78bfcbdb3dfb5d97194406bb319f2fbd30fda76e46fdd"
+  },
+  "trial-wait": {
+    "lanes": 14,
+    "samples": 16,
+    "values_checked": 224,
+    "sha256": "50933801f95443b2177fc785f4fa2ac99319aae5c9082cb2702078c61ff31ca8"
+  }
+}

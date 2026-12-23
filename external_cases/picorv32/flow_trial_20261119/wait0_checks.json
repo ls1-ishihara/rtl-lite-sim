@@ -1,0 +1,200 @@
+[
+  {
+    "name": "store_progress",
+    "passed": true,
+    "actual": 10,
+    "expected": ">=4"
+  },
+  {
+    "name": "store_values",
+    "passed": true,
+    "actual": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "name": "store_address_and_mask",
+    "passed": true,
+    "actual": [
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ],
+      [
+        1020,
+        15
+      ]
+    ],
+    "expected": "[1020,15] for every store"
+  },
+  {
+    "name": "load_progress",
+    "passed": true,
+    "actual": 10,
+    "expected": ">=3"
+  },
+  {
+    "name": "load_values",
+    "passed": true,
+    "actual": [
+      [
+        1020,
+        0
+      ],
+      [
+        1020,
+        1
+      ],
+      [
+        1020,
+        2
+      ],
+      [
+        1020,
+        3
+      ],
+      [
+        1020,
+        4
+      ],
+      [
+        1020,
+        5
+      ],
+      [
+        1020,
+        6
+      ],
+      [
+        1020,
+        7
+      ],
+      [
+        1020,
+        8
+      ],
+      [
+        1020,
+        9
+      ]
+    ],
+    "expected": "[1020,0], [1020,1], ..."
+  },
+  {
+    "name": "initial_ifetch_sequence",
+    "passed": true,
+    "actual": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "expected": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ]
+  },
+  {
+    "name": "backward_jump",
+    "passed": true,
+    "actual": 10,
+    "expected": ">=3 fetches of address 8"
+  },
+  {
+    "name": "final_memory",
+    "passed": true,
+    "actual": 9,
+    "expected": 9
+  },
+  {
+    "name": "reset_trap",
+    "passed": true,
+    "actual": 0,
+    "expected": 0
+  },
+  {
+    "name": "trap_stable",
+    "passed": true,
+    "actual": [],
+    "expected": []
+  },
+  {
+    "name": "stalled_payload_stable",
+    "passed": true,
+    "actual": [],
+    "expected": []
+  },
+  {
+    "name": "scenario_replay",
+    "passed": true,
+    "actual": true,
+    "expected": true
+  },
+  {
+    "name": "negative_store_mutation_detected",
+    "passed": true,
+    "actual": [
+      "store_values"
+    ],
+    "expected": "includes store_values"
+  }
+]

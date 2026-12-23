@@ -1,0 +1,320 @@
+[
+ {
+  "step": "T0",
+  "title": "環境確認（外部EDA/作図ツールの有無）",
+  "status": "OK",
+  "time": "2026-12-09T18:25:06",
+  "seconds": 0.007,
+  "python": "3.14.6",
+  "lark": "1.3.1",
+  "tools_in_path": {
+   "yosys": false,
+   "iverilog": false,
+   "verilator": false,
+   "dot": false,
+   "netlistsvg": false
+  },
+  "pyslang_python": true
+ },
+ {
+  "step": "T1",
+  "title": "rtl_lite_sim.parse_source: picorv32.v 単体",
+  "status": "OK",
+  "time": "2026-12-09T18:25:06",
+  "seconds": 0.218,
+  "modules": [
+   "picorv32",
+   "picorv32_regs",
+   "picorv32_pcpi_mul",
+   "picorv32_pcpi_fast_mul",
+   "picorv32_pcpi_div",
+   "picorv32_axi",
+   "picorv32_axi_adapter",
+   "picorv32_wb"
+  ]
+ },
+ {
+  "step": "T1",
+  "title": "rtl_lite_sim.parse_source: simpleuart.v 単体",
+  "status": "OK",
+  "time": "2026-12-09T18:25:06",
+  "seconds": 0.009,
+  "modules": [
+   "simpleuart"
+  ]
+ },
+ {
+  "step": "T1",
+  "title": "rtl_lite_sim.parse_source: spimemio.v 単体",
+  "status": "NG",
+  "time": "2026-12-09T18:25:06",
+  "seconds": 0.006,
+  "error": "UnexpectedToken: Unexpected token Token('LSQB', '[') at line 86, column 18.",
+  "where": "third_party/picorv32/picosoc/spimemio.v:86"
+ },
+ {
+  "step": "T1",
+  "title": "rtl_lite_sim.parse_source: picosoc.v 単体",
+  "status": "NG",
+  "time": "2026-12-09T18:25:06",
+  "seconds": 0.007,
+  "error": "UnexpectedToken: Unexpected token Token('OP_AND', '&&') at line 162, column 22.",
+  "where": "third_party/picorv32/picosoc/picosoc.v:162"
+ },
+ {
+  "step": "T1",
+  "title": "rtl_lite_sim.parse_source: picosoc 一式（4ファイル連結）",
+  "status": "NG",
+  "time": "2026-12-09T18:25:06",
+  "seconds": 0.011,
+  "error": "UnexpectedToken: Unexpected token Token('OP_AND', '&&') at line 162, column 22.",
+  "where": "third_party/picorv32/picosoc/picosoc.v:162"
+ },
+ {
+  "step": "T2",
+  "title": "経路A: picosoc 一式をシム付きで解析",
+  "status": "OK",
+  "time": "2026-12-09T18:25:07",
+  "seconds": 0.923,
+  "stubbed": [
+   "spimemio",
+   "spimemio_xfer"
+  ],
+  "shims": [
+   {
+    "shim": "S1",
+    "action": "macro_expand",
+    "count": 2
+   },
+   {
+    "shim": "S2",
+    "action": "lift_connection_expressions",
+    "count": 9
+   },
+   {
+    "shim": "S3",
+    "error": "UnexpectedToken: Unexpected token Token('LSQB', '[') at line 3397, column 18.",
+    "where": "third_party/picorv32/picosoc/spimemio.v:86",
+    "module": "spimemio",
+    "action": "stub_module_body"
+   },
+   {
+    "shim": "S3",
+    "error": "UnexpectedToken: Unexpected token Token('LPAR', '(') at line 3775, column 10.",
+    "where": "third_party/picorv32/picosoc/spimemio.v:464",
+    "module": "spimemio_xfer",
+    "action": "stub_module_body"
+   }
+  ]
+ },
+ {
+  "step": "T2",
+  "title": "経路A: picosoc.cpu（cpu の #(...) を S4 で反映して再解析）",
+  "status": "OK",
+  "time": "2026-12-09T18:25:08",
+  "seconds": 1.131,
+  "instances": [
+   "pcpi_mul",
+   "pcpi_div",
+   "cpuregs"
+  ]
+ },
+ {
+  "step": "T2",
+  "title": "経路A: picorv32 単体（既定パラメータ）",
+  "status": "OK",
+  "time": "2026-12-09T18:25:09",
+  "seconds": 0.42,
+  "instances": [],
+  "shims": []
+ },
+ {
+  "step": "T3",
+  "title": "経路B: pyslang でエラボレーション・抽出",
+  "status": "OK",
+  "time": "2026-12-09T18:25:09",
+  "seconds": 0.394,
+  "pyslang": "12.2.0",
+  "compilations": [
+   {
+    "top": "picosoc",
+    "diagnostics": 169,
+    "errors": 3,
+    "blocking_errors": 0,
+    "codes": {
+     "ArithOpMismatch": 22,
+     "BitwiseOpMismatch": 7,
+     "CaseDefault": 29,
+     "ConstantConversion": 3,
+     "IntBoolConv": 19,
+     "LogicalOpParentheses": 1,
+     "MisleadingIndentation": 1,
+     "MissingTimeScale": 3,
+     "SignCompare": 3,
+     "SignConversion": 20,
+     "UnconnectedInputPort": 4,
+     "UnconnectedOutputPort": 13,
+     "UnnamedGenerate": 7,
+     "WidthExpand": 27,
+     "WidthTruncate": 10
+    }
+   },
+   {
+    "top": "picorv32",
+    "diagnostics": 92,
+    "errors": 0,
+    "blocking_errors": 0,
+    "codes": {
+     "ArithOpMismatch": 15,
+     "BitwiseOpMismatch": 7,
+     "CaseDefault": 24,
+     "ConstantConversion": 1,
+     "IntBoolConv": 13,
+     "LogicalOpParentheses": 1,
+     "MisleadingIndentation": 1,
+     "SignConversion": 9,
+     "UnnamedGenerate": 7,
+     "WidthExpand": 10,
+     "WidthTruncate": 4
+    }
+   }
+  ],
+  "hierarchy": {
+   "name": "picosoc",
+   "module": "picosoc",
+   "children": [
+    {
+     "name": "cpu",
+     "module": "picorv32",
+     "children": [
+      {
+       "name": "pcpi_mul",
+       "module": "picorv32_pcpi_mul",
+       "children": []
+      },
+      {
+       "name": "pcpi_div",
+       "module": "picorv32_pcpi_div",
+       "children": []
+      },
+      {
+       "name": "cpuregs",
+       "module": "picosoc_regs",
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "spimemio",
+     "module": "spimemio",
+     "children": [
+      {
+       "name": "xfer",
+       "module": "spimemio_xfer",
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "simpleuart",
+     "module": "simpleuart",
+     "children": []
+    },
+    {
+     "name": "memory",
+     "module": "picosoc_mem",
+     "children": []
+    }
+   ]
+  }
+ },
+ {
+  "step": "T4",
+  "title": "経路A と経路B の抽出結果を突き合わせ",
+  "status": "OK",
+  "time": "2026-12-09T18:25:09",
+  "seconds": 0.001,
+  "identical": {
+   "picosoc": true,
+   "picosoc.cpu": true,
+   "picorv32": true
+  },
+  "counts": {
+   "picosoc": {
+    "statements": [
+     19,
+     19
+    ],
+    "instances": [
+     4,
+     4
+    ]
+   },
+   "picosoc.cpu": {
+    "statements": [
+     46,
+     46
+    ],
+    "instances": [
+     3,
+     3
+    ]
+   },
+   "picorv32": {
+    "statements": [
+     51,
+     51
+    ],
+    "instances": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "step": "T5",
+  "title": "作図: figures/picosoc_level1.svg",
+  "status": "OK",
+  "time": "2026-12-09T18:25:09",
+  "seconds": 0.027,
+  "layers": 6,
+  "crossings": 6,
+  "edges": 19,
+  "backward_edges": 4,
+  "blocks": 13,
+  "width": 2452,
+  "height": 950,
+  "edges_identical_to_routeB": true
+ },
+ {
+  "step": "T6",
+  "title": "作図: figures/picorv32_core_picosoc_cfg.svg",
+  "status": "OK",
+  "time": "2026-12-09T18:25:09",
+  "seconds": 0.06,
+  "layers": 9,
+  "crossings": 16,
+  "edges": 34,
+  "backward_edges": 6,
+  "blocks": 19,
+  "width": 3304,
+  "height": 1616,
+  "edges_identical_to_routeB": true
+ },
+ {
+  "step": "T6",
+  "title": "作図: figures/picorv32_core_default.svg",
+  "status": "OK",
+  "time": "2026-12-09T18:25:09",
+  "seconds": 0.048,
+  "layers": 7,
+  "crossings": 3,
+  "edges": 24,
+  "backward_edges": 4,
+  "blocks": 16,
+  "width": 2569,
+  "height": 1316,
+  "edges_identical_to_routeB": true
+ }
+]

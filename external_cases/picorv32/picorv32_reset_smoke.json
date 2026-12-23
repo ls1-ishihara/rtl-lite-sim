@@ -1,0 +1,30 @@
+{
+  "top": "picorv32",
+  "description": "PicoRV32公式testbench_ez.vを参考にした最小reset/fetch smokeシナリオ。現行rtl_lite_simではpicorv32.v本体の構文未対応により実行不可。",
+  "steps": [
+    {
+      "set": {
+        "resetn": 0,
+        "mem_ready": 0,
+        "mem_rdata": 0,
+        "pcpi_wr": 0,
+        "pcpi_rd": 0,
+        "pcpi_wait": 0,
+        "pcpi_ready": 0,
+        "irq": 0
+      }
+    },
+    { "tick": 4 },
+    { "expect": { "signal": "trap", "value": 0, "message": "reset中はtrapしない想定" } },
+
+    {
+      "set": {
+        "resetn": 1,
+        "mem_ready": 1,
+        "mem_rdata": "32'h00000013"
+      }
+    },
+    { "tick": 8 },
+    { "expect": { "signal": "mem_valid", "value": 1, "message": "reset解除後に命令フェッチ要求が出る想定" } }
+  ]
+}

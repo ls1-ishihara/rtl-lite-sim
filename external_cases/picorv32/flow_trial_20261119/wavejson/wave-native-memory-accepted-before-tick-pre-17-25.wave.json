@@ -1,0 +1,91 @@
+{
+  "signal": [
+    [
+      "PRE samples",
+      {
+        "name": "mem_valid",
+        "wave": "1010.1010"
+      },
+      {
+        "name": "mem_ready",
+        "wave": "1010.1010"
+      },
+      {
+        "name": "mem_instr",
+        "wave": "1.0..1.0."
+      },
+      {
+        "name": "mem_addr",
+        "wave": "2.3..2.3.",
+        "data": [
+          "8",
+          "3fc",
+          "c",
+          "3fc"
+        ]
+      },
+      {
+        "name": "mem_wstrb",
+        "wave": "2.3..2...",
+        "data": [
+          "0",
+          "f",
+          "0"
+        ]
+      },
+      {
+        "name": "mem_wdata",
+        "wave": "2........",
+        "data": [
+          "0"
+        ]
+      },
+      {
+        "name": "mem_rdata",
+        "wave": "2.3..2.3.",
+        "data": [
+          "a103",
+          "0",
+          "110113",
+          "0"
+        ]
+      },
+      {
+        "name": "cpu_state",
+        "wave": "2..323..2",
+        "data": [
+          "2",
+          "40",
+          "20",
+          "1",
+          "40"
+        ]
+      },
+      {
+        "name": "reg_pc",
+        "wave": "2...3....",
+        "data": [
+          "4",
+          "8"
+        ]
+      }
+    ],
+    [
+      "Pre-edge event",
+      {
+        "name": "accepted (Cn)",
+        "wave": "1010.1010"
+      }
+    ]
+  ],
+  "head": {
+    "text": "Native memory: accepted BEFORE tick",
+    "tick": 17
+  },
+  "foot": {
+    "text": "PRE; buses HEX; accepted=event at Cn; tick index, NOT physical ns"
+  },
+  "config": {
+    "hscale": 2
+  }
+}

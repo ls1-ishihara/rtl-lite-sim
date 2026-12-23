@@ -1,0 +1,37 @@
+[
+  {
+    "name": "wait0_vcd_roundtrip",
+    "passed": true,
+    "signals": 268,
+    "comparisons": 43416,
+    "mismatches": []
+  },
+  {
+    "name": "wait2_vcd_roundtrip",
+    "passed": true,
+    "signals": 268,
+    "comparisons": 43416,
+    "mismatches": []
+  },
+  {
+    "name": "trial-boot",
+    "passed": true,
+    "lanes": 14,
+    "samples": 16,
+    "values_checked": 224
+  },
+  {
+    "name": "trial-increment",
+    "passed": true,
+    "lanes": 14,
+    "samples": 12,
+    "values_checked": 168
+  },
+  {
+    "name": "trial-wait",
+    "passed": true,
+    "lanes": 14,
+    "samples": 16,
+    "values_checked": 224
+  }
+]

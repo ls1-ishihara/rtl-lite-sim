@@ -1,0 +1,26 @@
+{
+  "wave-boot-addi-x1-post-8-16": {
+    "lanes": 15,
+    "samples": 9,
+    "values_checked": 135,
+    "sha256": "18cf23c92cbe0c8f634ed414d2c24bfcf68fe91de51501a97b0e786320006af6"
+  },
+  "wave-prefetch-store-load-post-15-25": {
+    "lanes": 17,
+    "samples": 11,
+    "values_checked": 187,
+    "sha256": "f762339f90f19112184d750279a430187c73a0f5927b3f0cc3aa2720d101c8a2"
+  },
+  "wave-addi-store-jal-post-25-36": {
+    "lanes": 17,
+    "samples": 12,
+    "values_checked": 204,
+    "sha256": "d1b1dd7563e89077405299cd8664fe5192304585b5bde357a307927495878c7a"
+  },
+  "wave-native-memory-accepted-before-tick-pre-17-25": {
+    "lanes": 10,
+    "samples": 9,
+    "values_checked": 90,
+    "sha256": "2ca3828f33bf6845551b628fd70cbd3667c056981ab4d283e867737b4d093c06"
+  }
+}

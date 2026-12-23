@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3304" height="1616" viewBox="0 0 3304 1616" font-family="Meiryo, &#x27;Yu Gothic&#x27;, &#x27;Noto Sans CJK JP&#x27;, sans-serif">
+<defs>
+<marker id="arr00897b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00897b"/></marker>
+<marker id="arr17becf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17becf"/></marker>
+<marker id="arr1f77b4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker>
+<marker id="arr2ca02c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2ca02c"/></marker>
+<marker id="arr3949ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3949ab"/></marker>
+<marker id="arr5e35b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker>
+<marker id="arr607d8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker>
+<marker id="arr6d4c41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4c41"/></marker>
+<marker id="arr8c564b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c564b"/></marker>
+<marker id="arr9467bd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9467bd"/></marker>
+<marker id="arrc0ca33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0ca33"/></marker>
+<marker id="arrd62728" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+<marker id="arre377c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e377c2"/></marker>
+<marker id="arrf4511e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f4511e"/></marker>
+<marker id="arrff7f0e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff7f0e"/></marker>
+</defs>
+<rect x="0" y="0" width="3304" height="1616" fill="#ffffff"/>
+<text x="30" y="32" font-size="19" font-weight="bold" fill="#212121">PicoRV32 コア内部ブロック図（picosoc の cpu 構成: MUL/DIV 有効・レジスタファイル外付け）</text>
+<text x="30" y="54" font-size="12" fill="#455a64">clk / resetn は全ブロックへ分配されるため図から省略。</text>
+<text x="30" y="71" font-size="12" fill="#455a64">ブロック = ソース中の節見出しコメント（// Memory Interface 等）で区切った文の集まり + 接頭辞規則（alu_*, cpuregs*）+ インスタンス + 外部ポート群。</text>
+<text x="30" y="88" font-size="12" fill="#455a64">パラメータ: picosoc.v の cpu インスタンスの #(...) を反映。</text>
+<rect x="314.8" y="119.0" width="2633.2" height="737.0" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="324.8" y="111.0" font-size="13" font-weight="bold" fill="#546e7a">module picorv32（third_party/picorv32/picorv32.v）— picosoc.cpu として特殊化</text>
+<path d="M1613.3,627.1 C1538.3,627.1 1538.3,592.9 1463.3,592.9" fill="none" stroke="#e377c2" stroke-width="6.00" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arre377c2)"><title>alu_out_q, cpu_state, irq_mask, irq_pending, irq_state, latched_branch, latched_compr, latched_rd, latched_stalu, latched_store, reg_next_pc, reg_out, reg_pc</title></path>
+<path d="M1071.5,567.3 C1146.5,567.3 1146.5,620.5 1221.5,620.5 L1463.3,620.5 C1538.3,620.5 1538.3,646.3 1613.3,646.3" fill="none" stroke="#ff7f0e" stroke-width="6.00" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>compressed_instr, decoded_imm, decoded_imm_j, decoded_rd, decoded_rs2, instr_ecall_ebreak, instr_getq, instr_jal, instr_jalr, instr_lb, instr_lbu, instr_lh, instr_lhu, instr_lui, instr_lw, instr_maskirq, instr_rdcycle, instr_rdcycleh, instr_rdinstr, instr_rdinstrh, instr_retirq, instr_sb, instr_setq, instr_sh, instr_sll, instr_slli, instr_sra, instr_srai, instr_srl, instr_srli, instr_sw, instr_timer, instr_trap, instr_waitirq, is_beq_bne_blt_bge_bltu_bgeu, is_jalr_addi_slti_sltiu_xori_ori_andi, is_lb_lh_lw_lbu_lhu, is_lbu_lhu_lw, is_lui_auipc_jal, is_rdcycle_rdcycleh_rdinstr_rdinstrh, is_sb_sh_sw, is_sll_srl_sra, is_slli_srli_srai</title></path>
+<path d="M1613.3,684.6 C1538.3,684.6 1538.3,676.5 1463.3,676.5 L1221.5,676.5 C1146.5,676.5 1146.5,633.8 1071.5,633.8 L825.3,633.8 C750.3,633.8 750.3,559.3 675.3,559.3" fill="none" stroke="#e377c2" stroke-width="6.00" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arre377c2)"><title>clear_prefetched_high_word, mem_do_prefetch, mem_do_rdata, mem_do_rinst, mem_do_wdata, mem_wordsize, next_pc, reg_op1, reg_op2, trap</title></path>
+<path d="M675.3,545.5 C750.3,545.5 750.3,567.3 825.3,567.3" fill="none" stroke="#9467bd" stroke-width="6.00" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>mem_done, mem_rdata_latched, mem_rdata_q, next_insn_opcode</title></path>
+<path d="M675.3,504.1 C750.3,504.1 750.3,472.8 825.3,472.8 L1071.5,472.8 C1146.5,472.8 1146.5,424.5 1221.5,424.5 L1463.3,424.5 C1538.3,424.5 1538.3,376.5 1613.3,376.5 L1859.5,376.5 C1934.5,376.5 1934.5,328.9 2009.5,328.9 L2244.1,328.9 C2319.1,328.9 2319.1,281.5 2394.1,281.5 L2587.7,281.5 C2662.7,281.5 2662.7,234.3 2737.7,234.3 L2921.9,234.3 C3007.4,234.3 3007.4,187.5 3092.8,187.5" fill="none" stroke="#9467bd" stroke-width="5.90" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>mem_addr, mem_instr, mem_valid, mem_wdata, mem_wstrb</title></path>
+<path d="M675.3,517.9 C750.3,517.9 750.3,486.8 825.3,486.8 L1071.5,486.8 C1146.5,486.8 1146.5,459.4 1221.5,459.4 L1463.3,459.4 C1538.3,459.4 1538.3,432.2 1613.3,432.2 L1859.5,432.2 C1934.5,432.2 1934.5,405.4 2009.5,405.4 L2244.1,405.4 C2319.1,405.4 2319.1,378.8 2394.1,378.8 L2587.7,378.8 C2662.7,378.8 2662.7,352.5 2737.7,352.5 L2921.9,352.5 C2996.9,352.5 2996.9,326.5 3071.9,326.5" fill="none" stroke="#9467bd" stroke-width="5.90" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>mem_la_addr, mem_la_read, mem_la_wdata, mem_la_write, mem_la_wstrb</title></path>
+<path d="M1656.2,501.9 C1559.7,501.9 1559.7,541.1 1463.3,541.1" fill="none" stroke="#8c564b" stroke-width="5.80" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arr8c564b)"><title>cpuregs_rdata1, cpuregs_rdata2</title></path>
+<path d="M1463.3,575.6 C1538.3,575.6 1538.3,608.0 1613.3,608.0" fill="none" stroke="#17becf" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>cpuregs_rs1, cpuregs_rs2</title></path>
+<path d="M1859.5,599.4 C1957.2,599.4 1957.2,522.1 2054.9,522.1" fill="none" stroke="#e377c2" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>reg_op1, reg_op2</title></path>
+<path d="M1859.5,666.4 C1934.5,666.4 1934.5,650.3 2009.5,650.3" fill="none" stroke="#e377c2" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>reg_op1, reg_op2</title></path>
+<path d="M2244.1,650.3 C2319.8,650.3 2319.8,630.1 2395.6,630.1" fill="none" stroke="#00897b" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arr00897b)"><title>pcpi_rs1, pcpi_rs2</title></path>
+<path d="M2244.1,671.1 C2319.1,671.1 2319.1,724.1 2394.1,724.1" fill="none" stroke="#00897b" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arr00897b)"><title>pcpi_rs1, pcpi_rs2</title></path>
+<path d="M2244.1,629.5 C2319.1,629.5 2319.1,602.1 2394.1,602.1 L2587.7,602.1 C2662.7,602.1 2662.7,620.9 2737.7,620.9 L2921.9,620.9 C3012.6,620.9 3012.6,550.3 3103.2,550.3" fill="none" stroke="#00897b" stroke-width="5.80" stroke-opacity="0.85" marker-end="url(#arr00897b)"><title>pcpi_rs1, pcpi_rs2</title></path>
+<path d="M1463.3,558.4 C1559.7,558.4 1559.7,522.7 1656.2,522.7" fill="none" stroke="#17becf" stroke-width="5.55" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>cpuregs.wen, cpuregs_raddr1, cpuregs_raddr2, cpuregs_waddr, cpuregs_wrdata</title></path>
+<path d="M1613.3,665.4 C1538.3,665.4 1538.3,634.5 1463.3,634.5 L1221.5,634.5 C1146.5,634.5 1146.5,580.9 1071.5,580.9" fill="none" stroke="#e377c2" stroke-width="5.26" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arre377c2)"><title>decoder_pseudo_trigger, decoder_pseudo_trigger_q, decoder_trigger, decoder_trigger_q, launch_next_insn, mem_do_rinst, next_pc, trap</title></path>
+<path d="M1859.5,639.6 C1934.5,639.6 1934.5,582.8 2009.5,582.8 L2244.1,582.8 C2319.1,582.8 2319.1,574.1 2394.1,574.1 L2587.7,574.1 C2662.7,574.1 2662.7,592.9 2737.7,592.9 L2921.9,592.9 C3010.8,592.9 3010.8,631.0 3099.6,631.0" fill="none" stroke="#e377c2" stroke-width="5.21" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>trace_data, trace_valid</title></path>
+<path d="M180.4,795.0 C260.6,795.0 260.6,795.4 340.8,795.4 L675.3,795.4 C750.3,795.4 750.3,796.1 825.3,796.1 L1071.5,796.1 C1146.5,796.1 1146.5,797.2 1221.5,797.2 L1463.3,797.2 C1538.3,797.2 1538.3,798.5 1613.3,798.5 L1859.5,798.5 C1934.5,798.5 1934.5,800.2 2009.5,800.2 L2244.1,800.2 C2319.1,800.2 2319.1,802.1 2394.1,802.1 L2587.7,802.1 C2662.7,802.1 2662.7,770.5 2737.7,770.5" fill="none" stroke="#607d8b" stroke-width="5.15" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>pcpi_rd, pcpi_ready, pcpi_wait, pcpi_wr</title></path>
+<path d="M2586.2,648.1 C2661.9,648.1 2661.9,718.7 2737.7,718.7" fill="none" stroke="#c0ca33" stroke-width="5.15" stroke-opacity="0.85" marker-end="url(#arrc0ca33)"><title>pcpi_div_rd, pcpi_div_ready, pcpi_div_wait, pcpi_div_wr</title></path>
+<path d="M2587.7,742.1 C2662.7,742.1 2662.7,736.0 2737.7,736.0" fill="none" stroke="#6d4c41" stroke-width="5.15" stroke-opacity="0.85" marker-end="url(#arr6d4c41)"><title>pcpi_mul_rd, pcpi_mul_ready, pcpi_mul_wait, pcpi_mul_wr</title></path>
+<path d="M2737.7,753.2 C2662.7,753.2 2662.7,788.1 2587.7,788.1 L2394.1,788.1 C2319.1,788.1 2319.1,731.8 2244.1,731.8 L2009.5,731.8 C1934.5,731.8 1934.5,706.6 1859.5,706.6" fill="none" stroke="#5e35b1" stroke-width="5.15" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arr5e35b1)"><title>pcpi_int_rd, pcpi_int_ready, pcpi_int_wait, pcpi_int_wr</title></path>
+<path d="M675.3,531.7 C750.3,531.7 750.3,500.8 825.3,500.8 L1071.5,500.8 C1146.5,500.8 1146.5,485.5 1221.5,485.5 L1463.3,485.5 C1538.3,485.5 1538.3,588.8 1613.3,588.8" fill="none" stroke="#9467bd" stroke-width="5.12" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>mem_done, mem_rdata_word, prefetched_high_word</title></path>
+<path d="M190.8,531.4 C265.8,531.4 265.8,531.7 340.8,531.7" fill="none" stroke="#607d8b" stroke-width="5.08" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>mem_rdata, mem_ready</title></path>
+<path d="M2054.9,501.3 C1957.2,501.3 1957.2,586.0 1859.5,586.0" fill="none" stroke="#3949ab" stroke-width="5.08" stroke-opacity="0.85" stroke-dasharray="6 3" marker-end="url(#arr3949ab)"><title>alu_out, alu_out_0</title></path>
+<path d="M180.4,688.3 C260.6,688.3 260.6,688.7 340.8,688.7 L675.3,688.7 C750.3,688.7 750.3,689.5 825.3,689.5 L1071.5,689.5 C1146.5,689.5 1146.5,690.5 1221.5,690.5 L1463.3,690.5 C1538.3,690.5 1538.3,703.7 1613.3,703.7" fill="none" stroke="#607d8b" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>irq</title></path>
+<path d="M1071.5,594.5 C1146.5,594.5 1146.5,648.5 1221.5,648.5 L1463.3,648.5 C1538.3,648.5 1538.3,732.3 1613.3,732.3 L1859.5,732.3 C1934.5,732.3 1934.5,745.8 2009.5,745.8 L2244.1,745.8 C2319.8,745.8 2319.8,666.1 2395.6,666.1" fill="none" stroke="#ff7f0e" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>pcpi_insn</title></path>
+<path d="M1071.5,608.0 C1146.5,608.0 1146.5,662.5 1221.5,662.5 L1463.3,662.5 C1538.3,662.5 1538.3,746.3 1613.3,746.3 L1859.5,746.3 C1934.5,746.3 1934.5,759.8 2009.5,759.8 L2244.1,759.8 C2319.1,759.8 2319.1,760.1 2394.1,760.1" fill="none" stroke="#ff7f0e" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>pcpi_insn</title></path>
+<path d="M1071.5,526.6 C1146.5,526.6 1146.5,499.5 1221.5,499.5 L1463.3,499.5 C1538.3,499.5 1538.3,452.3 1613.3,452.3 L1859.5,452.3 C1934.5,452.3 1934.5,447.8 2009.5,447.8 L2244.1,447.8 C2319.1,447.8 2319.1,464.5 2394.1,464.5 L2587.7,464.5 C2662.7,464.5 2662.7,481.5 2737.7,481.5 L2921.9,481.5 C3012.6,481.5 3012.6,508.7 3103.2,508.7" fill="none" stroke="#ff7f0e" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>pcpi_insn</title></path>
+<path d="M1859.5,612.8 C1934.5,612.8 1934.5,554.8 2009.5,554.8 L2244.1,554.8 C2319.1,554.8 2319.1,525.0 2394.1,525.0 L2587.7,525.0 C2662.7,525.0 2662.7,495.5 2737.7,495.5 L2921.9,495.5 C3012.6,495.5 3012.6,435.5 3103.2,435.5" fill="none" stroke="#e377c2" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>eoi</title></path>
+<path d="M1071.5,540.2 C1146.5,540.2 1146.5,513.5 1221.5,513.5 L1463.3,513.5 C1538.3,513.5 1538.3,466.3 1613.3,466.3 L1859.5,466.3 C1957.2,466.3 1957.2,480.5 2054.9,480.5" fill="none" stroke="#ff7f0e" stroke-width="4.59" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>instr_and, instr_andi, instr_beq, instr_bge, instr_bgeu, instr_bne, instr_or, instr_ori, instr_sll, instr_slli, instr_sra, instr_srai, instr_srl, instr_srli, instr_sub, instr_xor, instr_xori, is_compare, is_lui_auipc_jal_jalr_addi_add_sub, is_slti_blt_slt, is_sltiu_bltu_sltu</title></path>
+<path d="M1071.5,553.7 C1146.5,553.7 1146.5,567.0 1221.5,567.0" fill="none" stroke="#ff7f0e" stroke-width="3.79" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>decoded_rs1, decoded_rs2</title></path>
+<path d="M1859.5,679.8 C1934.5,679.8 1934.5,703.8 2009.5,703.8 L2244.1,703.8 C2319.8,703.8 2319.8,648.1 2395.6,648.1" fill="none" stroke="#e377c2" stroke-width="1.30" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>pcpi_valid</title></path>
+<path d="M1859.5,693.2 C1934.5,693.2 1934.5,717.8 2009.5,717.8 L2244.1,717.8 C2319.1,717.8 2319.1,742.1 2394.1,742.1" fill="none" stroke="#e377c2" stroke-width="1.30" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>pcpi_valid</title></path>
+<path d="M1859.5,626.2 C1934.5,626.2 1934.5,568.8 2009.5,568.8 L2244.1,568.8 C2319.1,568.8 2319.1,555.4 2394.1,555.4 L2587.7,555.4 C2662.7,555.4 2662.7,542.3 2737.7,542.3 L2921.9,542.3 C3012.6,542.3 3012.6,529.5 3103.2,529.5" fill="none" stroke="#e377c2" stroke-width="1.30" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>pcpi_valid</title></path>
+<path d="M1859.5,653.0 C1934.5,653.0 1934.5,596.8 2009.5,596.8 L2244.1,596.8 C2319.1,596.8 2319.1,588.1 2394.1,588.1 L2587.7,588.1 C2662.7,588.1 2662.7,606.9 2737.7,606.9 L2921.9,606.9 C3010.8,606.9 3010.8,717.5 3099.6,717.5" fill="none" stroke="#e377c2" stroke-width="1.30" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>trap</title></path>
+<rect x="3099.6" y="691.0" width="137.3" height="53.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="3168.2" y="715.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">トラップ（出力）</text>
+<text x="3168.2" y="732.0" font-size="11" text-anchor="middle" fill="#455a64">trap</text>
+<rect x="3092.8" y="131.0" width="150.8" height="113.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="3168.2" y="155.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">メモリI/F（出力）</text>
+<text x="3168.2" y="172.0" font-size="11" text-anchor="middle" fill="#455a64">mem_addr</text>
+<text x="3168.2" y="187.0" font-size="11" text-anchor="middle" fill="#455a64">mem_instr</text>
+<text x="3168.2" y="202.0" font-size="11" text-anchor="middle" fill="#455a64">mem_valid</text>
+<text x="3168.2" y="217.0" font-size="11" text-anchor="middle" fill="#455a64">mem_wdata</text>
+<text x="3168.2" y="232.0" font-size="11" text-anchor="middle" fill="#455a64">mem_wstrb</text>
+<rect x="40.0" y="497.4" width="150.8" height="68.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="115.4" y="521.4" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">メモリI/F（入力）</text>
+<text x="115.4" y="538.4" font-size="11" text-anchor="middle" fill="#455a64">mem_rdata</text>
+<text x="115.4" y="553.4" font-size="11" text-anchor="middle" fill="#455a64">mem_ready</text>
+<rect x="3071.9" y="270.0" width="192.5" height="113.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="3168.2" y="294.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">先読みメモリI/F（出力）</text>
+<text x="3168.2" y="311.0" font-size="11" text-anchor="middle" fill="#455a64">mem_la_addr</text>
+<text x="3168.2" y="326.0" font-size="11" text-anchor="middle" fill="#455a64">mem_la_read</text>
+<text x="3168.2" y="341.0" font-size="11" text-anchor="middle" fill="#455a64">mem_la_wdata</text>
+<text x="3168.2" y="356.0" font-size="11" text-anchor="middle" fill="#455a64">mem_la_write</text>
+<text x="3168.2" y="371.0" font-size="11" text-anchor="middle" fill="#455a64">mem_la_wstrb</text>
+<rect x="3103.2" y="488.0" width="130.0" height="83.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="3168.2" y="512.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PCPI（出力）</text>
+<text x="3168.2" y="529.0" font-size="11" text-anchor="middle" fill="#455a64">pcpi_insn</text>
+<text x="3168.2" y="544.0" font-size="11" text-anchor="middle" fill="#455a64">pcpi_rs[1-2]</text>
+<text x="3168.2" y="559.0" font-size="11" text-anchor="middle" fill="#455a64">pcpi_valid</text>
+<rect x="50.4" y="746.0" width="130.0" height="98.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="115.4" y="770.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PCPI（入力）</text>
+<text x="115.4" y="787.0" font-size="11" text-anchor="middle" fill="#455a64">pcpi_rd</text>
+<text x="115.4" y="802.0" font-size="11" text-anchor="middle" fill="#455a64">pcpi_ready</text>
+<text x="115.4" y="817.0" font-size="11" text-anchor="middle" fill="#455a64">pcpi_wait</text>
+<text x="115.4" y="832.0" font-size="11" text-anchor="middle" fill="#455a64">pcpi_wr</text>
+<rect x="50.4" y="661.8" width="130.0" height="53.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="115.4" y="685.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">割込み（入力）</text>
+<text x="115.4" y="702.8" font-size="11" text-anchor="middle" fill="#455a64">irq</text>
+<rect x="3103.2" y="409.0" width="130.0" height="53.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="3168.2" y="433.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">割込み（出力）</text>
+<text x="3168.2" y="450.0" font-size="11" text-anchor="middle" fill="#455a64">eoi</text>
+<rect x="3099.6" y="597.0" width="137.3" height="68.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="3168.2" y="621.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">トレース（出力）</text>
+<text x="3168.2" y="638.0" font-size="11" text-anchor="middle" fill="#455a64">trace_data</text>
+<text x="3168.2" y="653.0" font-size="11" text-anchor="middle" fill="#455a64">trace_valid</text>
+<rect x="2394.1" y="708.1" width="193.5" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="2490.9" y="732.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">乗算器（PCPI）</text>
+<text x="2490.9" y="749.1" font-size="11" text-anchor="middle" fill="#455a64">pcpi_mul : picorv32_pcpi_mul</text>
+<text x="2490.9" y="764.1" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:286</text>
+<rect x="2395.6" y="614.1" width="190.7" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="2490.9" y="638.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">除算器（PCPI）</text>
+<text x="2490.9" y="655.1" font-size="11" text-anchor="middle" fill="#455a64">pcpi_div : picorv32_pcpi_div</text>
+<text x="2490.9" y="670.1" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:306</text>
+<rect x="1656.2" y="478.3" width="160.3" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1736.4" y="502.3" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">レジスタファイル</text>
+<text x="1736.4" y="519.3" font-size="11" text-anchor="middle" fill="#455a64">cpuregs : picosoc_regs</text>
+<text x="1736.4" y="534.3" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:1376</text>
+<rect x="2009.5" y="608.8" width="234.7" height="83.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="2126.8" y="632.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">冒頭部（最初の節見出しより前）</text>
+<text x="2126.8" y="649.8" font-size="11" text-anchor="middle" fill="#455a64">書込み: pcpi_rs[1-2]</text>
+<text x="2126.8" y="664.8" font-size="11" text-anchor="middle" fill="#455a64">assign×2</text>
+<text x="2126.8" y="679.8" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:191–192</text>
+<rect x="2737.7" y="703.1" width="184.3" height="83.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="2829.8" y="727.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">Internal PCPI Cores</text>
+<text x="2829.8" y="744.1" font-size="11" text-anchor="middle" fill="#455a64">内部PCPIコア応答の選択</text>
+<text x="2829.8" y="759.1" font-size="11" text-anchor="middle" fill="#455a64">always@*×1</text>
+<text x="2829.8" y="774.1" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:325–325</text>
+<rect x="340.8" y="490.2" width="334.6" height="83.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="508.0" y="514.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">Memory Interface</text>
+<text x="508.0" y="531.2" font-size="11" text-anchor="middle" fill="#455a64">メモリインタフェース</text>
+<text x="508.0" y="546.2" font-size="11" text-anchor="middle" fill="#455a64">wire初期化×4 / assign×6 / always(FF)×3 / always@*×1</text>
+<text x="508.0" y="561.2" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:362–565</text>
+<rect x="825.3" y="512.8" width="246.2" height="109.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="948.4" y="549.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">Instruction Decoder</text>
+<text x="948.4" y="566.8" font-size="11" text-anchor="middle" fill="#455a64">命令デコーダ</text>
+<text x="948.4" y="581.8" font-size="11" text-anchor="middle" fill="#455a64">assign×2 / always@*×2 / always(FF)×2</text>
+<text x="948.4" y="596.8" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:679–858</text>
+<rect x="1613.3" y="572.3" width="246.2" height="148.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="1736.4" y="628.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">Main State Machine</text>
+<text x="1736.4" y="645.8" font-size="11" text-anchor="middle" fill="#455a64">メインステートマシン</text>
+<text x="1736.4" y="660.8" font-size="11" text-anchor="middle" fill="#455a64">assign×2 / always(FF)×2 / always@*×1</text>
+<text x="1736.4" y="675.8" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:1213–1402</text>
+<rect x="2054.9" y="459.8" width="143.8" height="83.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="2126.8" y="483.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">ALU</text>
+<text x="2126.8" y="500.8" font-size="11" text-anchor="middle" fill="#455a64">alu_* を書く文</text>
+<text x="2126.8" y="515.8" font-size="11" text-anchor="middle" fill="#455a64">always@*×2</text>
+<text x="2126.8" y="530.8" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:1239–1249</text>
+<rect x="1221.5" y="525.5" width="241.7" height="83.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="1342.4" y="549.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">Register File I/F</text>
+<text x="1342.4" y="566.5" font-size="11" text-anchor="middle" fill="#455a64">cpuregs* を書く文</text>
+<text x="1342.4" y="581.5" font-size="11" text-anchor="middle" fill="#455a64">always@*×2 / wire初期化×3 / 接続式×1</text>
+<text x="1342.4" y="596.5" font-size="11" text-anchor="middle" fill="#455a64">picorv32.v:1309–1387</text>
+<circle cx="1538.3" cy="610.0" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1538.3" y="613.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">20</text>
+<circle cx="1146.5" cy="593.9" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1146.5" y="597.7" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">11</text>
+<circle cx="1538.3" cy="680.5" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1538.3" y="684.3" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">26</text>
+<circle cx="750.3" cy="556.4" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="750.3" y="560.2" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<circle cx="3007.4" cy="210.9" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3007.4" y="214.7" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<circle cx="750.3" cy="502.4" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="750.3" y="506.2" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<circle cx="1559.7" cy="521.5" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1559.7" y="525.3" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">16</text>
+<circle cx="1524.5" cy="586.1" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1524.5" y="589.9" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">15</text>
+<circle cx="1957.2" cy="560.8" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1957.2" y="564.6" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">17</text>
+<circle cx="1934.5" cy="658.4" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1934.5" y="662.2" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">24</text>
+<circle cx="2319.8" cy="640.2" r="9.5" fill="#00897b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2319.8" y="644.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">30</text>
+<circle cx="2319.1" cy="697.6" r="9.5" fill="#00897b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2319.1" y="701.4" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">31</text>
+<circle cx="3012.6" cy="585.6" r="9.5" fill="#00897b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3012.6" y="589.4" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">29</text>
+<circle cx="1542.0" cy="546.8" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1542.0" y="550.6" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">14</text>
+<circle cx="1538.3" cy="650.0" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1538.3" y="653.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">23</text>
+<circle cx="3010.8" cy="612.0" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3010.8" y="615.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">21</text>
+<circle cx="260.6" cy="795.2" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="260.6" y="799.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<circle cx="2661.9" cy="683.4" r="9.5" fill="#c0ca33" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2661.9" y="687.2" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">32</text>
+<circle cx="2662.7" cy="739.0" r="9.5" fill="#6d4c41" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2662.7" y="742.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">33</text>
+<circle cx="2319.1" cy="760.0" r="9.5" fill="#5e35b1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2319.1" y="763.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">34</text>
+<circle cx="724.0" cy="525.8" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="724.0" y="529.6" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<circle cx="265.8" cy="531.6" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="265.8" y="535.4" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<circle cx="1975.1" cy="528.7" r="9.5" fill="#3949ab" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1975.1" y="532.5" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">28</text>
+<circle cx="260.6" cy="688.5" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="260.6" y="692.3" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<circle cx="2305.9" cy="720.0" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2305.9" y="723.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>
+<circle cx="1146.5" cy="635.3" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1146.5" y="639.1" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">13</text>
+<circle cx="3012.6" cy="495.1" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3012.6" y="498.9" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<circle cx="3012.6" cy="465.5" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3012.6" y="469.3" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">18</text>
+<circle cx="1957.2" cy="473.4" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1957.2" y="477.2" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<circle cx="1146.5" cy="560.4" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1146.5" y="564.2" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<circle cx="2319.8" cy="676.0" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2319.8" y="679.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">25</text>
+<circle cx="1934.5" cy="705.5" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1934.5" y="709.3" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">27</text>
+<circle cx="3012.6" cy="535.9" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3012.6" y="539.7" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">19</text>
+<circle cx="3010.8" cy="662.2" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3010.8" y="666.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">22</text>
+<line x1="30" y1="882.0" x2="3274.5" y2="882.0" stroke="#cfd8dc"/>
+<text x="30" y="902.0" font-size="13" font-weight="bold" fill="#37474f">エッジ凡例（番号 = 図中のバッジ。実線: 左→右、破線: 右→左に戻る接続。線幅 ∝ log2(ビット幅)）</text>
+<circle cx="40" cy="920.0" r="9" fill="#607d8b"/>
+<text x="40" y="924.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="58" y="924.0" font-size="11" fill="#263238">メモリI/F（入力） → Memory Interface（33 bit）: mem_rdata, mem_ready</text>
+<circle cx="40" cy="940.0" r="9" fill="#607d8b"/>
+<text x="40" y="944.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="58" y="944.0" font-size="11" fill="#263238">割込み（入力） → Main State Machine（32 bit）: irq</text>
+<circle cx="40" cy="960.0" r="9" fill="#607d8b"/>
+<text x="40" y="964.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="58" y="964.0" font-size="11" fill="#263238">PCPI（入力） → Internal PCPI Cores（35 bit）: pcpi_rd, pcpi_ready, pcpi_wait, pcpi_wr</text>
+<circle cx="40" cy="980.0" r="9" fill="#9467bd"/>
+<text x="40" y="984.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<text x="58" y="984.0" font-size="11" fill="#263238">Memory Interface → メモリI/F（出力）（70 bit）: mem_addr, mem_instr, mem_valid, mem_wdata, mem_wstrb</text>
+<circle cx="40" cy="1000.0" r="9" fill="#9467bd"/>
+<text x="40" y="1004.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<text x="58" y="1004.0" font-size="11" fill="#263238">Memory Interface → 先読みメモリI/F（出力）（70 bit）: mem_la_addr, mem_la_read, mem_la_wdata, mem_la_write, mem_la_wstrb</text>
+<circle cx="40" cy="1020.0" r="9" fill="#9467bd"/>
+<text x="40" y="1024.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<text x="58" y="1024.0" font-size="11" fill="#263238">Memory Interface → Main State Machine（34 bit）: mem_done, mem_rdata_word, prefetched_high_word</text>
+<circle cx="40" cy="1040.0" r="9" fill="#9467bd"/>
+<text x="40" y="1044.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<text x="58" y="1044.0" font-size="11" fill="#263238">Memory Interface → Instruction Decoder（97 bit）: mem_done, mem_rdata_latched, mem_rdata_q, next_insn_opcode</text>
+<circle cx="40" cy="1060.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1064.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<text x="58" y="1064.0" font-size="11" fill="#263238">Instruction Decoder → PCPI（出力）（32 bit）: pcpi_insn</text>
+<circle cx="40" cy="1080.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1084.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<text x="58" y="1084.0" font-size="11" fill="#263238">Instruction Decoder → ALU（21 bit）: instr_*(17), is_*(4)</text>
+<circle cx="40" cy="1100.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1104.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<text x="58" y="1104.0" font-size="11" fill="#263238">Instruction Decoder → Register File I/F（10 bit）: decoded_rs[1-2]</text>
+<circle cx="40" cy="1120.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1124.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">11</text>
+<text x="58" y="1124.0" font-size="11" fill="#263238">Instruction Decoder → Main State Machine（113 bit）: compressed_instr, decoded_*(4), instr_*(29), is_*(9)</text>
+<circle cx="40" cy="1140.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1144.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>
+<text x="58" y="1144.0" font-size="11" fill="#263238">Instruction Decoder → 除算器（PCPI）（32 bit）: pcpi_insn</text>
+<circle cx="40" cy="1160.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1164.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">13</text>
+<text x="58" y="1164.0" font-size="11" fill="#263238">Instruction Decoder → 乗算器（PCPI）（32 bit）: pcpi_insn</text>
+<circle cx="40" cy="1180.0" r="9" fill="#17becf"/>
+<text x="40" y="1184.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">14</text>
+<text x="58" y="1184.0" font-size="11" fill="#263238">Register File I/F → レジスタファイル（51 bit）: cpuregs_raddr[1-2], cpuregs_waddr, cpuregs_wrdata, wen(接続式)</text>
+<circle cx="40" cy="1200.0" r="9" fill="#17becf"/>
+<text x="40" y="1204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">15</text>
+<text x="58" y="1204.0" font-size="11" fill="#263238">Register File I/F → Main State Machine（64 bit）: cpuregs_rs[1-2]</text>
+<circle cx="40" cy="1220.0" r="9" fill="#8c564b"/>
+<text x="40" y="1224.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">16</text>
+<text x="58" y="1224.0" font-size="11" fill="#263238">レジスタファイル → Register File I/F（64 bit）: cpuregs_rdata[1-2]</text>
+<circle cx="40" cy="1240.0" r="9" fill="#e377c2"/>
+<text x="40" y="1244.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">17</text>
+<text x="58" y="1244.0" font-size="11" fill="#263238">Main State Machine → ALU（64 bit）: reg_op[1-2]</text>
+<circle cx="40" cy="1260.0" r="9" fill="#e377c2"/>
+<text x="40" y="1264.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">18</text>
+<text x="58" y="1264.0" font-size="11" fill="#263238">Main State Machine → 割込み（出力）（32 bit）: eoi</text>
+<circle cx="40" cy="1280.0" r="9" fill="#e377c2"/>
+<text x="40" y="1284.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">19</text>
+<text x="58" y="1284.0" font-size="11" fill="#263238">Main State Machine → PCPI（出力）（1 bit）: pcpi_valid</text>
+<circle cx="40" cy="1300.0" r="9" fill="#e377c2"/>
+<text x="40" y="1304.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">20</text>
+<text x="58" y="1304.0" font-size="11" fill="#263238">Main State Machine → Register File I/F（211 bit）: alu_out_q, cpu_state, irq_mask, irq_pending, irq_state, latched_*(5), reg_next_pc, reg_out, reg_pc</text>
+<circle cx="40" cy="1320.0" r="9" fill="#e377c2"/>
+<text x="40" y="1324.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">21</text>
+<text x="58" y="1324.0" font-size="11" fill="#263238">Main State Machine → トレース（出力）（37 bit）: trace_data, trace_valid</text>
+<circle cx="40" cy="1340.0" r="9" fill="#e377c2"/>
+<text x="40" y="1344.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">22</text>
+<text x="58" y="1344.0" font-size="11" fill="#263238">Main State Machine → トラップ（出力）（1 bit）: trap</text>
+<circle cx="40" cy="1360.0" r="9" fill="#e377c2"/>
+<text x="40" y="1364.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">23</text>
+<text x="58" y="1364.0" font-size="11" fill="#263238">Main State Machine → Instruction Decoder（39 bit）: decoder_pseudo_trigger, decoder_pseudo_trigger_q, decoder_trigger, decoder_trigger_q, launch_next_insn, mem_do_rinst, next_pc, trap</text>
+<circle cx="40" cy="1380.0" r="9" fill="#e377c2"/>
+<text x="40" y="1384.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">24</text>
+<text x="58" y="1384.0" font-size="11" fill="#263238">Main State Machine → 冒頭部（最初の節見出しより前）（64 bit）: reg_op[1-2]</text>
+<circle cx="40" cy="1400.0" r="9" fill="#e377c2"/>
+<text x="40" y="1404.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">25</text>
+<text x="58" y="1404.0" font-size="11" fill="#263238">Main State Machine → 除算器（PCPI）（1 bit）: pcpi_valid</text>
+<circle cx="40" cy="1420.0" r="9" fill="#e377c2"/>
+<text x="40" y="1424.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">26</text>
+<text x="58" y="1424.0" font-size="11" fill="#263238">Main State Machine → Memory Interface（104 bit）: clear_prefetched_high_word, mem_do_prefetch, mem_do_rdata, mem_do_rinst, mem_do_wdata, mem_wordsize, next_pc, reg_op[1-2], trap</text>
+<circle cx="40" cy="1440.0" r="9" fill="#e377c2"/>
+<text x="40" y="1444.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">27</text>
+<text x="58" y="1444.0" font-size="11" fill="#263238">Main State Machine → 乗算器（PCPI）（1 bit）: pcpi_valid</text>
+<circle cx="40" cy="1460.0" r="9" fill="#3949ab"/>
+<text x="40" y="1464.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">28</text>
+<text x="58" y="1464.0" font-size="11" fill="#263238">ALU → Main State Machine（33 bit）: alu_out, alu_out_0</text>
+<circle cx="40" cy="1480.0" r="9" fill="#00897b"/>
+<text x="40" y="1484.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">29</text>
+<text x="58" y="1484.0" font-size="11" fill="#263238">冒頭部（最初の節見出しより前） → PCPI（出力）（64 bit）: pcpi_rs[1-2]</text>
+<circle cx="40" cy="1500.0" r="9" fill="#00897b"/>
+<text x="40" y="1504.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">30</text>
+<text x="58" y="1504.0" font-size="11" fill="#263238">冒頭部（最初の節見出しより前） → 除算器（PCPI）（64 bit）: pcpi_rs[1-2]</text>
+<circle cx="40" cy="1520.0" r="9" fill="#00897b"/>
+<text x="40" y="1524.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">31</text>
+<text x="58" y="1524.0" font-size="11" fill="#263238">冒頭部（最初の節見出しより前） → 乗算器（PCPI）（64 bit）: pcpi_rs[1-2]</text>
+<circle cx="40" cy="1540.0" r="9" fill="#c0ca33"/>
+<text x="40" y="1544.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">32</text>
+<text x="58" y="1544.0" font-size="11" fill="#263238">除算器（PCPI） → Internal PCPI Cores（35 bit）: pcpi_div_rd, pcpi_div_ready, pcpi_div_wait, pcpi_div_wr</text>
+<circle cx="40" cy="1560.0" r="9" fill="#6d4c41"/>
+<text x="40" y="1564.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">33</text>
+<text x="58" y="1564.0" font-size="11" fill="#263238">乗算器（PCPI） → Internal PCPI Cores（35 bit）: pcpi_mul_rd, pcpi_mul_ready, pcpi_mul_wait, pcpi_mul_wr</text>
+<circle cx="40" cy="1580.0" r="9" fill="#5e35b1"/>
+<text x="40" y="1584.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">34</text>
+<text x="58" y="1584.0" font-size="11" fill="#263238">Internal PCPI Cores → Main State Machine（35 bit）: pcpi_int_rd, pcpi_int_ready, pcpi_int_wait, pcpi_int_wr</text>
+</svg>

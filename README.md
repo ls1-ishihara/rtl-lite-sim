@@ -162,7 +162,7 @@ HTML単体でオフライン閲覧できます（JavaScript有効が必要）。
 図の選択、標準JSONの編集・読込み、再描画、SVG保存が可能です。
 元JSONは各図の展開欄および[wavejson/](external_cases/picorv32/flow_trial_20261119/wavejson/)から参照できます。
 PRE/POST観測位相と受理イベントを分離して保持します。カウンター図のみ等時間間隔ではなくstoreイベント順です。
-再生成は同フォルダーの`run_trial.py`、`explain_wait0.py`、`overview_wait0.py`をこの順で実行します。
+再生成する場合は、親ワークスペースの `waveform_viewer` を使える環境で、同フォルダの `run_trial.py`、`explain_wait0.py`、`overview_wait0.py` を順に実行します。保存済みの HTML を閲覧するだけなら `waveform_viewer` は不要です。
 RTLからPicoSoC第一階層・PicoRV32コア内部のブロック図（SVG）を自動生成できるかを検討した
 [ブロック図作図の試行記録（2026-12-09）](external_cases/picorv32/block_diagram_trial_20261209/REPORT.md)もあります（[概要版](external_cases/picorv32/block_diagram_trial_20261209/SUMMARY.md)）。
 rtl_lite_simとpyslangの2経路で構造を抽出し、両者の一致を確認しています。第1ラウンドでは前処理シムで文法の不足を補い、第2ラウンドでrtl_lite_simの文法を改善してシムを不要にしました。
@@ -257,6 +257,7 @@ print(classification.evidence)
 - 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
 - 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`, 外部ケースの生成ログ・波形ダンプ。
 - 外部 RTL は同梱しません。このフォルダと同じ階層の `third_party` に置きます。PicoRV32 を使うテストは、対応するクローンがなければスキップします。
+- PicoRV32 と Ethernet UDP の試行データは、このフォルダの `external_cases/` にあります。
 - [Ethernet UDP の試行報告](external_cases/ethernet_udp/trial_20261223/REPORT.md) に、外部 RTL の取得と成果物の再生成手順を記載しています。Ethernet UDP の再現に PicoRV32 の試行は不要です。
 
 ```powershell

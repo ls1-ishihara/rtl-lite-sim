@@ -1,0 +1,41 @@
+{
+  "top": "picorv32_regs",
+  "description": "PicoRV32のレジスタファイル実モジュールを対象に、動的メモリ書き込み/読み出しを確認する",
+  "steps": [
+    {
+      "set": {
+        "wen": 1,
+        "waddr": 1,
+        "wdata": "32'h11111111",
+        "raddr1": 1,
+        "raddr2": 2
+      }
+    },
+    { "tick": 1 },
+    { "expect": { "signal": "rdata1", "value": "32'h11111111", "message": "x1 readback after write" } },
+    { "expect": { "signal": "rdata2", "value": 0, "message": "x2 is still zero" } },
+
+    {
+      "set": {
+        "waddr": 2,
+        "wdata": "32'h22222222",
+        "raddr1": 1,
+        "raddr2": 2
+      }
+    },
+    { "tick": 1 },
+    { "expect_all": [
+        { "signal": "rdata1", "value": "32'h11111111" },
+        { "signal": "rdata2", "value": "32'h22222222" }
+      ]
+    },
+
+    { "set": { "wen": 0, "waddr": 1, "wdata": "32'hAAAAAAAA" } },
+    { "tick": 1 },
+    { "expect_all": [
+        { "signal": "rdata1", "value": "32'h11111111", "message": "wen=0なのでx1は保持" },
+        { "signal": "rdata2", "value": "32'h22222222", "message": "x2も保持" }
+      ]
+    }
+  ]
+}

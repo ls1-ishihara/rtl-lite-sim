@@ -1,0 +1,35 @@
+{
+ "picosoc_level1": {
+  "command": "python -m rtlsim diagram third_party/picorv32/picosoc/picosoc.v third_party/picorv32/picorv32.v third_party/picorv32/picosoc/spimemio.v third_party/picorv32/picosoc/simpleuart.v --top picosoc --config rtl_lite_sim/external_cases/picorv32/block_diagram_trial_20261209/results/cli/picosoc_level1.json --out picosoc_level1.svg",
+  "returncode": 0,
+  "identical_to_figure": true,
+  "stdout": [
+   "module: picosoc  style: ortho",
+   "blocks: 13  edges: 19  size: 2402x975",
+   "bends: total=8 max=2  straight_edges=15  crossings=6  overlaps=0  through_blocks=0"
+  ],
+  "stderr": ""
+ },
+ "picorv32_core_picosoc_cfg": {
+  "command": "python -m rtlsim diagram third_party/picorv32/picosoc/picosoc.v third_party/picorv32/picorv32.v third_party/picorv32/picosoc/spimemio.v third_party/picorv32/picosoc/simpleuart.v --top picorv32 --param=STACKADDR=1024 --param=PROGADDR_RESET=1048576 --param=PROGADDR_IRQ=0 --param=BARREL_SHIFTER=1 --param=COMPRESSED_ISA=1 --param=ENABLE_COUNTERS=1 --param=ENABLE_MUL=1 --param=ENABLE_DIV=1 --param=ENABLE_FAST_MUL=0 --param=ENABLE_IRQ=1 --param=ENABLE_IRQ_QREGS=0 --config rtl_lite_sim/external_cases/picorv32/block_diagram_trial_20261209/results/cli/picorv32_core_picosoc_cfg.json --out picorv32_core_picosoc_cfg.svg",
+  "returncode": 0,
+  "identical_to_figure": true,
+  "stdout": [
+   "module: picorv32  style: ortho",
+   "blocks: 19  edges: 34  size: 3224x2004",
+   "bends: total=16 max=2  straight_edges=26  crossings=16  overlaps=0  through_blocks=0"
+  ],
+  "stderr": ""
+ },
+ "picorv32_core_default": {
+  "command": "python -m rtlsim diagram third_party/picorv32/picorv32.v --top picorv32 --config rtl_lite_sim/external_cases/picorv32/block_diagram_trial_20261209/results/cli/picorv32_core_default.json --out picorv32_core_default.svg",
+  "returncode": 0,
+  "identical_to_figure": true,
+  "stdout": [
+   "module: picorv32  style: ortho",
+   "blocks: 16  edges: 24  size: 2509x1336",
+   "bends: total=4 max=2  straight_edges=22  crossings=3  overlaps=0  through_blocks=0"
+  ],
+  "stderr": ""
+ }
+}

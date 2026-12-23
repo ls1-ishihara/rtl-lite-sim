@@ -1,0 +1,75 @@
+{
+ "mode": "instances+glue",
+ "title": "PicoSoC 第一階層ブロック図（RTL から自動生成 / module picosoc 直下）",
+ "boundary_label": "module picosoc（third_party/picorv32/picosoc/picosoc.v）",
+ "header_notes": [
+  "clk / resetn は全ブロックへ分配されるため図から省略。",
+  "ブロック = インスタンス / グルー論理（文の読み書き関係で自動クラスタ化）/ 外部ポート群。ブロック名の日本語は人手注記、それ以外は RTL から抽出。"
+ ],
+ "port_groups": [
+  {
+   "key": "irq",
+   "label": "外部割込み",
+   "prefixes": [
+    "irq_"
+   ]
+  },
+  {
+   "key": "iomem",
+   "label": "iomem ユーザ回路I/F",
+   "prefixes": [
+    "iomem_"
+   ]
+  },
+  {
+   "key": "flash",
+   "label": "SPI Flash 端子",
+   "prefixes": [
+    "flash_"
+   ]
+  },
+  {
+   "key": "ser",
+   "label": "シリアル端子",
+   "prefixes": [
+    "ser_"
+   ]
+  }
+ ],
+ "instance_titles": {
+  "cpu": "PicoRV32 CPU",
+  "spimemio": "XIP SPI Flash コントローラ",
+  "simpleuart": "UART",
+  "memory": "オンチップ SRAM"
+ },
+ "instance_extra": {
+  "cpu": [
+   "COMPRESSED_ISA=1, ENABLE_MUL=1, ENABLE_DIV=1, ENABLE_IRQ=1"
+  ],
+  "memory": [
+   "WORDS=256（256×32bit = 1024 B）"
+  ]
+ },
+ "cluster_titles": {
+  "mem_ready": "システムバス制御",
+  "irq": "IRQ ベクタ組立"
+ },
+ "cluster_gloss": {
+  "mem_ready": "アドレスデコード・ready/rdata 選択",
+  "irq": "irq[31:0] の組立"
+ },
+ "order_hint": [
+  "in:irq",
+  "in:iomem",
+  "in:flash",
+  "in:ser",
+  "kind:glue",
+  "inst:cpu",
+  "inst:spimemio",
+  "inst:simpleuart",
+  "inst:memory",
+  "out:iomem",
+  "out:flash",
+  "out:ser"
+ ]
+}

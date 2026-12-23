@@ -1,0 +1,18 @@
+{
+  "origin": "Existing ez_memory fixture; cross-checked against upstream testbench_ez.v",
+  "reset_cycles": 8,
+  "run_cycles": 160,
+  "wait_cycles_cases": [
+    0,
+    2
+  ],
+  "words": {
+    "0": "0x3fc00093",
+    "1": "0x0000a023",
+    "2": "0x0000a103",
+    "3": "0x00110113",
+    "4": "0x0020a023",
+    "5": "0xff5ff06f",
+    "255": "0x00000000"
+  }
+}

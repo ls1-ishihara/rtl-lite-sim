@@ -1,0 +1,28 @@
+{
+  "rtl_commit": "ef203c2b0a3fb793280f5114941416c425c5b461",
+  "rtl_dirty": "",
+  "rtl_sha256": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+  "python": "3.14.6 (main, Jul 18 2026, 17:08:46) [MSC v.1944 64 bit (AMD64)]",
+  "external_tools_in_path": {
+    "iverilog": null,
+    "vvp": null,
+    "verilator": null,
+    "yosys": null
+  },
+  "simulator_sha256": {
+    "__init__.py": "61e0fe6ab33e0bddf03f3c05d0691fc097784a33de17d07029fba8c7e23eb633",
+    "__main__.py": "3a3a5d24abecf933aaa497769871ee2111f5efec4f10aa806f39e3ef6c37b878",
+    "api.py": "84edeeb89531ae67a400547863c65d39b90c12aee31d53b892af54a8f1c17490",
+    "ast_nodes.py": "44d5d17e8485c6f06923b6845576e565fbb1fc8ac4bd537e15e5d0628d3716ae",
+    "classify.py": "d575304b38266257bf97bc3357d26ccc2a635b63a5d2b0169d0c8b375743b251",
+    "elaborate.py": "c6587913d513320918c95cc70d9e3b98e21cf90298c7969b8cb73d33391b5dc7",
+    "evaluator.py": "e641829a71d753f57181c9f30d0dc6c9afd7fbf9e1fca70196a578de5ff8acdd",
+    "grammar.lark": "9112e1a1b8a13d67c10450b70e40d2968ca3d22a8ee11b3db3e2c26245283ef9",
+    "literals.py": "0b73b42374873c9979724711800f4ab55621076a482a18a9edd4d8f6be7f70e9",
+    "parser.py": "c7708eb1c3f3b4916387374a97dcb60e953b2372e563fe68c372a77678fd4532",
+    "runner.py": "5416682c8a288f40d6d4c5db92f38001fdb73fce90a73c19ad929547c4b22f6c",
+    "scenario.py": "24a559ba955a0e57b16e5b853f8dd39a8e8fffd7ef13b1218c0a5d961f0981b1",
+    "waveform_events.py": "253f068b49110efbcacd3bff0983fdc2ae351bd81cde3c8b88183877364f0e4f",
+    "waveform_export.py": "8244f6f42f23c73c296b0e1a90c17f0b5dfb20e3587fc6a56f36224a783376d6"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "signal": [
+    [
+      "POST states",
+      {
+        "name": "cpu_state (Pn)",
+        "wave": "2...32323..232",
+        "data": [
+          "F",
+          "R",
+          "E",
+          "F",
+          "R",
+          "S",
+          "F",
+          "R",
+          "L"
+        ]
+      },
+      {
+        "name": "reg_pc (Pn)",
+        "wave": "2......3....2.",
+        "data": [
+          "00",
+          "04",
+          "08"
+        ]
+      }
+    ],
+    [
+      "Accepted Cn events",
+      {
+        "name": "IF addr (Cn)",
+        "wave": "2..32.32.32...",
+        "data": [
+          "-",
+          "00",
+          "-",
+          "04",
+          "-",
+          "08",
+          "-"
+        ]
+      },
+      {
+        "name": "LOAD value (Cn)",
+        "wave": "2.............",
+        "data": [
+          "-"
+        ]
+      },
+      {
+        "name": "STORE value (Cn)",
+        "wave": "2..........32.",
+        "data": [
+          "-",
+          "00",
+          "-"
+        ]
+      }
+    ]
+  ],
+  "head": {
+    "text": "CPU TOP overview",
+    "tick": 8
+  },
+  "foot": {
+    "text": "Pn = POST; Cn = accepted edge; '-' = no event; HEX data"
+  },
+  "config": {
+    "hscale": 1
+  }
+}

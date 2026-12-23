@@ -13,9 +13,9 @@ import sys
 import time
 from pathlib import Path
 
-from common import HERE, REPO, RESULTS, WORK, design_paths, read_design, rel, write_json
+from common import HERE, REPO, RESULTS, SRC, WORK, design_paths, read_design, rel, write_json
 
-sys.path.insert(0, str(HERE / "tb"))
+sys.path[:0] = [str(HERE / "tb"), str(SRC)]
 import cases  # noqa: E402
 from tbkit import Bench, full_rows, wavejson_periods  # noqa: E402
 

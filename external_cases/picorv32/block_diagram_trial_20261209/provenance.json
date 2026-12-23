@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-09T22:33:56",
+  "rtl_commit": "ef203c2b0a3fb793280f5114941416c425c5b461",
+  "rtl_dirty": "",
+  "workspace_commit": "51bc1332949ffa5e7a9a0478e9f5199f2f3d5e95",
+  "rtl_sha256": {
+    "third_party/picorv32/picosoc/picosoc.v": "6b49cdeed008354633e2ad54d4ba9d880dec8907de9efeeef113696bc44df663",
+    "third_party/picorv32/picorv32.v": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+    "third_party/picorv32/picosoc/spimemio.v": "d95de3da003a2d7bed75131651844b29f9ba29ec725efe42141a1933ce00fc1e",
+    "third_party/picorv32/picosoc/simpleuart.v": "52859894bfe1025131b44b987d09bb8bdfd04b6c2e2ef89ccc727cf09ad2caf1"
+  },
+  "rtl_lite_sim_sha256": {
+    "parser.py": "42d9b918e710c0ce106422ae433d87f1ca471f902679d2e3d87ad504bc0cf39f",
+    "grammar.lark": "6ba127a20da84990fc4029fefc98fbe7ed8ed9747f88f621f35951861199d5d4",
+    "ast_nodes.py": "acf9a1e6e28f07f8b2747406e8d0fef816273356294c2736bafb553b3378e00a",
+    "literals.py": "36d29d750b0490a4c01caed8a709a7ab9c3b9016327b80ee02052479f105be96",
+    "elaborate.py": "575b98ab185710b5f1ab1cae3f62eb01171088b4bec93091ea0887ed6bfa081c",
+    "evaluator.py": "f19a5d99df8b814fa1f31e664f1cb7c8a33100cf168ad9ab41b9e5794bd1eb4f",
+    "api.py": "4591ee58e90b65bff9fbffee97957cd49ecb03a1b00f784476bdf8eda2e5f2f8",
+    "structure.py": "f126c8778597f29ebd02b8f3b32fd9b9ccd40bb7d3cf0a0947c7f9164170856b",
+    "blockdiag.py": "7d75ea83fe6e99205c8d6a01085a1589a42de5ec79942419b452eff2fff5d13a",
+    "__main__.py": "1e8ce672fce4c2d4742fdc71fe1745cfebe832bb4559dd96a3dd270ccb7fa494"
+  },
+  "script_sha256": {
+    "run_trial.py": "8d648d6c70b2d411b9f04a0e7a7cbf0d003d7d6aa29019b3fc9cf30a265a3b86",
+    "frontend_pyslang.py": "924c161b17a454d0c83902b1f20e9b3e8b347e9aa8f199529c4b0be0c6a9e03b"
+  },
+  "ortho_params": {
+    "ORTHO_CH_MARGIN": 34,
+    "ORTHO_LAYER_GAP": 140,
+    "ORTHO_LINE_GAP": 14,
+    "ORTHO_NODE_GAP": 30,
+    "ORTHO_PAD": 12,
+    "ORTHO_PITCH": 16,
+    "ORTHO_SEED": 20261209,
+    "ORTHO_TRACK_GAP": 12,
+    "ORTHO_TRIALS": 64
+  },
+  "python": "3.14.6 (main, Jul 18 2026, 17:08:46) [MSC v.1944 64 bit (AMD64)]",
+  "lark": "1.3.1",
+  "pyslang": "12.2.0",
+  "figures": {
+    "picosoc_level1": {
+      "style": "ortho",
+      "layers": 6,
+      "crossings": 6,
+      "edges": 19,
+      "backward_edges": 4,
+      "blocks": 13,
+      "width": 2402,
+      "height": 975,
+      "route": {
+        "bends_total": 8,
+        "bends_max": 2,
+        "straight_edges": 15,
+        "edges_over_2_bends": 0,
+        "edge_crossings": 6,
+        "line_overlaps": 0,
+        "edges_through_blocks": 0
+      },
+      "ortho_trials": 64,
+      "edges_identical_to_routeB": true
+    },
+    "picorv32_core_picosoc_cfg": {
+      "style": "ortho",
+      "layers": 9,
+      "crossings": 16,
+      "edges": 34,
+      "backward_edges": 6,
+      "blocks": 19,
+      "width": 3224,
+      "height": 2004,
+      "route": {
+        "bends_total": 16,
+        "bends_max": 2,
+        "straight_edges": 26,
+        "edges_over_2_bends": 0,
+        "edge_crossings": 16,
+        "line_overlaps": 0,
+        "edges_through_blocks": 0
+      },
+      "ortho_trials": 64,
+      "edges_identical_to_routeB": true
+    },
+    "picorv32_core_default": {
+      "style": "ortho",
+      "layers": 7,
+      "crossings": 3,
+      "edges": 24,
+      "backward_edges": 4,
+      "blocks": 16,
+      "width": 2509,
+      "height": 1336,
+      "route": {
+        "bends_total": 4,
+        "bends_max": 2,
+        "straight_edges": 22,
+        "edges_over_2_bends": 0,
+        "edge_crossings": 3,
+        "line_overlaps": 0,
+        "edges_through_blocks": 0
+      },
+      "ortho_trials": 64,
+      "edges_identical_to_routeB": true
+    }
+  }
+}

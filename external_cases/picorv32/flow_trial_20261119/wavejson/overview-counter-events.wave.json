@@ -1,0 +1,53 @@
+{
+  "signal": [
+    {
+      "name": "actual edge",
+      "wave": "2323232323",
+      "data": [
+        "C19",
+        "C32",
+        "C48",
+        "C64",
+        "C80",
+        "C96",
+        "C112",
+        "C128",
+        "C144",
+        "C160"
+      ]
+    },
+    {
+      "name": "store value (decimal)",
+      "wave": "2323232323",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "name": "address (HEX)",
+      "wave": "2.........",
+      "data": [
+        "3fc"
+      ]
+    }
+  ],
+  "head": {
+    "text": "Accepted STORE event sequence",
+    "tick": 0
+  },
+  "foot": {
+    "text": "Event index only: actual Cn intervals are NON-UNIFORM"
+  },
+  "config": {
+    "hscale": 2
+  }
+}

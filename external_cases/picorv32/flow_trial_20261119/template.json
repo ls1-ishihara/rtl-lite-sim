@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "top": "picorv32",
+  "description": "Generated template for cpu; fill signal values and expectations.",
+  "steps": [
+    {
+      "set": {
+        "clk": 0,
+        "resetn": 0,
+        "mem_ready": 0,
+        "mem_rdata": 0,
+        "pcpi_wr": 0,
+        "pcpi_rd": 0,
+        "pcpi_wait": 0,
+        "pcpi_ready": 0,
+        "irq": 0
+      }
+    },
+    {
+      "tick": 4
+    },
+    {
+      "set": {
+        "resetn": 1
+      }
+    },
+    {
+      "memory_model": {
+        "cycles": 40,
+        "max_bytes": 1024,
+        "words": {}
+      }
+    },
+    {
+      "expect": {
+        "signal": "trap",
+        "value": 0
+      }
+    }
+  ],
+  "recommended_checks": [
+    "memory_transaction_trace",
+    "trap_stability",
+    "ifetch_sequence"
+  ],
+  "notes": [
+    "This is a template, not a proof of functional correctness.",
+    "Active-low reset inputs ['resetn'] are released to 1 after the initial ticks."
+  ]
+}
