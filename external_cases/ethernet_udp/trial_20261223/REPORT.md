@@ -108,7 +108,7 @@ R2 で本体に追加した `Simulator.export_wavejson()` で、6 図の WaveJSO
 | `rx_fcs55_loss` | FCS 中の 0x55 で `R_PRE` に入り、次のフレームを失う様子 |
 | `top_again_busy` | 連続送信の切れ目（`IDLE_CODE`→`T_AGAIN`→`MAKE_IP`→`IDLE`）と `busy` |
 
-[TIMING.html](TIMING.html) は、PicoRV32 の試行で同梱した WaveDrom 3.8.0 で 6 図を描く。Edge のヘッドレスモードで開き、6 図すべてが描画されることを DOM で確かめた。図の幅は最大 3220 ピクセルあり、ブラウザでは横にスクロールして読む。
+[TIMING.html](TIMING.html) は、試行フォルダに同梱した WaveDrom 3.8.0 で 6 図を描く。Edge のヘッドレスモードで開き、6 図すべてが描画されることを DOM で確かめた。図の幅は最大 3220 ピクセルあり、ブラウザでは横にスクロールして読む。
 
 ## rtl_lite_sim の問題と解消方針
 
@@ -186,42 +186,48 @@ rtl_lite_sim や対象の RTL ではなく、試行のために書いたスク�
 
 ## 再現手順
 
-リポジトリルートで実行する。テストは環境変数 `PYTHONIOENCODING` を設定せずに実行する。設定すると、`tests/test_phase7_cli.py` が子プロセスの出力を cp932 で読めずに失敗する。
+親ワークスペースでは `rtl_lite_sim` フォルダから実行する。単体でクローンした場合は、そのクローンのルートから実行する。[README.md](../../../README.md#セットアップ) に従って `.venv` を作り、本体をインストールする。
 
-1. 対象をクローンする。
-
-   ```powershell
-   git clone https://github.com/maxs-well/Ethernet-design-verilog.git third_party\Ethernet-design-verilog
-   git -C third_party\Ethernet-design-verilog checkout add9465
-   ```
-
-2. 本体のテストを実行する。
+1. `rtl_lite_sim` と同じ階層の `third_party` に対象をクローンする。同じ場所に既存のクローンがあれば、クローンのコマンドは省く。
 
    ```powershell
-   $env:PYTHONPATH="src"
-   foreach ($t in Get-ChildItem tests\test_*.py) { .\.venv\Scripts\python.exe $t.FullName }
+   $rtl = "..\third_party\Ethernet-design-verilog"
+   git clone https://github.com/maxs-well/Ethernet-design-verilog.git $rtl
+   git -C $rtl checkout add9465
    ```
 
-3. 試行フォルダでテストベンチ、分類とブロック図、タイミングチャートを順に実行する。
+2. 本体のテストを実行する。`PYTHONIOENCODING` に `utf-8` を設定すると、Windows の CLI テストで文字コードが合わなくなるため、テスト時は設定を外す。
 
    ```powershell
-   cd external_cases\ethernet_udp\trial_20261223
-   ..\..\..\.venv\Scripts\python.exe run_tb.py --round 3
-   ..\..\..\.venv\Scripts\python.exe run_flow.py --round 3
-   ..\..\..\.venv\Scripts\python.exe make_timing_html.py --round 3
+   Remove-Item Env:\PYTHONIOENCODING -ErrorAction SilentlyContinue
+   foreach ($t in Get-ChildItem tests\test_*.py) {
+       .\.venv\Scripts\python.exe $t.FullName
+       if ($LASTEXITCODE -ne 0) { throw "Test failed: $($t.Name)" }
+   }
    ```
 
-4. `udp_receive` 単体の VCD と WaveJSON は、リポジトリルートで CLI から出力する。出力先の `work\round3\cli` は手順 3 で作られる。
+3. プロジェクトのルートからテストベンチを実行する。続けて分類、ブロック図、タイミングチャートを生成する。
 
    ```powershell
-   $env:PYTHONPATH="src"
-   $out = "external_cases\ethernet_udp\trial_20261223\work\round3\cli"
-   .\.venv\Scripts\python.exe -m rtlsim run third_party\Ethernet-design-verilog\udp_receive.v external_cases\ethernet_udp\trial_20261223\scenarios\udp_receive_wrong_port.json --top udp_receive --vcd "$out\udp_receive_wrong_port.vcd" --wavejson "$out\udp_receive_wrong_port.wave.json" --wavejson-signals "e_rxdv,rxd,state,cnt,update,data_o" --wavejson-start 52 --wavejson-end 60 --wavejson-hscale 3
+   $trial = "external_cases\ethernet_udp\trial_20261223"
+   .\.venv\Scripts\python.exe "$trial\run_tb.py" --round 3
+   .\.venv\Scripts\python.exe "$trial\run_flow.py" --round 3
+   .\.venv\Scripts\python.exe "$trial\make_timing_html.py" --round 3
    ```
 
-5. PicoRV32 での回帰確認には、`third_party/picorv32` にクローンした上で `regress_rtlsim.py` を使う。使い方はスクリプト先頭のコメントにある。
+4. `udp_receive` 単体の VCD と WaveJSON を、同じ場所で CLI から出力する。出力先は手順 3 で作られる。
 
-R1 の結果（[results/round1/](results/round1/)）は改修前の本体（`080abfb`）で作った。改修後の本体で `run_round1.py` や `--round 1` を実行すると、H9 などが解消された結果になり、R1 の結果とは一致しない。
+   ```powershell
+   $out = "$trial\work\round3\cli"
+   .\.venv\Scripts\python.exe -m rtlsim run "$rtl\udp_receive.v" "$trial\scenarios\udp_receive_wrong_port.json" `
+       --top udp_receive --vcd "$out\udp_receive_wrong_port.vcd" `
+       --wavejson "$out\udp_receive_wrong_port.wave.json" `
+       --wavejson-signals "e_rxdv,rxd,state,cnt,update,data_o" --wavejson-start 52 --wavejson-end 60 --wavejson-hscale 3
+   ```
+
+過去の PicoRV32 の結果と比較する場合は、`..\third_party\picorv32` に外部 RTL を用意し、元のワークスペースのテストと試行データを使う。詳細は [regress_rtlsim.py](regress_rtlsim.py) に記載した。Ethernet UDP の再現には不要である。
+
+R1 の結果（[results/round1/](results/round1/)）は、移動前のワークスペースにあった改修前の本体（`080abfb`）で作った。改修後の本体で `run_round1.py` や `--round 1` を実行すると、H9 などが解消された結果になり、R1 の結果とは一致しない。保存済みの結果と作業記録のパスは当時の配置を示す。
 
 ## ファイル一覧
 
