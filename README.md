@@ -266,7 +266,7 @@ print(classification.evidence)
 - 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
 - 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`（同名の `.md` が正本。PDFが必要な場合は `.md` から生成する）, 外部ケースの生成ログ・波形ダンプ。再生成は `external_cases/picorv32/flow_trial_20261119/run_trial.py` で可能です。
 - PicoRV32 など外部RTLは同梱しません。PicoRV32関連のテストと試行スクリプトは、このリポジトリの親ディレクトリに `third_party/picorv32` を置いたときだけ実行されます（無い場合、テストはスキップ扱いで通過します）。
-  `third_party/` をリポジトリ直下に置いた場合は、`external_cases/ethernet_udp/trial_20261223/regress_rtlsim.py` がテストのパスを差し替えて PicoRV32 関連のテストとブロック図の再現を実行します。
+- Ethernet UDP の試行は [単体版の rtl_lite_sim](rtl_lite_sim/README.md) にあります。外部 RTL の配置と実行方法は [Ethernet UDP の試行報告](rtl_lite_sim/external_cases/ethernet_udp/trial_20261223/REPORT.md) を参照してください。
 
 ```powershell
 git clone https://github.com/YosysHQ/picorv32 ..\third_party\picorv32

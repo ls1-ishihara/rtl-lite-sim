@@ -42,6 +42,7 @@ python -m venv .venv
 - `--vcd`: GTKWave等の波形ビューアで開けるVCD形式で出力
 - `--ascii`: 追加ツール不要のテキスト波形表を出力
 - `--events-json`: 分類に基づくパルス/トランザクション/レイテンシイベントをJSONで出力
+- `--wavejson`: WaveDrom 用のタイミングチャートを出力
 
 同梱の軽量GUIビューアで波形を開く場合:
 
@@ -254,8 +255,9 @@ print(classification.evidence)
 ## リポジトリ構成と外部RTL
 
 - 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
-- 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`（同名の `.md` が正本。PDFが必要な場合は `.md` から生成する）, 外部ケースの生成ログ・波形ダンプ。再生成は `external_cases/picorv32/flow_trial_20261119/run_trial.py` で可能です。
-- PicoRV32 など外部RTLは同梱しません。PicoRV32関連のテストと試行スクリプトは、このリポジトリの親ディレクトリに `third_party/picorv32` を置いたときだけ実行されます（無い場合、テストはスキップ扱いで通過します）。
+- 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`（`waveform.vcd` 以外）, `*.log`, `docs/*.pdf`, 外部ケースの生成ログ・波形ダンプ。
+- 外部 RTL は同梱しません。このフォルダと同じ階層の `third_party` に置きます。PicoRV32 を使うテストは、対応するクローンがなければスキップします。
+- [Ethernet UDP の試行報告](external_cases/ethernet_udp/trial_20261223/REPORT.md) に、外部 RTL の取得と成果物の再生成手順を記載しています。Ethernet UDP の再現に PicoRV32 の試行は不要です。
 
 ```powershell
 git clone https://github.com/YosysHQ/picorv32 ..\third_party\picorv32
