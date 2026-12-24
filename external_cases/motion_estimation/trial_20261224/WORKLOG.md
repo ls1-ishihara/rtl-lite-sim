@@ -394,3 +394,9 @@ foreach ($t in Get-ChildItem tests\test_*.py) { .\.venv\Scripts\python.exe $t.Fu
 - コミットするファイル（試行フォルダ、`src/rtlsim/`、`tests/`、`README.md`）に、ユーザー名や絶対パスが含まれないことを `git grep --cached` で確かめた。結果の JSON は `common.write_json` がパスを `<repo>` などに置き換えて書いている。
 - `work/`（シム、スクリーンショット、プロファイルなど）は `.gitignore` で管理外にした。
 - `external_cases/ethernet_udp/trial_20261223/WORKLOG.md` の前回の作業者による未コミットの変更は、今回のコミットに含めない。
+
+### 12:45:29 コミット、12:45:45 push（確認済み）
+
+- `b504b1c` "Analyze Motion_Estimation_Hardware_Verilog with timing charts and a spec"（62 ファイル）。本体の改修（M1〜M3、`wavejson_to_svg`、`--wavesvg`）、テスト、README、この試行フォルダを含む。
+- `git push origin main` で `7b87204..b504b1c` を送った。作業開始時に未 push だった `af1a03e` も一緒に送られた。
+- この記録の追記（コミットの記録）は、続く小さなコミットで送った。
