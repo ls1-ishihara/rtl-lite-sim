@@ -111,11 +111,13 @@ def test_cli_vcd_and_ascii_output():
 
 def test_cli_wavejson_output():
     chart_path = pathlib.Path("_tmp_phase7_timing.json")
+    svg_path = pathlib.Path("_tmp_phase7_timing.svg")
     base = ["run", str(EXAMPLE_DIR / "counter.sv"), str(SCENARIO_DIR / "counter_basic.json"), "--wavejson", str(chart_path)]
     try:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            exit_code = main(base + ["--wavejson-signals", "cnt=count,rst", "--wavejson-start", "1"])
+            exit_code = main(base + ["--wavejson-signals", "cnt=count,rst", "--wavejson-start", "1",
+                                     "--wavesvg", str(svg_path)])
         assert exit_code == 0, buf.getvalue()
         chart = json.loads(chart_path.read_text(encoding="utf-8"))
         assert chart["head"] == {"text": "counter_basic", "tick": 1}
@@ -124,16 +126,20 @@ def test_cli_wavejson_output():
             {"name": "cnt", "wave": "===", "data": ["0", "1", "2"]},
             {"name": "rst", "wave": "0.."},
         ]
+        svg = svg_path.read_text(encoding="utf-8")
+        assert svg.startswith("<svg") and ">counter_basic</text>" in svg and ">cnt</text>" in svg
         chart_path.unlink()
+        svg_path.unlink()
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-            exit_code = main(base + ["--wavejson-signals", "no_such"])
+            exit_code = main(base + ["--wavejson-signals", "no_such", "--wavesvg", str(svg_path)])
         assert exit_code == 1
         assert "no_such" in buf.getvalue()
-        assert not chart_path.exists()
+        assert not chart_path.exists() and not svg_path.exists()
     finally:
-        if chart_path.exists():
-            chart_path.unlink()
+        for p in (chart_path, svg_path):
+            if p.exists():
+                p.unlink()
 
 
 if __name__ == "__main__":

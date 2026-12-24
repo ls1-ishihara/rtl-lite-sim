@@ -331,6 +331,77 @@ def test_read_rtl_text_falls_back_for_non_utf8_source():
     assert sim.eval()["y"] == 1
 
 
+def test_header_params_without_keyword_and_clog2():
+    source = """
+    module mem #(parameter [3:0] WIDE = 4'd9, NARROW = 4'd2, parameter integer DEPTH = 5, LIMIT = 2) (
+        input [$clog2(DEPTH)-1:0] addr, output [31:0] lg, output [7:0] pk
+    );
+        assign lg = $clog2(addr);
+        assign pk = {WIDE, NARROW};
+    endmodule
+    module top (input [2:0] a, input [4:0] b, output [31:0] lg_a, output [31:0] lg_b, output [7:0] p);
+        mem small (.addr(a), .lg(lg_a), .pk(p));
+        mem #(.DEPTH(17)) big (.addr(b), .lg(lg_b), .pk());
+    endmodule
+    """
+    sim = Simulator()
+    sim.load(source, top="top")
+    # `parameter` を省いた項目は直前の範囲・integer 指定を引き継ぐ
+    assert (sim.width_of("small.NARROW"), sim.width_of("small.LIMIT")) == (4, 32)
+    assert (sim.width_of("small.addr"), sim.width_of("big.addr")) == (3, 5)
+    for value, expected in ((0, 0), (1, 0), (2, 1), (4, 2), (5, 3), (7, 3)):
+        sim.set("a", value)
+        values = sim.eval()
+        assert values["lg_a"] == expected, (value, values["lg_a"])
+    assert values["p"] == 0x92
+
+
+POSITIONAL_RTL = """
+module child (input [3:0] a, input [3:0] b, output [3:0] y, output z);
+    assign y = a + b;
+    assign z = a[0];
+endmodule
+module leaf (output y);
+    assign y = 1'b1;
+endmodule
+module top (input [3:0] p, output [3:0] s, output [3:0] t, output odd);
+    child u1 (p, 4'd2, s, );
+    child u2 (s, p + 4'd1, t, odd);
+    leaf u3 ();
+endmodule
+"""
+
+
+def test_positional_instance_connections():
+    from rtlsim.structure import load_scope
+
+    sim = Simulator()
+    sim.load(POSITIONAL_RTL, top="top")
+    sim.set("p", 5)
+    values = sim.eval()
+    assert (values["s"], values["t"], values["odd"]) == (7, 13, 1)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "positional.v"
+        path.write_text(POSITIONAL_RTL, encoding="utf-8")
+        scope = load_scope([str(path)], top="top")
+    ports = {inst["name"]: {p["port"]: (p["class"], p["expr"]) for p in inst["ports"]} for inst in scope["instances"]}
+    assert ports["u1"] == {"a": ("wiring", "p"), "b": ("const", "4'd2"), "y": ("wiring", "s"), "z": ("unconnected", None)}
+    assert ports["u2"]["b"] == ("logic", "p + 4'd1")
+    assert ports["u3"] == {"y": ("unconnected", None)}
+
+    for bad, message in (
+        ("child u1 (p, 4'd2, s, , p);", "ポート数"),
+        ("child u1 (p, .b(p), .y(s));", "混在"),
+    ):
+        try:
+            Simulator().load(POSITIONAL_RTL.replace("child u1 (p, 4'd2, s, );", bad), top="top")
+        except Exception as exc:
+            assert message in str(exc), str(exc)
+        else:
+            raise AssertionError(f"{bad} を受理してしまった")
+
+
 if __name__ == "__main__":
     test_instance_connection_expressions()
     test_constant_on_output_port_is_rejected()
@@ -346,4 +417,6 @@ if __name__ == "__main__":
     test_classic_verilog_rejects_undeclared_port_and_ambiguous_clock()
     test_parameter_width_follows_range_and_override_value()
     test_read_rtl_text_falls_back_for_non_utf8_source()
+    test_header_params_without_keyword_and_clog2()
+    test_positional_instance_connections()
     print("All Verilog grammar-extension tests passed.")

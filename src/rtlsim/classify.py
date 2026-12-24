@@ -31,6 +31,7 @@ from .ast_nodes import (
     Ternary,
     UnaryOp,
     UnsignedCast,
+    Clog2,
 )
 from .parser import parse_source
 
@@ -150,7 +151,7 @@ def _walk_expr(expr: Expr, features: FeatureSummary) -> None:
     elif isinstance(expr, ReductionOp):
         _inc(features.operator_counts, f"reduction_{expr.op}")
         _walk_expr(expr.operand, features)
-    elif isinstance(expr, (SignedCast, UnsignedCast)):
+    elif isinstance(expr, (SignedCast, UnsignedCast, Clog2)):
         _inc(features.operator_counts, type(expr).__name__)
         _walk_expr(expr.operand, features)
     elif isinstance(expr, Ternary):

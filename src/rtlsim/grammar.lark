@@ -1,11 +1,14 @@
 // rtl_lite_sim PicoRV32段階対応文法: 組み合わせ+順序回路+階層+Verilog互換構文の一部
-// (assign左辺の選択/連結、インスタンス接続の式/未接続、casez/casex、?桁リテラルを含む)
+// (assign左辺の選択/連結、インスタンス接続の式/未接続/位置指定、casez/casex、?桁リテラル、$clog2を含む)
 start: module+
 
 module: "module" NAME [parameter_header] "(" [port_list] ")" ";" item* "endmodule"
 
 parameter_header: "#" "(" [header_param_list] ")"
-header_param_list: header_param ("," header_param)*
+// #(parameter A = 1, B = 2): 2 番目以降の parameter を省いた項目は直前の型・範囲を引き継ぐ
+header_param_list: header_param_item ("," header_param_item)*
+?header_param_item: header_param
+                  | NAME "=" expr -> bare_header_param
 header_param: "parameter" [INTEGER] [range] NAME "=" expr
 
 port_list: port_entry ("," port_entry)*
@@ -54,13 +57,17 @@ generate_if_branch: "if" "(" expr ")" "begin" item* "end"
 generate_elseif_branch: "else" "if" "(" expr ")" "begin" item* "end"
 generate_else_branch: "else" "begin" item* "end"
 
-instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" [conn_list] ")" ";"
+instance_stmt: NAME ["#" "(" param_override_list ")"] NAME "(" conn_list ")" ";"
 
 param_override_list: param_override ("," param_override)*
 param_override: "." NAME "(" expr ")"
 
-conn_list: conn ("," conn)*
+// 名前付き .port(式) と位置指定（ポート順。空の接続も可）。両者の混在は Transformer で拒否する
+conn_list: conn_item ("," conn_item)*
+?conn_item: conn
+          | positional_conn
 conn: "." NAME "(" [expr] ")"
+positional_conn: [expr]
 
 always_ff_block: ("always_ff" | "always") "@" "(" event_list ")" stmt_block
 event_list: event_expr (("or" | ",") event_expr)*
@@ -134,6 +141,7 @@ case_labels: expr ("," expr)*
         | NAME -> signal_ref
         | SIGNED "(" expr ")" -> signed_cast
         | UNSIGNED "(" expr ")" -> unsigned_cast
+        | CLOG2 "(" expr ")" -> clog2_call
         | "(" expr ")"
         | concat
         | replication
@@ -189,6 +197,7 @@ GENERATE.10: /generate\b/
 ENDGENERATE.10: /endgenerate\b/
 SIGNED.10: "$signed"
 UNSIGNED.10: "$unsigned"
+CLOG2.10: "$clog2"
 
 COMMENT_LINE: /\/\/[^\n]*/
 COMMENT_BLOCK: /\/\*(.|\n)*?\*\//

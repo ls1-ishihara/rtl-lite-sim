@@ -38,6 +38,7 @@ from .ast_nodes import (
     SignalRef,
     SignedCast,
     UnsignedCast,
+    Clog2,
     Stmt,
     Ternary,
     UnaryOp,
@@ -69,6 +70,8 @@ def _rename_expr(expr: Expr, rename, symbols: set[str]) -> Expr:
         return SignedCast(operand=_rename_expr(expr.operand, rename, symbols))
     if isinstance(expr, UnsignedCast):
         return UnsignedCast(operand=_rename_expr(expr.operand, rename, symbols))
+    if isinstance(expr, Clog2):
+        return Clog2(operand=_rename_expr(expr.operand, rename, symbols))
     if isinstance(expr, Ternary):
         return Ternary(
             cond=_rename_expr(expr.cond, rename, symbols),
@@ -249,7 +252,11 @@ def _flatten_into(
         _flatten_into(modules, child_module, child_prefix, inst.param_overrides, flat, stack)
 
         child_ports = {port.name: port for port in child_module.ports}
-        for port_name, connected in inst.connections.items():
+        try:
+            connections = inst.resolve_connections(child_module)
+        except ValueError as exc:
+            raise ElaborationError(str(exc)) from exc
+        for port_name, connected in connections.items():
             if port_name not in child_ports:
                 raise ElaborationError(
                     f"'{inst.module_name}' に存在しないポート '{port_name}' へ接続しています"

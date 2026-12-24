@@ -1,0 +1,63 @@
+{
+  "target": {
+    "url": "https://github.com/yigitbektasgursoy/Motion_Estimation_Hardware_Verilog",
+    "clone_dir": "../third_party/Motion_Estimation_Hardware_Verilog",
+    "commit": "7e98bef5846b8e11bb74c28b96251ad157637f6e",
+    "commit_date": "2024-06-17 14:28:08 +0300",
+    "commit_count": 27,
+    "license": "MIT（LICENSE: Copyright (c) 2024 Yiğit Bektaş Gürsoy）",
+    "rtl_files": {
+      "SearchWindowMemory.v": {
+        "sha256": "3a4d5d7e2dd951dbf4c38377152e20498b1aae26d4bac1fd3fa8636220aa6ab7",
+        "bytes": 723
+      },
+      "ReferenceBlockMemory.v": {
+        "sha256": "4d738cd9ff49bfcd93851b9cf4be5a089ca30bf311fa3efa5bec93f47fc99098",
+        "bytes": 626
+      },
+      "ProcessingElements.v": {
+        "sha256": "cccb43f04bcf73a4b1efd17bf0cbb0c652c50a6e8cee221f80491f2a92096164",
+        "bytes": 3083
+      },
+      "InstantMinComp.v": {
+        "sha256": "202ee28a7546a307d7d2dcaa0ebae0f9f91ec24c17b8a11f2d2573ab2a879591",
+        "bytes": 1666
+      },
+      "MinTrackerComp.v": {
+        "sha256": "3d749762bb684908c314b5beff0dd9f5da4639c3c6d37a19626dcf19cc9af53e",
+        "bytes": 1713
+      },
+      "ControlUnit.v": {
+        "sha256": "1c7a1e7b343c078ff02c41ee334cc75a39dfcdfac3bad965bbc6ddd6af9188e0",
+        "bytes": 13178
+      },
+      "Datapath.v": {
+        "sha256": "cc6ad3388a29311c3ed8cc1e347b542ee3c893b056543873f4395f91e275ef4c",
+        "bytes": 4197
+      },
+      "MotionEstimationTop.v": {
+        "sha256": "c11634189526e5a5c1f0dd97da6a77f66266a5eaecd00389865924801ab6ca64",
+        "bytes": 1904
+      }
+    },
+    "note": "RTL 本体はこのリポジトリへ複製しない。外部 RTL は rtl_lite_sim と同じ階層の third_party/ に置く。"
+  },
+  "rtlsim": {
+    "source": "src/rtlsim",
+    "base_commit": "af1a03ea4298523b74d3d1d8436ce367cc294cfd",
+    "branch": "main"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "lark": "1.3.1",
+    "os": "Windows-11-10.0.26200-SP0",
+    "unavailable_tools": [
+      "iverilog",
+      "verilator",
+      "yosys",
+      "gtkwave",
+      "node",
+      "npm"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1615" height="626" viewBox="0 0 1615 626" font-family="Meiryo, &#x27;Yu Gothic&#x27;, &#x27;Noto Sans CJK JP&#x27;, sans-serif">
+<defs>
+<marker id="arr17becf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17becf"/></marker>
+<marker id="arr2ca02c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2ca02c"/></marker>
+<marker id="arr607d8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker>
+<marker id="arr9467bd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9467bd"/></marker>
+<marker id="arrd62728" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+<marker id="arrff7f0e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff7f0e"/></marker>
+</defs>
+<rect x="0" y="0" width="1615" height="626" fill="#ffffff"/>
+<text x="30" y="32" font-size="19" font-weight="bold" fill="#212121">MotionEstimationTop 第一階層ブロック図（RTL から自動生成）</text>
+<rect x="319.1" y="68.0" width="976.8" height="278.0" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="329.1" y="60.0" font-size="13" font-weight="bold" fill="#546e7a">MotionEstimationTop</text>
+<path d="M520.9,308.0 L1100.4,308.0" fill="none" stroke="#d62728" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>out_cu_pe_ena, out_cu_sw_mux</title></path>
+<path d="M205.1,238.0 L672.0,238.0" fill="none" stroke="#607d8b" stroke-width="4.54" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_sw_write_addr, in_sw_write_data, in_sw_write_en</title></path>
+<path d="M520.9,281.0 L672.0,281.0" fill="none" stroke="#d62728" stroke-width="4.54" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>out_sw_read_addr1, out_sw_read_addr2</title></path>
+<path d="M205.1,154.0 L660.9,154.0" fill="none" stroke="#607d8b" stroke-width="4.43" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_rb_write_addr, in_rb_write_data, in_rb_write_en</title></path>
+<path d="M1269.9,211.0 L1409.9,211.0" fill="none" stroke="#ff7f0e" stroke-width="4.37" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>out_DONE, out_min_SAD</title></path>
+<path d="M949.3,260.0 L1100.4,260.0" fill="none" stroke="#9467bd" stroke-width="4.30" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>out_sw_read_data1, out_sw_read_data2</title></path>
+<path d="M520.9,265.0 L590.9,265.0 L590.9,170.0 L660.9,170.0" fill="none" stroke="#d62728" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>in_rb_read_addr</title></path>
+<path d="M960.4,162.0 L1100.4,162.0" fill="none" stroke="#2ca02c" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr2ca02c)"><title>out_rb_read_data</title></path>
+<path d="M205.1,286.0 L345.1,286.0" fill="none" stroke="#607d8b" stroke-width="2.49" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_rst, me_enable</title></path>
+<path d="M205.1,114.0 L1100.4,114.0" fill="none" stroke="#607d8b" stroke-width="2.05" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_rst</title></path>
+<rect x="40.0" y="102.0" width="165.1" height="196.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="122.5" y="190.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">その他ポート（入力）</text>
+<text x="122.5" y="207.0" font-size="11" text-anchor="middle" fill="#455a64">in_*(8)</text>
+<text x="122.5" y="222.0" font-size="11" text-anchor="middle" fill="#455a64">me_enable</text>
+<rect x="1409.9" y="177.0" width="165.1" height="68.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="1492.5" y="201.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">その他ポート（出力）</text>
+<text x="1492.5" y="218.0" font-size="11" text-anchor="middle" fill="#455a64">out_DONE</text>
+<text x="1492.5" y="233.0" font-size="11" text-anchor="middle" fill="#455a64">out_min_SAD</text>
+<rect x="672.0" y="226.0" width="277.2" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="810.7" y="250.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">SearchWindowMemory</text>
+<text x="810.7" y="267.0" font-size="11" text-anchor="middle" fill="#455a64">SearchWindowMemory : SearchWindowMemory</text>
+<text x="810.7" y="282.0" font-size="11" text-anchor="middle" fill="#455a64">MotionEstimationTop.v:51</text>
+<rect x="660.9" y="128.0" width="299.5" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="810.7" y="152.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">ReferenceBlockMemory</text>
+<text x="810.7" y="169.0" font-size="11" text-anchor="middle" fill="#455a64">ReferenceBlockMemory : ReferenceBlockMemory</text>
+<text x="810.7" y="184.0" font-size="11" text-anchor="middle" fill="#455a64">MotionEstimationTop.v:52</text>
+<rect x="345.1" y="252.0" width="175.8" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="433.0" y="276.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">ControlUnit</text>
+<text x="433.0" y="293.0" font-size="11" text-anchor="middle" fill="#455a64">ControlUnit : ControlUnit</text>
+<text x="433.0" y="308.0" font-size="11" text-anchor="middle" fill="#455a64">MotionEstimationTop.v:53</text>
+<rect x="1100.4" y="102.0" width="169.5" height="218.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1185.2" y="201.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">Datapath</text>
+<text x="1185.2" y="218.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath : Datapath</text>
+<text x="1185.2" y="233.0" font-size="11" text-anchor="middle" fill="#455a64">MotionEstimationTop.v:54</text>
+<circle cx="810.7" cy="308.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="810.7" y="311.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<circle cx="438.6" cy="238.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="438.6" y="241.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<circle cx="596.5" cy="281.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="596.5" y="284.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<circle cx="433.0" cy="154.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="433.0" y="157.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<circle cx="1339.9" cy="211.0" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1339.9" y="214.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<circle cx="1024.8" cy="260.0" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1024.8" y="263.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<circle cx="555.9" cy="265.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="555.9" y="268.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<circle cx="1030.4" cy="162.0" r="9.5" fill="#2ca02c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1030.4" y="165.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<circle cx="275.1" cy="286.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="275.1" y="289.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<circle cx="652.7" cy="114.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="652.7" y="117.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<line x1="30" y1="372.0" x2="1585.0" y2="372.0" stroke="#cfd8dc"/>
+<text x="30" y="392.0" font-size="13" font-weight="bold" fill="#37474f">エッジ凡例（番号 = 図中のバッジ。実線: 左→右、破線: 右→左に戻る接続。線幅 ∝ log2(ビット幅)）</text>
+<circle cx="40" cy="410.0" r="9" fill="#607d8b"/>
+<text x="40" y="414.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="58" y="414.0" font-size="11" fill="#263238">その他ポート（入力） → Datapath（2 bit）: in_clk, in_rst</text>
+<circle cx="40" cy="430.0" r="9" fill="#607d8b"/>
+<text x="40" y="434.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="58" y="434.0" font-size="11" fill="#263238">その他ポート（入力） → ReferenceBlockMemory（18 bit）: in_clk, in_rb_write_addr, in_rb_write_data, in_rb_write_en</text>
+<circle cx="40" cy="450.0" r="9" fill="#607d8b"/>
+<text x="40" y="454.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="58" y="454.0" font-size="11" fill="#263238">その他ポート（入力） → SearchWindowMemory（20 bit）: in_clk, in_sw_write_addr, in_sw_write_data, in_sw_write_en</text>
+<circle cx="40" cy="470.0" r="9" fill="#607d8b"/>
+<text x="40" y="474.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<text x="58" y="474.0" font-size="11" fill="#263238">その他ポート（入力） → ControlUnit（3 bit）: in_clk, in_rst, me_enable</text>
+<circle cx="40" cy="490.0" r="9" fill="#d62728"/>
+<text x="40" y="494.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<text x="58" y="494.0" font-size="11" fill="#263238">ControlUnit → ReferenceBlockMemory（8 bit）: in_rb_read_addr</text>
+<circle cx="40" cy="510.0" r="9" fill="#d62728"/>
+<text x="40" y="514.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<text x="58" y="514.0" font-size="11" fill="#263238">ControlUnit → SearchWindowMemory（20 bit）: out_sw_read_addr[1-2]</text>
+<circle cx="40" cy="530.0" r="9" fill="#d62728"/>
+<text x="40" y="534.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<text x="58" y="534.0" font-size="11" fill="#263238">ControlUnit → Datapath（32 bit）: out_cu_pe_ena, out_cu_sw_mux</text>
+<circle cx="40" cy="550.0" r="9" fill="#2ca02c"/>
+<text x="40" y="554.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<text x="58" y="554.0" font-size="11" fill="#263238">ReferenceBlockMemory → Datapath（8 bit）: out_rb_read_data</text>
+<circle cx="40" cy="570.0" r="9" fill="#9467bd"/>
+<text x="40" y="574.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<text x="58" y="574.0" font-size="11" fill="#263238">SearchWindowMemory → Datapath（16 bit）: out_sw_read_data[1-2]</text>
+<circle cx="40" cy="590.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="594.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<text x="58" y="594.0" font-size="11" fill="#263238">Datapath → その他ポート（出力）（17 bit）: out_DONE, out_min_SAD</text>
+</svg>

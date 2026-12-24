@@ -1,0 +1,447 @@
+{
+  "asis_cli": [
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v --json",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'MEMORY_DEPTH') at line 4, column 30.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v --json",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'MEMORY_DEPTH') at line 4, column 30.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v --json",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'MAX_DATA_WIDTH') at line 4, column 14.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v --json",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'PE_COUNT') at line 3, column 14.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v --json",
+      "exit": 0,
+      "tail": [
+        "  \"unknowns\": [",
+        "    \"classification is static and does not prove functional correctness\"",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v --json",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'SW_MEMORY_DEPTH') at line 5, column 5.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v --json",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'PE_COUNT') at line 5, column 14.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v --json",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'SW_MEMORY_DEPTH') at line 3, column 14.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    },
+    {
+      "command": "python -m rtlsim diagram ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v --top MotionEstimationTop --out external_cases/motion_estimation/trial_20261224/work/asis_top.svg",
+      "exit": 1,
+      "tail": [
+        "error: RTL の解析に失敗しました（../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v:4）: UnexpectedToken: Unexpected token Token('NAME', 'MEMORY_DEPTH') at line 4, column 30."
+      ]
+    },
+    {
+      "command": "python -m rtlsim run ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v external_cases/motion_estimation/trial_20261224/scenarios/smoke_reset.json --top MotionEstimationTop",
+      "exit": 1,
+      "tail": [
+        "lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'MEMORY_DEPTH') at line 4, column 30.",
+        "Expected one of: ",
+        "\t* PARAMETER",
+        "Previous tokens: [Token('COMMA', ',')]"
+      ]
+    }
+  ],
+  "isolation": {
+    "SearchWindowMemory.v": [
+      {
+        "stage": "parse",
+        "issue": "M1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'MEMORY_DEPTH') at line 4, column 30.",
+        "line": 4,
+        "source": "#(parameter DATA_WIDTH = 8, MEMORY_DEPTH = 961)",
+        "fix": "header_param_keyword"
+      },
+      {
+        "stage": "parse",
+        "issue": "M2",
+        "error": "UnexpectedCharacters: No terminal matches '$' in the current parser context, at line 8 col 12",
+        "line": 8,
+        "source": "input [$clog2(MEMORY_DEPTH)-1:0] in_write_addr, in_read_addr1, in_read_addr2,",
+        "fix": "clog2_constant"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "ReferenceBlockMemory.v": [
+      {
+        "stage": "parse",
+        "issue": "M1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'MEMORY_DEPTH') at line 4, column 30.",
+        "line": 4,
+        "source": "#(parameter DATA_WIDTH = 8, MEMORY_DEPTH = 256)",
+        "fix": "header_param_keyword"
+      },
+      {
+        "stage": "parse",
+        "issue": "M2",
+        "error": "UnexpectedCharacters: No terminal matches '$' in the current parser context, at line 9 col 12",
+        "line": 9,
+        "source": "input [$clog2(MEMORY_DEPTH)-1:0] in_write_addr, in_read_addr,",
+        "fix": "clog2_constant"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "ProcessingElements.v": [
+      {
+        "stage": "parse",
+        "issue": "M1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'MAX_DATA_WIDTH') at line 4, column 14.",
+        "line": 4,
+        "source": "MAX_DATA_WIDTH = 16,",
+        "fix": "header_param_keyword"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "InstantMinComp.v": [
+      {
+        "stage": "parse",
+        "issue": "M1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'PE_COUNT') at line 3, column 14.",
+        "line": 3,
+        "source": "PE_COUNT = 16",
+        "fix": "header_param_keyword"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "MinTrackerComp.v": [
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "ControlUnit.v": [
+      {
+        "stage": "parse",
+        "issue": "M1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'SW_MEMORY_DEPTH') at line 5, column 5.",
+        "line": 5,
+        "source": "SW_MEMORY_DEPTH = 961,",
+        "fix": "header_param_keyword"
+      },
+      {
+        "stage": "parse",
+        "issue": "M2",
+        "error": "UnexpectedCharacters: No terminal matches '$' in the current parser context, at line 21 col 14",
+        "line": 21,
+        "source": "output reg [$clog2(RB_MEMORY_DEPTH)-1:0] out_rb_read_addr, // Reference block read address",
+        "fix": "clog2_constant"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "Datapath.v": [
+      {
+        "stage": "parse",
+        "issue": "M1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'PE_COUNT') at line 5, column 14.",
+        "line": 5,
+        "source": "PE_COUNT = 16,",
+        "fix": "header_param_keyword"
+      },
+      {
+        "stage": "parse",
+        "issue": "M3",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'in_clk') at line 28, column 25.",
+        "line": 28,
+        "source": "ProcessingElements PE0(in_clk, in_rst,  in_sw_mux[0],  in_pe_ena[0],  in_sw_data1, in_sw_data2, in_rb_data,      PE0_out_SDA,  SAD_valid[0],  PE0_out_rb_mem);",
+        "fix": "positional_to_named"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ],
+    "MotionEstimationTop.v": [
+      {
+        "stage": "parse",
+        "issue": "M1",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'SW_MEMORY_DEPTH') at line 3, column 14.",
+        "line": 3,
+        "source": "SW_MEMORY_DEPTH = 961,",
+        "fix": "header_param_keyword"
+      },
+      {
+        "stage": "parse",
+        "issue": "M2",
+        "error": "UnexpectedCharacters: No terminal matches '$' in the current parser context, at line 19 col 9",
+        "line": 19,
+        "source": "input [$clog2(SW_MEMORY_DEPTH)-1:0] in_sw_write_addr,",
+        "fix": "clog2_constant"
+      },
+      {
+        "stage": "parse",
+        "issue": "M3",
+        "error": "UnexpectedToken: Unexpected token Token('NAME', 'in_clk') at line 51, column 40.",
+        "line": 51,
+        "source": "SearchWindowMemory SearchWindowMemory(in_clk, in_sw_write_en, in_sw_write_addr, out_sw_read_addr1, out_sw_read_addr2, in_sw_write_data, out_sw_read_data1, out_sw_read_data2);",
+        "fix": "positional_to_named"
+      },
+      {
+        "stage": "parse",
+        "result": "ok"
+      }
+    ]
+  },
+  "shim_applied": {
+    "SearchWindowMemory.v": {
+      "header_param_keyword": [
+        4
+      ],
+      "clog2_constant": [
+        8
+      ]
+    },
+    "ReferenceBlockMemory.v": {
+      "header_param_keyword": [
+        4
+      ],
+      "clog2_constant": [
+        9
+      ]
+    },
+    "ProcessingElements.v": {
+      "header_param_keyword": [
+        4,
+        5
+      ]
+    },
+    "InstantMinComp.v": {
+      "header_param_keyword": [
+        3
+      ]
+    },
+    "MinTrackerComp.v": {},
+    "ControlUnit.v": {
+      "header_param_keyword": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "clog2_constant": [
+        21,
+        25,
+        26
+      ]
+    },
+    "Datapath.v": {
+      "header_param_keyword": [
+        5,
+        6
+      ],
+      "positional_to_named": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        52
+      ]
+    },
+    "MotionEstimationTop.v": {
+      "header_param_keyword": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "clog2_constant": [
+        19,
+        25,
+        37,
+        42
+      ],
+      "positional_to_named": [
+        51,
+        52,
+        53,
+        54
+      ]
+    }
+  },
+  "elaboration_after_shim": [
+    {
+      "top": "MotionEstimationTop",
+      "result": "ok",
+      "signals": 445,
+      "kinds": {
+        "input": 9,
+        "output": 2,
+        "net": 335,
+        "register": 96,
+        "memory": 3
+      }
+    },
+    {
+      "top": "Datapath",
+      "result": "ok",
+      "signals": 384,
+      "kinds": {
+        "input": 7,
+        "output": 2,
+        "net": 290,
+        "register": 84,
+        "memory": 1
+      }
+    },
+    {
+      "top": "ControlUnit",
+      "result": "ok",
+      "signals": 17,
+      "kinds": {
+        "input": 3,
+        "register": 9,
+        "net": 5
+      }
+    },
+    {
+      "top": "ProcessingElements",
+      "result": "ok",
+      "signals": 19,
+      "kinds": {
+        "input": 7,
+        "register": 5,
+        "net": 7
+      }
+    },
+    {
+      "top": "InstantMinComp",
+      "result": "ok",
+      "signals": 24,
+      "kinds": {
+        "input": 17,
+        "output": 2,
+        "net": 4,
+        "memory": 1
+      }
+    },
+    {
+      "top": "MinTrackerComp",
+      "result": "ok",
+      "signals": 10,
+      "kinds": {
+        "input": 4,
+        "register": 4,
+        "net": 2
+      }
+    },
+    {
+      "top": "SearchWindowMemory",
+      "result": "ok",
+      "signals": 11,
+      "kinds": {
+        "input": 6,
+        "register": 2,
+        "net": 2,
+        "memory": 1
+      }
+    },
+    {
+      "top": "ReferenceBlockMemory",
+      "result": "ok",
+      "signals": 9,
+      "kinds": {
+        "input": 5,
+        "register": 1,
+        "net": 2,
+        "memory": 1
+      }
+    }
+  ],
+  "transforms": {
+    "header_param_keyword": {
+      "issue": "M1",
+      "note": "ヘッダのパラメータ列挙で、2 番目以降の名前に `parameter` を補う（意味は同じ）"
+    },
+    "clog2_constant": {
+      "issue": "M2",
+      "note": "`$clog2(パラメータ)` を既定値から計算した整数にする（パラメータを上書きしない限り意味は同じ）"
+    },
+    "positional_to_named": {
+      "issue": "M3",
+      "note": "位置指定のポート接続を名前付き接続にする。空の接続は `.port()` にする（意味は同じ）"
+    }
+  }
+}

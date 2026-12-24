@@ -1,0 +1,75 @@
+{
+  "label": "r1_wavejson",
+  "src": "external_cases/motion_estimation/trial_20261224/work/wavejson_r1",
+  "wavedrom": "3.8.0 (external_cases/ethernet_udp/trial_20261223/wavedrom_vendor/wavedrom-3.8.0.min.js)",
+  "charts": {
+    "w1_reset_and_load": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 49,
+      "texts_rtlsim": 49,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 9585,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r1_wavejson/w1_reset_and_load.png",
+      "elapsed_s": 8.26
+    },
+    "w2_load_end_to_start": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 46,
+      "texts_rtlsim": 46,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 8997,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r1_wavejson/w2_load_end_to_start.png",
+      "elapsed_s": 4.75
+    },
+    "w3_systolic_start": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 241,
+      "texts_rtlsim": 241,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 46518,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r1_wavejson/w3_systolic_start.png",
+      "elapsed_s": 5.39
+    },
+    "w4_column_boundary": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 135,
+      "texts_rtlsim": 135,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 25994,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r1_wavejson/w4_column_boundary.png",
+      "elapsed_s": 5.27
+    },
+    "w5_block_boundary": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 132,
+      "texts_rtlsim": 132,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 26646,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r1_wavejson/w5_block_boundary.png",
+      "elapsed_s": 5.48
+    },
+    "w6_done": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 39,
+      "texts_rtlsim": 39,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 7950,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r1_wavejson/w6_done.png",
+      "elapsed_s": 5.15
+    }
+  },
+  "all_rendered": true,
+  "all_texts_identical": true
+}

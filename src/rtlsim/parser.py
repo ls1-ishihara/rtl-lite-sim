@@ -36,10 +36,11 @@ from .ast_nodes import (
     SignalRef,
     SignedCast,
     UnsignedCast,
+    Clog2,
     Ternary,
     UnaryOp,
 )
-from .evaluator import collect_signal_refs, expr_width
+from .evaluator import clog2, collect_signal_refs, expr_width
 from .literals import parse_number_literal_masks
 
 _GRAMMAR_PATH = Path(__file__).parent / "grammar.lark"
@@ -238,6 +239,8 @@ def _const_eval(expr, constants: dict[str, int]) -> int:
         return _const_eval(expr.operand, constants)
     if isinstance(expr, UnsignedCast):
         return _const_eval(expr.operand, constants)
+    if isinstance(expr, Clog2):
+        return clog2(_const_eval(expr.operand, constants))
     if isinstance(expr, Ternary):
         return _const_eval(expr.then_expr if _const_eval(expr.cond, constants) != 0 else expr.else_expr, constants)
     if isinstance(expr, Concat):
@@ -398,6 +401,7 @@ def _build_module(
                     param_override_widths={
                         pname: _param_expr_width(expr, param_widths) for pname, expr in child.param_overrides.items()
                     },
+                    positional=None if child.positional is None else list(child.positional),
                 )
             )
 
@@ -521,6 +525,9 @@ class HdlTransformer(Transformer):
 
     def unsigned_cast(self, children):
         return UnsignedCast(operand=children[1])
+
+    def clog2_call(self, children):
+        return Clog2(operand=children[1])
 
     def concat(self, children):
         return Concat(parts=list(children))
@@ -780,8 +787,21 @@ class HdlTransformer(Transformer):
         range_val, is_integer = self._param_type(children[:-2])
         return ParamDecl(name=str(name_tok), value=expr, range_expr=range_val, is_integer=is_integer)
 
+    def bare_header_param(self, children):
+        name_tok, expr = children
+        return ("bare_header_param", str(name_tok), expr)
+
     def header_param_list(self, children):
-        return list(children)
+        params: list[ParamDecl] = []
+        range_val, is_integer = None, False
+        for child in children:
+            if isinstance(child, ParamDecl):
+                range_val, is_integer = child.range_expr, child.is_integer
+                params.append(child)
+            else:
+                _, name, expr = child
+                params.append(ParamDecl(name=name, value=expr, range_expr=range_val, is_integer=is_integer))
+        return params
 
     def parameter_header(self, children):
         return list(children[0]) if children else []
@@ -798,16 +818,29 @@ class HdlTransformer(Transformer):
         ]
         return decls[0] if len(decls) == 1 else ("param_decls", decls)
 
+    @staticmethod
+    def _conn_value(value):
+        if isinstance(value, SignalRef):
+            return value.name
+        if isinstance(value, Number) and value.width is None:
+            return value.value
+        return value
+
     def conn(self, children):
         name_tok, value = children
-        if isinstance(value, SignalRef):
-            value = value.name
-        elif isinstance(value, Number) and value.width is None:
-            value = value.value
-        return (str(name_tok), value)
+        return (str(name_tok), self._conn_value(value))
+
+    def positional_conn(self, children):
+        return (None, self._conn_value(children[0]))  # 名前の代わりに None（位置指定の目印）
 
     def conn_list(self, children):
-        return {name: value for name, value in children if value is not None}
+        positional = [child for child in children if child[0] is None]
+        if not positional:
+            return {name: value for name, value in children if value is not None}
+        if len(positional) != len(children):
+            raise ValueError("インスタンスの名前付き接続 .port(式) と位置指定接続は混在できません")
+        values = [value for _, value in positional]
+        return {} if values == [None] else values  # `m u();` は接続なし
 
     def param_override(self, children):
         name_tok, expr = children
@@ -822,7 +855,8 @@ class HdlTransformer(Transformer):
             module_name=str(module_name_tok),
             instance_name=str(instance_name_tok),
             param_overrides=param_overrides or {},
-            connections=connections or {},
+            connections=connections if isinstance(connections, dict) else {},
+            positional=connections if isinstance(connections, list) else None,
         )
 
     def module(self, children):

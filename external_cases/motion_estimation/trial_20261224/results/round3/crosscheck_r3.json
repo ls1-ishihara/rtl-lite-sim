@@ -1,0 +1,108 @@
+{
+  "label": "r3",
+  "src": "external_cases/motion_estimation/trial_20261224/wavejson",
+  "wavedrom": "3.8.0 (external_cases/ethernet_udp/trial_20261223/wavedrom_vendor/wavedrom-3.8.0.min.js)",
+  "charts": {
+    "cli_top_ports_done": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 30,
+      "texts_rtlsim": 30,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 5791,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/cli_top_ports_done.png",
+      "elapsed_s": 6.09
+    },
+    "w1_reset_and_load": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 49,
+      "texts_rtlsim": 49,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 9585,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w1_reset_and_load.png",
+      "elapsed_s": 5.95
+    },
+    "w2_load_end_to_start": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 46,
+      "texts_rtlsim": 46,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 8997,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w2_load_end_to_start.png",
+      "elapsed_s": 6.01
+    },
+    "w3_systolic_start": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 241,
+      "texts_rtlsim": 241,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 46536,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w3_systolic_start.png",
+      "elapsed_s": 6.05
+    },
+    "w4_column_boundary": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 135,
+      "texts_rtlsim": 135,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 26012,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w4_column_boundary.png",
+      "elapsed_s": 6.64
+    },
+    "w5_block_boundary": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 132,
+      "texts_rtlsim": 132,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 26664,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w5_block_boundary.png",
+      "elapsed_s": 6.05
+    },
+    "w6_done": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 39,
+      "texts_rtlsim": 39,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 7974,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w6_done.png",
+      "elapsed_s": 7.55
+    },
+    "w7_after_done": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 43,
+      "texts_rtlsim": 43,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 8259,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w7_after_done.png",
+      "elapsed_s": 6.08
+    },
+    "w8_pause": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 122,
+      "texts_rtlsim": 122,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 22347,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/r3/w8_pause.png",
+      "elapsed_s": 5.78
+    }
+  },
+  "all_rendered": true,
+  "all_texts_identical": true
+}

@@ -90,6 +90,47 @@ def test_export_wavejson_rejects_bad_requests():
             raise AssertionError(f"{error.__name__} が送出されなかった")
 
 
+def test_wavejson_to_svg_draws_supported_subset():
+    import xml.etree.ElementTree as ET
+
+    from rtlsim import wavejson_to_svg
+
+    spec = {
+        "signal": [
+            {"name": "clk", "wave": "p..."},
+            {},
+            {"name": "bus", "wave": "x=.=", "data": "A B"},
+            {"name": "en", "wave": "01|0"},
+        ],
+        "head": {"text": "t <&>", "tick": 9, "every": 2},
+        "foot": {"text": "注記"},
+        "config": {"hscale": 2},
+    }
+    svg = wavejson_to_svg(spec)
+    root = ET.fromstring(svg)
+    ns = "{http://www.w3.org/2000/svg}"
+    # 見出し → 周期番号（every=2 のため偶数だけ）→ 信号名とデータ値 → 脚注 の順に描く。空のレーンは名前なし
+    assert [t.text for t in root.iter(ns + "text")] == ["t <&>", "10", "12", "clk", "bus", "A", "B", "en", "注記"]
+    assert "url(#wavejson-x)" in svg
+    assert len([line for line in root.iter(ns + "line") if line.get("stroke-dasharray")]) == 5
+    assert float(root.get("width")) > 4 * 80
+
+    for bad, message in (
+        ({"signal": [{"name": "a", "wave": "0u"}]}, "'u'"),
+        ({"signal": [["group", {"name": "a", "wave": "0"}]]}, "グループ"),
+        ({"signal": [{"name": "a", "wave": ".1"}]}, "始まって"),
+        ({"signal": [{"name": "a", "wave": "0", "node": ".a"}]}, "node"),
+        ({"signal": [], "head": {"text": ["tspan", "x"]}}, "head.text"),
+        ({"signal": [], "config": {"skin": "narrow"}}, "skin"),
+    ):
+        try:
+            wavejson_to_svg(bad)
+        except ValueError as exc:
+            assert message in str(exc), str(exc)
+        else:
+            raise AssertionError(f"{bad} を受理してしまった")
+
+
 if __name__ == "__main__":
     test_export_vcd_contains_header_and_changes()
     test_export_vcd_multibit_value_format()
@@ -97,4 +138,5 @@ if __name__ == "__main__":
     test_ascii_waveform_shows_signal_rows()
     test_export_wavejson_uses_pre_edge_periods()
     test_export_wavejson_rejects_bad_requests()
+    test_wavejson_to_svg_draws_supported_subset()
     print("All phase8 tests passed.")

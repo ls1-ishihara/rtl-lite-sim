@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="549.1" height="344" viewBox="0 0 549.1 344" font-family="Helvetica, Arial, 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif">
+<defs><pattern id="wavejson-x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#999999" stroke-width="2"/></pattern></defs>
+<rect width="549.1" height="344" fill="#ffffff"/>
+<line x1="137.2" y1="46" x2="137.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="177.2" y1="46" x2="177.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="217.2" y1="46" x2="217.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="257.2" y1="46" x2="257.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="297.2" y1="46" x2="297.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="337.2" y1="46" x2="337.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="377.2" y1="46" x2="377.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="417.2" y1="46" x2="417.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="457.2" y1="46" x2="457.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="497.2" y1="46" x2="497.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="537.2" y1="46" x2="537.2" y2="316" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<text x="337.2" y="21" text-anchor="middle" font-size="13" font-weight="bold">書き込み終了から me_enable 開始まで</text>
+<text x="137.2" y="41" text-anchor="middle" font-size="11" fill="#808080">959</text>
+<text x="177.2" y="41" text-anchor="middle" font-size="11" fill="#808080">960</text>
+<text x="217.2" y="41" text-anchor="middle" font-size="11" fill="#808080">961</text>
+<text x="257.2" y="41" text-anchor="middle" font-size="11" fill="#808080">962</text>
+<text x="297.2" y="41" text-anchor="middle" font-size="11" fill="#808080">963</text>
+<text x="337.2" y="41" text-anchor="middle" font-size="11" fill="#808080">964</text>
+<text x="377.2" y="41" text-anchor="middle" font-size="11" fill="#808080">965</text>
+<text x="417.2" y="41" text-anchor="middle" font-size="11" fill="#808080">966</text>
+<text x="457.2" y="41" text-anchor="middle" font-size="11" fill="#808080">967</text>
+<text x="497.2" y="41" text-anchor="middle" font-size="11" fill="#808080">968</text>
+<text x="537.2" y="41" text-anchor="middle" font-size="11" fill="#808080">969</text>
+<text x="129.2" y="65" text-anchor="end" font-size="12">clk</text>
+<polyline points="137.2,71 137.2,51 157.2,51 157.2,71 177.2,71 177.2,51 197.2,51 197.2,71 217.2,71 217.2,51 237.2,51 237.2,71 257.2,71 257.2,51 277.2,51 277.2,71 297.2,71 297.2,51 317.2,51 317.2,71 337.2,71 337.2,51 357.2,51 357.2,71 377.2,71 377.2,51 397.2,51 397.2,71 417.2,71 417.2,51 437.2,51 437.2,71 457.2,71 457.2,51 477.2,51 477.2,71 497.2,71 497.2,51 517.2,51 517.2,71 537.2,71" fill="none" stroke="#000" stroke-width="1"/>
+<text x="129.2" y="95" text-anchor="end" font-size="12">in_sw_write_en</text>
+<polyline points="137.2,81 257.2,81" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="257.2,81 260.2,101 537.2,101" fill="none" stroke="#000" stroke-width="1"/>
+<text x="129.2" y="125" text-anchor="end" font-size="12">in_sw_write_addr</text>
+<polygon points="137.2,111 174.2,111 177.2,121 174.2,131 137.2,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="157.2" y="125" text-anchor="middle" font-size="11">3be</text>
+<polygon points="177.2,121 180.2,111 214.2,111 217.2,121 214.2,131 180.2,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="197.2" y="125" text-anchor="middle" font-size="11">3bf</text>
+<polygon points="217.2,121 220.2,111 254.2,111 257.2,121 254.2,131 220.2,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="237.2" y="125" text-anchor="middle" font-size="11">3c0</text>
+<polygon points="257.2,121 260.2,111 537.2,111 537.2,131 260.2,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="397.2" y="125" text-anchor="middle" font-size="11">3c1</text>
+<text x="129.2" y="155" text-anchor="end" font-size="12">in_rb_write_en</text>
+<polyline points="137.2,161 537.2,161" fill="none" stroke="#000" stroke-width="1"/>
+<text x="129.2" y="185" text-anchor="end" font-size="12">me_enable</text>
+<polyline points="137.2,191 337.2,191" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="337.2,191 340.2,171 537.2,171" fill="none" stroke="#000" stroke-width="1"/>
+<text x="129.2" y="215" text-anchor="end" font-size="12">cu_counter</text>
+<polygon points="137.2,201 374.2,201 377.2,211 374.2,221 137.2,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="257.2" y="215" text-anchor="middle" font-size="11">0</text>
+<polygon points="377.2,211 380.2,201 414.2,201 417.2,211 414.2,221 380.2,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="397.2" y="215" text-anchor="middle" font-size="11">1</text>
+<polygon points="417.2,211 420.2,201 454.2,201 457.2,211 454.2,221 420.2,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="437.2" y="215" text-anchor="middle" font-size="11">2</text>
+<polygon points="457.2,211 460.2,201 494.2,201 497.2,211 494.2,221 460.2,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="477.2" y="215" text-anchor="middle" font-size="11">3</text>
+<polygon points="497.2,211 500.2,201 537.2,201 537.2,221 500.2,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="517.2" y="215" text-anchor="middle" font-size="11">4</text>
+<text x="129.2" y="245" text-anchor="end" font-size="12">pe_ena</text>
+<polygon points="137.2,231 374.2,231 377.2,241 374.2,251 137.2,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="257.2" y="245" text-anchor="middle" font-size="11">0</text>
+<polygon points="377.2,241 380.2,231 414.2,231 417.2,241 414.2,251 380.2,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="397.2" y="245" text-anchor="middle" font-size="11">1</text>
+<polygon points="417.2,241 420.2,231 454.2,231 457.2,241 454.2,251 420.2,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="437.2" y="245" text-anchor="middle" font-size="11">3</text>
+<polygon points="457.2,241 460.2,231 494.2,231 497.2,241 494.2,251 460.2,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="477.2" y="245" text-anchor="middle" font-size="11">7</text>
+<polygon points="497.2,241 500.2,231 537.2,231 537.2,251 500.2,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="517.2" y="245" text-anchor="middle" font-size="11">f</text>
+<text x="129.2" y="275" text-anchor="end" font-size="12">rb_read_addr</text>
+<polygon points="137.2,261 374.2,261 377.2,271 374.2,281 137.2,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="257.2" y="275" text-anchor="middle" font-size="11">0</text>
+<polygon points="377.2,271 380.2,261 414.2,261 417.2,271 414.2,281 380.2,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="397.2" y="275" text-anchor="middle" font-size="11">10</text>
+<polygon points="417.2,271 420.2,261 454.2,261 457.2,271 454.2,281 420.2,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="437.2" y="275" text-anchor="middle" font-size="11">20</text>
+<polygon points="457.2,271 460.2,261 494.2,261 497.2,271 494.2,281 460.2,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="477.2" y="275" text-anchor="middle" font-size="11">30</text>
+<polygon points="497.2,271 500.2,261 537.2,261 537.2,281 500.2,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="517.2" y="275" text-anchor="middle" font-size="11">40</text>
+<text x="129.2" y="305" text-anchor="end" font-size="12">sw_read_addr1</text>
+<polygon points="137.2,291 374.2,291 377.2,301 374.2,311 137.2,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="257.2" y="305" text-anchor="middle" font-size="11">0</text>
+<polygon points="377.2,301 380.2,291 414.2,291 417.2,301 414.2,311 380.2,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="397.2" y="305" text-anchor="middle" font-size="11">1f</text>
+<polygon points="417.2,301 420.2,291 454.2,291 457.2,301 454.2,311 420.2,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="437.2" y="305" text-anchor="middle" font-size="11">3e</text>
+<polygon points="457.2,301 460.2,291 494.2,291 497.2,301 494.2,311 460.2,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="477.2" y="305" text-anchor="middle" font-size="11">5d</text>
+<polygon points="497.2,301 500.2,291 537.2,291 537.2,311 500.2,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="517.2" y="305" text-anchor="middle" font-size="11">7c</text>
+<text x="337.2" y="329" text-anchor="middle" font-size="12">列 n = エッジ n の後の 1 周期（tick 番号）。バスは 16 進</text>
+</svg>

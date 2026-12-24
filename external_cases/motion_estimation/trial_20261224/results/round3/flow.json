@@ -1,0 +1,298 @@
+{
+  "classify": [
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.8,
+      "summary": {
+        "status": "ok",
+        "top": "SearchWindowMemory",
+        "primary_type": "memory",
+        "mixed": true,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.35,
+          "timing": 0.55,
+          "bus": 0.25,
+          "memory": 0.75,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: in_read_addr1, in_read_addr2, in_write_addr",
+          "wide data ports detected",
+          "datapath-like names: data_width, in_write_data, out_read_data1, out_read_data2",
+          "procedural control statements: 1"
+        ]
+      }
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.7,
+      "summary": {
+        "status": "ok",
+        "top": "ReferenceBlockMemory",
+        "primary_type": "memory",
+        "mixed": true,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.35,
+          "timing": 0.55,
+          "bus": 0.25,
+          "memory": 0.75,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: in_read_addr, in_write_addr",
+          "wide data ports detected",
+          "datapath-like names: data_width, in_write_data, out_read_data",
+          "procedural control statements: 1"
+        ]
+      }
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.7,
+      "summary": {
+        "status": "ok",
+        "top": "ProcessingElements",
+        "primary_type": "control",
+        "mixed": true,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.73,
+          "control": 0.8,
+          "timing": 0.0,
+          "bus": 0.25,
+          "memory": 0.2,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: out_sad_valid",
+          "arithmetic/shift operators: 6",
+          "wide data ports detected",
+          "datapath-like names: data_width, in_rb_data, in_sw_data1, in_sw_data2, max_data_width, registered_rb_data"
+        ]
+      }
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.7,
+      "summary": {
+        "status": "ok",
+        "top": "InstantMinComp",
+        "primary_type": "memory",
+        "mixed": false,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.22,
+          "timing": 0.0,
+          "bus": 0.25,
+          "memory": 0.55,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: out_sad_valid_masked, sad_valid, sad_valid_masking",
+          "wide data ports detected",
+          "datapath-like names: max_data_width",
+          "procedural control statements: 3"
+        ]
+      }
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.7,
+      "summary": {
+        "status": "ok",
+        "top": "MinTrackerComp",
+        "primary_type": "control",
+        "mixed": false,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.74,
+          "timing": 0.0,
+          "bus": 0.25,
+          "memory": 0.0,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: in_sad_valid_masked, mintrackercomp, sad_valid_counter",
+          "wide data ports detected",
+          "datapath-like names: max_data_width",
+          "procedural control statements: 6"
+        ]
+      }
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.7,
+      "summary": {
+        "status": "ok",
+        "top": "ControlUnit",
+        "primary_type": "datapath",
+        "mixed": true,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.85,
+          "control": 0.8,
+          "timing": 0.55,
+          "bus": 0.25,
+          "memory": 0.2,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: out_rb_read_addr, out_sw_read_addr1, out_sw_read_addr2",
+          "arithmetic/shift operators: 133",
+          "wide data ports detected",
+          "datapath-like names: data_width"
+        ]
+      }
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.7,
+      "summary": {
+        "status": "ok",
+        "top": "Datapath",
+        "primary_type": "datapath",
+        "mixed": false,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.4,
+          "timing": 0.0,
+          "bus": 0.25,
+          "memory": 0.2,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: mintrackercomp, out_sad_valid_masked, sad_valid",
+          "wide data ports detected",
+          "datapath-like names: data_width, datapath, in_rb_data, in_sw_data1, in_sw_data2, max_data_width",
+          "control-like names: out_done"
+        ]
+      }
+    },
+    {
+      "command": "python -m rtlsim classify ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v --json",
+      "exit": 0,
+      "tail": [],
+      "seconds": 0.7,
+      "summary": {
+        "status": "ok",
+        "top": "MotionEstimationTop",
+        "primary_type": "timing",
+        "mixed": false,
+        "scores": {
+          "cpu": 0.0,
+          "datapath": 0.4,
+          "control": 0.4,
+          "timing": 0.55,
+          "bus": 0.25,
+          "memory": 0.2,
+          "peripheral": 0.0
+        },
+        "evidence": [
+          "protocol-like names: in_rb_read_addr, in_rb_write_addr, in_sw_write_addr, out_sw_read_addr1, out_sw_read_addr2",
+          "wide data ports detected",
+          "datapath-like names: data_width, datapath, in_rb_write_data, in_sw_write_data, max_data_width, out_rb_read_data",
+          "control-like names: me_enable, out_done"
+        ]
+      }
+    }
+  ],
+  "diagram": [
+    {
+      "command": "python -m rtlsim diagram ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v --top MotionEstimationTop --out external_cases/motion_estimation/trial_20261224/figures/MotionEstimationTop.svg --graph-json external_cases/motion_estimation/trial_20261224/work/graph/MotionEstimationTop.json",
+      "exit": 0,
+      "tail": [
+        "blocks: 6  edges: 10  size: 1615x626",
+        "bends: total=2 max=2  straight_edges=9  crossings=1  overlaps=0  through_blocks=0",
+        "diagram written to external_cases/motion_estimation/trial_20261224/figures/MotionEstimationTop.svg",
+        "graph written to external_cases/motion_estimation/trial_20261224/work/graph/MotionEstimationTop.json"
+      ],
+      "seconds": 1.1,
+      "graph": {
+        "blocks": 6,
+        "edges": 10
+      },
+      "svg_bytes": 11799
+    },
+    {
+      "command": "python -m rtlsim diagram ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v --top Datapath --out external_cases/motion_estimation/trial_20261224/figures/Datapath.svg --graph-json external_cases/motion_estimation/trial_20261224/work/graph/Datapath.json",
+      "exit": 0,
+      "tail": [
+        "blocks: 20  edges: 50  size: 6373x2000",
+        "bends: total=34 max=2  straight_edges=33  crossings=21  overlaps=0  through_blocks=0",
+        "diagram written to external_cases/motion_estimation/trial_20261224/figures/Datapath.svg",
+        "graph written to external_cases/motion_estimation/trial_20261224/work/graph/Datapath.json"
+      ],
+      "seconds": 98.5,
+      "graph": {
+        "blocks": 20,
+        "edges": 50
+      },
+      "svg_bytes": 47810
+    },
+    {
+      "command": "python -m rtlsim diagram ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v --top ControlUnit --out external_cases/motion_estimation/trial_20261224/figures/ControlUnit.svg --graph-json external_cases/motion_estimation/trial_20261224/work/graph/ControlUnit.json",
+      "exit": 0,
+      "tail": [
+        "blocks: 3  edges: 2  size: 1145x317",
+        "bends: total=0 max=0  straight_edges=2  crossings=0  overlaps=0  through_blocks=0",
+        "diagram written to external_cases/motion_estimation/trial_20261224/figures/ControlUnit.svg",
+        "graph written to external_cases/motion_estimation/trial_20261224/work/graph/ControlUnit.json"
+      ],
+      "seconds": 1.1,
+      "graph": {
+        "blocks": 3,
+        "edges": 2
+      },
+      "svg_bytes": 4795
+    }
+  ],
+  "run": {
+    "command": "python -m rtlsim run ../third_party/Motion_Estimation_Hardware_Verilog/rtl/SearchWindowMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ReferenceBlockMemory.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ProcessingElements.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/InstantMinComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MinTrackerComp.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/ControlUnit.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/Datapath.v ../third_party/Motion_Estimation_Hardware_Verilog/rtl/MotionEstimationTop.v external_cases/motion_estimation/trial_20261224/scenarios/me_repo_testcase.json --top MotionEstimationTop --wavejson external_cases/motion_estimation/trial_20261224/wavejson/cli_top_ports_done.json --wavejson-start 5072 --wavejson-end 5081 --wavesvg external_cases/motion_estimation/trial_20261224/timing/cli_top_ports_done.svg --vcd external_cases/motion_estimation/trial_20261224/work/me_repo_testcase.vcd",
+    "exit": 0,
+    "tail": [
+      "PASSED",
+      "VCD written to external_cases/motion_estimation/trial_20261224/work/me_repo_testcase.vcd",
+      "WaveJSON written to external_cases/motion_estimation/trial_20261224/wavejson/cli_top_ports_done.json",
+      "timing chart SVG written to external_cases/motion_estimation/trial_20261224/timing/cli_top_ports_done.svg"
+    ],
+    "seconds": 15.1,
+    "window": [
+      5072,
+      5081
+    ],
+    "wavejson_lanes": [
+      "clk",
+      "in_rst",
+      "me_enable",
+      "in_sw_write_en",
+      "in_sw_write_addr",
+      "in_sw_write_data",
+      "in_rb_write_en",
+      "in_rb_write_addr",
+      "in_rb_write_data",
+      "out_min_SAD",
+      "out_DONE"
+    ]
+  }
+}

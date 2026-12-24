@@ -1,0 +1,74 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "p........."
+    },
+    {
+      "name": "in_rst",
+      "wave": "0........."
+    },
+    {
+      "name": "me_enable",
+      "wave": "1.....0..."
+    },
+    {
+      "name": "in_sw_write_en",
+      "wave": "0........."
+    },
+    {
+      "name": "in_sw_write_addr",
+      "wave": "=.........",
+      "data": [
+        "3c1"
+      ]
+    },
+    {
+      "name": "in_sw_write_data",
+      "wave": "=.........",
+      "data": [
+        "74"
+      ]
+    },
+    {
+      "name": "in_rb_write_en",
+      "wave": "0........."
+    },
+    {
+      "name": "in_rb_write_addr",
+      "wave": "=.........",
+      "data": [
+        "0"
+      ]
+    },
+    {
+      "name": "in_rb_write_data",
+      "wave": "=.........",
+      "data": [
+        "a4"
+      ]
+    },
+    {
+      "name": "out_min_SAD",
+      "wave": "=.....=...",
+      "data": [
+        "0",
+        "4d38"
+      ]
+    },
+    {
+      "name": "out_DONE",
+      "wave": "0.....1..."
+    }
+  ],
+  "head": {
+    "text": "me_repo_testcase",
+    "tick": 5072
+  },
+  "foot": {
+    "text": "列 n = エッジ n の後の 1 周期（tick 番号）。バスは 16 進"
+  },
+  "config": {
+    "hscale": 1
+  }
+}

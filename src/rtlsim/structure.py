@@ -37,6 +37,7 @@ from .ast_nodes import (
     Ternary,
     UnaryOp,
     UnsignedCast,
+    Clog2,
 )
 
 @lru_cache(maxsize=1)
@@ -97,7 +98,7 @@ def expr_refs(expr, out: set[str]) -> set[str]:
     elif isinstance(expr, BinOp):
         expr_refs(expr.left, out)
         expr_refs(expr.right, out)
-    elif isinstance(expr, (UnaryOp, ReductionOp, SignedCast, UnsignedCast)):
+    elif isinstance(expr, (UnaryOp, ReductionOp, SignedCast, UnsignedCast, Clog2)):
         expr_refs(expr.operand, out)
     elif isinstance(expr, Ternary):
         expr_refs(expr.cond, out)
@@ -203,19 +204,25 @@ def _active_items(items, parameters: dict[str, int]):
                 break
 
 
-def _conn_sites(item: Tree, text: str) -> dict[str, dict]:
-    """instance_stmt の各 .port(式) について、式の開始行と式のソース文字列を返す。"""
+def _conn_sites(item: Tree, text: str, port_names: list[str]) -> dict[str, dict]:
+    """instance_stmt の各接続について、式の開始行と式のソース文字列を返す。
+
+    位置指定接続は子モジュールのポート順 port_names に対応付ける（空の接続も site として返す）。
+    """
     sites: dict[str, dict] = {}
-    for sub in item.iter_subtrees():
-        if sub.data != "conn":
+    conn_list = next(c for c in item.children if isinstance(c, Tree) and c.data == "conn_list")
+    for index, sub in enumerate(c for c in conn_list.children if isinstance(c, Tree)):
+        if sub.data == "conn":
+            port, expr = str(sub.children[0]), sub.children[1]
+        elif index < len(port_names):
+            port, expr = port_names[index], sub.children[0]
+        else:
             continue
-        port = str(sub.children[0])
-        expr = sub.children[1] if len(sub.children) > 1 else None
         if isinstance(expr, Tree) and not expr.meta.empty:
             source = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text[expr.meta.start_pos:expr.meta.end_pos], flags=re.S)
             sites[port] = {"line": expr.meta.line, "expr": " ".join(source.split())}
         else:
-            sites[port] = {"line": sub.meta.line, "expr": None}
+            sites[port] = {"line": sub.meta.line if not sub.meta.empty else item.meta.line, "expr": None}
     return sites
 
 
@@ -273,7 +280,7 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
             stmts_rw(node.body, reads, writes)
         elif item.data == "instance_stmt":
             name = next(str(c) for c in item.children[1:] if not isinstance(c, Tree) and c is not None)
-            instances.append({"name": name, "file": rel, "line": line, "sites": _conn_sites(item, result["text"])})
+            instances.append({"name": name, "file": rel, "line": line, "tree": item})
             continue
         else:
             continue
@@ -285,9 +292,11 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
     for entry in instances:
         inst: Instance = evaluated[entry["name"]]
         child = modules[inst.module_name].specialize(inst.param_overrides, inst.param_override_widths)
+        connections = inst.resolve_connections(child)
+        sites = _conn_sites(entry["tree"], result["text"], [port.name for port in child.ports])
         ports = []
         for port in child.ports:
-            conn = inst.connections.get(port.name)
+            conn = connections.get(port.name)
             record = {"port": port.name, "dir": port.direction, "width": port.width, "reads": [], "writes": [],
                       "expr": None, "class": "unconnected"}
             if conn is None:
@@ -302,7 +311,7 @@ def extract_scope(result: dict, sources: SourceSet, module_name: str, scope_name
                 if port.direction in ("input", "inout"):
                     record["reads"].append(conn)
             else:
-                site = entry["sites"][port.name]
+                site = sites[port.name]
                 refs = clean(expr_refs(conn, set()))
                 record["expr"] = site["expr"]
                 if is_wiring(conn):

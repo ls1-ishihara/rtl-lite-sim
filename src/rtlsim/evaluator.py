@@ -22,6 +22,7 @@ from .ast_nodes import (
     SignalRef,
     SignedCast,
     UnsignedCast,
+    Clog2,
     Stmt,
     Ternary,
     UnaryOp,
@@ -40,6 +41,11 @@ def _mask(value: int, width: int) -> int:
     return value & ((1 << width) - 1)
 
 
+def clog2(value: int) -> int:
+    """$clog2: value を表すのに必要なアドレスビット数（ceil(log2(value))。0 と 1 は 0）。"""
+    return (value - 1).bit_length() if value > 1 else 0
+
+
 def collect_signal_refs(expr: Expr) -> set[str]:
     """式が参照する信号名を再帰的に収集する。"""
     if isinstance(expr, SignalRef):
@@ -55,6 +61,8 @@ def collect_signal_refs(expr: Expr) -> set[str]:
     if isinstance(expr, SignedCast):
         return collect_signal_refs(expr.operand)
     if isinstance(expr, UnsignedCast):
+        return collect_signal_refs(expr.operand)
+    if isinstance(expr, Clog2):
         return collect_signal_refs(expr.operand)
     if isinstance(expr, Ternary):
         return (
@@ -99,6 +107,8 @@ def expr_width(expr: Expr, widths: dict[str, int]) -> int:
         return expr_width(expr.operand, widths)
     if isinstance(expr, UnsignedCast):
         return expr_width(expr.operand, widths)
+    if isinstance(expr, Clog2):
+        return 32
     if isinstance(expr, UnaryOp):
         return 1 if expr.op == "!" else expr_width(expr.operand, widths)
     if isinstance(expr, BinOp):
@@ -153,6 +163,9 @@ def eval_expr(expr: Expr, env: dict, widths: dict[str, int]) -> int:
     if isinstance(expr, UnsignedCast):
         width = expr_width(expr.operand, widths)
         return _mask(eval_expr(expr.operand, env, widths), width)
+    if isinstance(expr, Clog2):
+        width = expr_width(expr.operand, widths)
+        return clog2(_mask(eval_expr(expr.operand, env, widths), width))
     if isinstance(expr, Ternary):
         cond = eval_expr(expr.cond, env, widths)
         branch = expr.then_expr if cond != 0 else expr.else_expr

@@ -1,0 +1,91 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p........."
+  },
+  {
+   "name": "me_enable",
+   "wave": "0........."
+  },
+  {
+   "name": "cu_counter",
+   "wave": "=.........",
+   "data": [
+    "1012"
+   ]
+  },
+  {
+   "name": "pe_ena",
+   "wave": "=.........",
+   "data": [
+    "ffff"
+   ]
+  },
+  {
+   "name": "PE0.pe_counter",
+   "wave": "==========",
+   "data": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "name": "PE15.SAD_valid",
+   "wave": "0....10..."
+  },
+  {
+   "name": "inst_min_SAD",
+   "wave": "=....==...",
+   "data": [
+    "6d8c",
+    "5db2",
+    "6d8c"
+   ]
+  },
+  {
+   "name": "reg_min_SAD",
+   "wave": "=.........",
+   "data": [
+    "4d38"
+   ]
+  },
+  {
+   "name": "SAD_valid_counter",
+   "wave": "=.....=...",
+   "data": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "name": "out_DONE",
+   "wave": "1........."
+  },
+  {
+   "name": "out_min_SAD",
+   "wave": "=.........",
+   "data": [
+    "4d38"
+   ]
+  }
+ ],
+ "head": {
+  "text": "out_DONE の後も PE は止まらない（me_enable=0 のまま 17 回目の SAD 確定）",
+  "tick": 4363
+ },
+ "foot": {
+  "text": "列の番号 = me_enable を上げてからのエッジ数（me_enable=1 が続く間は cu_counter と同じ値）。バスは 16 進"
+ },
+ "config": {
+  "hscale": 1
+ }
+}

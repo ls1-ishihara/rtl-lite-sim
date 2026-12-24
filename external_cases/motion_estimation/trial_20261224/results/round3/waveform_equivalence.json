@@ -1,0 +1,65 @@
+{
+  "ticks": [
+    5678,
+    5678
+  ],
+  "waveform_equal": true,
+  "pre_edge_waveform_equal": true,
+  "signal_info_equal": true,
+  "signal_count": 445,
+  "canonical_sha256": {
+    "round1_shim": "a831fb8774e47636fa1dcd7e7ea50b0d541e80c58828e044d99830c76cd585e5",
+    "round3_original": "a831fb8774e47636fa1dcd7e7ea50b0d541e80c58828e044d99830c76cd585e5"
+  },
+  "raw_sha256_same_process": {
+    "round1_shim": "80a26b60283b45c0bd3f976e89dd29c30d43b99b8ea0c06919236b9f7ab6ee1f",
+    "round3_original": "80a26b60283b45c0bd3f976e89dd29c30d43b99b8ea0c06919236b9f7ab6ee1f"
+  },
+  "seed_demo": {
+    "ticks_after_reset": 20,
+    "runs": [
+      {
+        "PYTHONHASHSEED": 0,
+        "raw": "e964a0197302cff10149b816277208253c5c3212985c0be6922ede29ac148d3f",
+        "canonical": "476b7be3becd94e6a1d824c546d866edea2ab2b87243043075a3cacb44967ec8",
+        "first_register_keys": [
+          "Datapath.PE0.out_SAD",
+          "Datapath.PE11.pe_counter",
+          "Datapath.PE5.out_SAD_valid"
+        ]
+      },
+      {
+        "PYTHONHASHSEED": 0,
+        "raw": "e964a0197302cff10149b816277208253c5c3212985c0be6922ede29ac148d3f",
+        "canonical": "476b7be3becd94e6a1d824c546d866edea2ab2b87243043075a3cacb44967ec8",
+        "first_register_keys": [
+          "Datapath.PE0.out_SAD",
+          "Datapath.PE11.pe_counter",
+          "Datapath.PE5.out_SAD_valid"
+        ]
+      },
+      {
+        "PYTHONHASHSEED": 1,
+        "raw": "989d8cc9cae58b956d2f19dd13cfd8ee1bafef7329e50d248bdba1c128088997",
+        "canonical": "476b7be3becd94e6a1d824c546d866edea2ab2b87243043075a3cacb44967ec8",
+        "first_register_keys": [
+          "Datapath.PE1.out_rb_mem",
+          "Datapath.PE11.out_rb_mem",
+          "Datapath.PE10.out_SAD_valid"
+        ]
+      },
+      {
+        "PYTHONHASHSEED": 2,
+        "raw": "2f581dbe4cfbc4c79a7c8e2140267720524f82bbba4667b115d7d0e178bcb8fb",
+        "canonical": "476b7be3becd94e6a1d824c546d866edea2ab2b87243043075a3cacb44967ec8",
+        "first_register_keys": [
+          "Datapath.PE0.registered_accumulate_in",
+          "Datapath.PE3.out_SAD",
+          "Datapath.PE8.pe_counter"
+        ]
+      }
+    ],
+    "raw_values": 3,
+    "canonical_values": 1
+  }
+}

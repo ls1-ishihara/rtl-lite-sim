@@ -1,0 +1,62 @@
+{
+  "identical": 8,
+  "total": 8,
+  "diagrams": {
+    "picosoc_level1": {
+      "expected": "external_cases/picorv32/block_diagram_trial_20261209/figures/picosoc_level1.svg",
+      "returncode": 0,
+      "seconds": 1.46,
+      "identical": true,
+      "stderr": ""
+    },
+    "picorv32_core_picosoc_cfg": {
+      "expected": "external_cases/picorv32/block_diagram_trial_20261209/figures/picorv32_core_picosoc_cfg.svg",
+      "returncode": 0,
+      "seconds": 4.09,
+      "identical": true,
+      "stderr": ""
+    },
+    "picorv32_core_default": {
+      "expected": "external_cases/picorv32/block_diagram_trial_20261209/figures/picorv32_core_default.svg",
+      "returncode": 0,
+      "seconds": 1.85,
+      "identical": true,
+      "stderr": ""
+    },
+    "ethernet_top": {
+      "expected": "external_cases/ethernet_udp/trial_20261223/figures/ethernet_top.svg",
+      "returncode": 0,
+      "seconds": 1.05,
+      "identical": true,
+      "stderr": ""
+    },
+    "ethernet": {
+      "expected": "external_cases/ethernet_udp/trial_20261223/figures/ethernet.svg",
+      "returncode": 0,
+      "seconds": 1.09,
+      "identical": true,
+      "stderr": ""
+    },
+    "udp_send": {
+      "expected": "external_cases/ethernet_udp/trial_20261223/figures/udp_send.svg",
+      "returncode": 0,
+      "seconds": 1.04,
+      "identical": true,
+      "stderr": ""
+    },
+    "udp_receive": {
+      "expected": "external_cases/ethernet_udp/trial_20261223/figures/udp_receive.svg",
+      "returncode": 0,
+      "seconds": 0.92,
+      "identical": true,
+      "stderr": ""
+    },
+    "crc": {
+      "expected": "external_cases/ethernet_udp/trial_20261223/figures/crc.svg",
+      "returncode": 0,
+      "seconds": 0.92,
+      "identical": true,
+      "stderr": ""
+    }
+  }
+}

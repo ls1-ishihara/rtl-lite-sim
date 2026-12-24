@@ -1,0 +1,75 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p..........."
+  },
+  {
+   "name": "me_enable",
+   "wave": "1.......0..."
+  },
+  {
+   "name": "cu_counter",
+   "wave": "=========...",
+   "data": [
+    "100a",
+    "100b",
+    "100c",
+    "100d",
+    "100e",
+    "100f",
+    "1010",
+    "1011",
+    "1012"
+   ]
+  },
+  {
+   "name": "PE15.SAD_valid",
+   "wave": "0.....10...."
+  },
+  {
+   "name": "inst_min_SAD",
+   "wave": "=...........",
+   "data": [
+    "4ff2"
+   ]
+  },
+  {
+   "name": "reg_min_SAD",
+   "wave": "=...........",
+   "data": [
+    "4d38"
+   ]
+  },
+  {
+   "name": "SAD_valid_counter",
+   "wave": "=......=....",
+   "data": [
+    "f",
+    "10"
+   ]
+  },
+  {
+   "name": "out_DONE",
+   "wave": "0.......1..."
+  },
+  {
+   "name": "out_min_SAD",
+   "wave": "=.......=...",
+   "data": [
+    "0",
+    "4d38"
+   ]
+  }
+ ],
+ "head": {
+  "text": "16 回目の SAD 確定から out_DONE まで",
+  "tick": 4106
+ },
+ "foot": {
+  "text": "列の番号 = me_enable を上げてからのエッジ数（me_enable=1 が続く間は cu_counter と同じ値）。バスは 16 進"
+ },
+ "config": {
+  "hscale": 1
+ }
+}

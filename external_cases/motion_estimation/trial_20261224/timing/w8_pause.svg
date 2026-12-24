@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="821.4" height="374" viewBox="0 0 821.4 374" font-family="Helvetica, Arial, 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif">
+<defs><pattern id="wavejson-x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#999999" stroke-width="2"/></pattern></defs>
+<rect width="821.4" height="374" fill="#ffffff"/>
+<line x1="130" y1="46" x2="130" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="170" y1="46" x2="170" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="210" y1="46" x2="210" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="250" y1="46" x2="250" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="290" y1="46" x2="290" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="330" y1="46" x2="330" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="370" y1="46" x2="370" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="410" y1="46" x2="410" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="450" y1="46" x2="450" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="490" y1="46" x2="490" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="530" y1="46" x2="530" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="570" y1="46" x2="570" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="610" y1="46" x2="610" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="650" y1="46" x2="650" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="690" y1="46" x2="690" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="730" y1="46" x2="730" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="770" y1="46" x2="770" y2="346" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<text x="450" y="21" text-anchor="middle" font-size="13" font-weight="bold">me_enable の一時停止：制御側は止まり、PE 側は進み続ける（random_seed1）</text>
+<text x="130" y="41" text-anchor="middle" font-size="11" fill="#808080">996</text>
+<text x="170" y="41" text-anchor="middle" font-size="11" fill="#808080">997</text>
+<text x="210" y="41" text-anchor="middle" font-size="11" fill="#808080">998</text>
+<text x="250" y="41" text-anchor="middle" font-size="11" fill="#808080">999</text>
+<text x="290" y="41" text-anchor="middle" font-size="11" fill="#808080">1000</text>
+<text x="330" y="41" text-anchor="middle" font-size="11" fill="#808080">1001</text>
+<text x="370" y="41" text-anchor="middle" font-size="11" fill="#808080">1002</text>
+<text x="410" y="41" text-anchor="middle" font-size="11" fill="#808080">1003</text>
+<text x="450" y="41" text-anchor="middle" font-size="11" fill="#808080">1004</text>
+<text x="490" y="41" text-anchor="middle" font-size="11" fill="#808080">1005</text>
+<text x="530" y="41" text-anchor="middle" font-size="11" fill="#808080">1006</text>
+<text x="570" y="41" text-anchor="middle" font-size="11" fill="#808080">1007</text>
+<text x="610" y="41" text-anchor="middle" font-size="11" fill="#808080">1008</text>
+<text x="650" y="41" text-anchor="middle" font-size="11" fill="#808080">1009</text>
+<text x="690" y="41" text-anchor="middle" font-size="11" fill="#808080">1010</text>
+<text x="730" y="41" text-anchor="middle" font-size="11" fill="#808080">1011</text>
+<text x="770" y="41" text-anchor="middle" font-size="11" fill="#808080">1012</text>
+<text x="122" y="65" text-anchor="end" font-size="12">clk</text>
+<polyline points="130,71 130,51 150,51 150,71 170,71 170,51 190,51 190,71 210,71 210,51 230,51 230,71 250,71 250,51 270,51 270,71 290,71 290,51 310,51 310,71 330,71 330,51 350,51 350,71 370,71 370,51 390,51 390,71 410,71 410,51 430,51 430,71 450,71 450,51 470,51 470,71 490,71 490,51 510,51 510,71 530,71 530,51 550,51 550,71 570,71 570,51 590,51 590,71 610,71 610,51 630,51 630,71 650,71 650,51 670,51 670,71 690,71 690,51 710,51 710,71 730,71 730,51 750,51 750,71 770,71" fill="none" stroke="#000" stroke-width="1"/>
+<text x="122" y="95" text-anchor="end" font-size="12">me_enable</text>
+<polyline points="130,81 290,81" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="290,81 293,101 490,101" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="490,101 493,81 770,81" fill="none" stroke="#000" stroke-width="1"/>
+<text x="122" y="125" text-anchor="end" font-size="12">cu_counter</text>
+<polygon points="130,111 167,111 170,121 167,131 130,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="150" y="125" text-anchor="middle" font-size="11">3e4</text>
+<polygon points="170,121 173,111 207,111 210,121 207,131 173,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="190" y="125" text-anchor="middle" font-size="11">3e5</text>
+<polygon points="210,121 213,111 247,111 250,121 247,131 213,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="230" y="125" text-anchor="middle" font-size="11">3e6</text>
+<polygon points="250,121 253,111 287,111 290,121 287,131 253,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="270" y="125" text-anchor="middle" font-size="11">3e7</text>
+<polygon points="290,121 293,111 527,111 530,121 527,131 293,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="410" y="125" text-anchor="middle" font-size="11">3e8</text>
+<polygon points="530,121 533,111 567,111 570,121 567,131 533,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="550" y="125" text-anchor="middle" font-size="11">3e9</text>
+<polygon points="570,121 573,111 607,111 610,121 607,131 573,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="590" y="125" text-anchor="middle" font-size="11">3ea</text>
+<polygon points="610,121 613,111 647,111 650,121 647,131 613,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="630" y="125" text-anchor="middle" font-size="11">3eb</text>
+<polygon points="650,121 653,111 687,111 690,121 687,131 653,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="670" y="125" text-anchor="middle" font-size="11">3ec</text>
+<polygon points="690,121 693,111 727,111 730,121 727,131 693,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="710" y="125" text-anchor="middle" font-size="11">3ed</text>
+<polygon points="730,121 733,111 770,111 770,131 733,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="750" y="125" text-anchor="middle" font-size="11">3ee</text>
+<text x="122" y="155" text-anchor="end" font-size="12">pe_ena</text>
+<polygon points="130,141 770,141 770,161 130,161" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="450" y="155" text-anchor="middle" font-size="11">ffff</text>
+<text x="122" y="185" text-anchor="end" font-size="12">sw_mux</text>
+<polygon points="130,171 167,171 170,181 167,191 130,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="150" y="185" text-anchor="middle" font-size="11">f</text>
+<polygon points="170,181 173,171 207,171 210,181 207,191 173,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="190" y="185" text-anchor="middle" font-size="11">1f</text>
+<polygon points="210,181 213,171 247,171 250,181 247,191 213,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="230" y="185" text-anchor="middle" font-size="11">3f</text>
+<polygon points="250,181 253,171 287,171 290,181 287,191 253,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="270" y="185" text-anchor="middle" font-size="11">7f</text>
+<polygon points="290,181 293,171 527,171 530,181 527,191 293,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="410" y="185" text-anchor="middle" font-size="11">ff</text>
+<polygon points="530,181 533,171 567,171 570,181 567,191 533,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="550" y="185" text-anchor="middle" font-size="11">1ff</text>
+<polygon points="570,181 573,171 607,171 610,181 607,191 573,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="590" y="185" text-anchor="middle" font-size="11">3ff</text>
+<polygon points="610,181 613,171 647,171 650,181 647,191 613,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="630" y="185" text-anchor="middle" font-size="11">7ff</text>
+<polygon points="650,181 653,171 687,171 690,181 687,191 653,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="670" y="185" text-anchor="middle" font-size="11">fff</text>
+<polygon points="690,181 693,171 727,171 730,181 727,191 693,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="710" y="185" text-anchor="middle" font-size="11">1fff</text>
+<polygon points="730,181 733,171 770,171 770,191 733,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="750" y="185" text-anchor="middle" font-size="11">3fff</text>
+<text x="122" y="215" text-anchor="end" font-size="12">rb_read_addr</text>
+<polygon points="130,201 167,201 170,211 167,221 130,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="150" y="215" text-anchor="middle" font-size="11">4e</text>
+<polygon points="170,211 173,201 207,201 210,211 207,221 173,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="190" y="215" text-anchor="middle" font-size="11">5e</text>
+<polygon points="210,211 213,201 247,201 250,211 247,221 213,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="230" y="215" text-anchor="middle" font-size="11">6e</text>
+<polygon points="250,211 253,201 287,201 290,211 287,221 253,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="270" y="215" text-anchor="middle" font-size="11">7e</text>
+<polygon points="290,211 293,201 527,201 530,211 527,221 293,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="410" y="215" text-anchor="middle" font-size="11">8e</text>
+<polygon points="530,211 533,201 567,201 570,211 567,221 533,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="550" y="215" text-anchor="middle" font-size="11">9e</text>
+<polygon points="570,211 573,201 607,201 610,211 607,221 573,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="590" y="215" text-anchor="middle" font-size="11">ae</text>
+<polygon points="610,211 613,201 647,201 650,211 647,221 613,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="630" y="215" text-anchor="middle" font-size="11">be</text>
+<polygon points="650,211 653,201 687,201 690,211 687,221 653,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="670" y="215" text-anchor="middle" font-size="11">ce</text>
+<polygon points="690,211 693,201 727,201 730,211 727,221 693,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="710" y="215" text-anchor="middle" font-size="11">de</text>
+<polygon points="730,211 733,201 770,201 770,221 733,221" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="750" y="215" text-anchor="middle" font-size="11">ee</text>
+<text x="122" y="245" text-anchor="end" font-size="12">sw_read_addr1</text>
+<polygon points="130,231 167,231 170,241 167,251 130,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="150" y="245" text-anchor="middle" font-size="11">8d</text>
+<polygon points="170,241 173,231 207,231 210,241 207,251 173,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="190" y="245" text-anchor="middle" font-size="11">ac</text>
+<polygon points="210,241 213,231 247,231 250,241 247,251 213,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="230" y="245" text-anchor="middle" font-size="11">cb</text>
+<polygon points="250,241 253,231 287,231 290,241 287,251 253,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="270" y="245" text-anchor="middle" font-size="11">ea</text>
+<polygon points="290,241 293,231 527,231 530,241 527,251 293,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="410" y="245" text-anchor="middle" font-size="11">109</text>
+<polygon points="530,241 533,231 567,231 570,241 567,251 533,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="550" y="245" text-anchor="middle" font-size="11">128</text>
+<polygon points="570,241 573,231 607,231 610,241 607,251 573,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="590" y="245" text-anchor="middle" font-size="11">147</text>
+<polygon points="610,241 613,231 647,231 650,241 647,251 613,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="630" y="245" text-anchor="middle" font-size="11">166</text>
+<polygon points="650,241 653,231 687,231 690,241 687,251 653,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="670" y="245" text-anchor="middle" font-size="11">185</text>
+<polygon points="690,241 693,231 727,231 730,241 727,251 693,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="710" y="245" text-anchor="middle" font-size="11">1a4</text>
+<polygon points="730,241 733,231 770,231 770,251 733,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="750" y="245" text-anchor="middle" font-size="11">1c3</text>
+<text x="122" y="275" text-anchor="end" font-size="12">sw_read_addr2</text>
+<polygon points="130,261 167,261 170,271 167,281 130,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="150" y="275" text-anchor="middle" font-size="11">27c</text>
+<polygon points="170,271 173,261 207,261 210,271 207,281 173,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="190" y="275" text-anchor="middle" font-size="11">29b</text>
+<polygon points="210,271 213,261 247,261 250,271 247,281 213,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="230" y="275" text-anchor="middle" font-size="11">2ba</text>
+<polygon points="250,271 253,261 287,261 290,271 287,281 253,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="270" y="275" text-anchor="middle" font-size="11">2d9</text>
+<polygon points="290,271 293,261 327,261 330,271 327,281 293,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="310" y="275" text-anchor="middle" font-size="11">2f8</text>
+<polygon points="330,271 333,261 367,261 370,271 367,281 333,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="350" y="275" text-anchor="middle" font-size="11">317</text>
+<polygon points="370,271 373,261 407,261 410,271 407,281 373,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="390" y="275" text-anchor="middle" font-size="11">336</text>
+<polygon points="410,271 413,261 447,261 450,271 447,281 413,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="430" y="275" text-anchor="middle" font-size="11">355</text>
+<polygon points="450,271 453,261 487,261 490,271 487,281 453,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="470" y="275" text-anchor="middle" font-size="11">374</text>
+<polygon points="490,271 493,261 527,261 530,271 527,281 493,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="510" y="275" text-anchor="middle" font-size="11">393</text>
+<polygon points="530,271 533,261 567,261 570,271 567,281 533,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="550" y="275" text-anchor="middle" font-size="11">3b2</text>
+<polygon points="570,271 573,261 607,261 610,271 607,281 573,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="590" y="275" text-anchor="middle" font-size="11">3d1</text>
+<polygon points="610,271 613,261 647,261 650,271 647,281 613,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="630" y="275" text-anchor="middle" font-size="11">3f0</text>
+<polygon points="650,271 653,261 687,261 690,271 687,281 653,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="670" y="275" text-anchor="middle" font-size="11">f</text>
+<polygon points="690,271 693,261 727,261 730,271 727,281 693,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="710" y="275" text-anchor="middle" font-size="11">2e</text>
+<polygon points="730,271 733,261 770,261 770,281 733,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="750" y="275" text-anchor="middle" font-size="11">4d</text>
+<text x="122" y="305" text-anchor="end" font-size="12">PE0.pe_counter</text>
+<polygon points="130,291 167,291 170,301 167,311 130,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="150" y="305" text-anchor="middle" font-size="11">e3</text>
+<polygon points="170,301 173,291 207,291 210,301 207,311 173,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="190" y="305" text-anchor="middle" font-size="11">e4</text>
+<polygon points="210,301 213,291 247,291 250,301 247,311 213,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="230" y="305" text-anchor="middle" font-size="11">e5</text>
+<polygon points="250,301 253,291 287,291 290,301 287,311 253,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="270" y="305" text-anchor="middle" font-size="11">e6</text>
+<polygon points="290,301 293,291 327,291 330,301 327,311 293,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="310" y="305" text-anchor="middle" font-size="11">e7</text>
+<polygon points="330,301 333,291 367,291 370,301 367,311 333,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="350" y="305" text-anchor="middle" font-size="11">e8</text>
+<polygon points="370,301 373,291 407,291 410,301 407,311 373,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="390" y="305" text-anchor="middle" font-size="11">e9</text>
+<polygon points="410,301 413,291 447,291 450,301 447,311 413,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="430" y="305" text-anchor="middle" font-size="11">ea</text>
+<polygon points="450,301 453,291 487,291 490,301 487,311 453,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="470" y="305" text-anchor="middle" font-size="11">eb</text>
+<polygon points="490,301 493,291 527,291 530,301 527,311 493,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="510" y="305" text-anchor="middle" font-size="11">ec</text>
+<polygon points="530,301 533,291 567,291 570,301 567,311 533,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="550" y="305" text-anchor="middle" font-size="11">ed</text>
+<polygon points="570,301 573,291 607,291 610,301 607,311 573,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="590" y="305" text-anchor="middle" font-size="11">ee</text>
+<polygon points="610,301 613,291 647,291 650,301 647,311 613,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="630" y="305" text-anchor="middle" font-size="11">ef</text>
+<polygon points="650,301 653,291 687,291 690,301 687,311 653,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="670" y="305" text-anchor="middle" font-size="11">f0</text>
+<polygon points="690,301 693,291 727,291 730,301 727,311 693,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="710" y="305" text-anchor="middle" font-size="11">f1</text>
+<polygon points="730,301 733,291 770,291 770,311 733,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="750" y="305" text-anchor="middle" font-size="11">f2</text>
+<text x="122" y="335" text-anchor="end" font-size="12">PE15.pe_counter</text>
+<polygon points="130,321 167,321 170,331 167,341 130,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="150" y="335" text-anchor="middle" font-size="11">d4</text>
+<polygon points="170,331 173,321 207,321 210,331 207,341 173,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="190" y="335" text-anchor="middle" font-size="11">d5</text>
+<polygon points="210,331 213,321 247,321 250,331 247,341 213,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="230" y="335" text-anchor="middle" font-size="11">d6</text>
+<polygon points="250,331 253,321 287,321 290,331 287,341 253,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="270" y="335" text-anchor="middle" font-size="11">d7</text>
+<polygon points="290,331 293,321 327,321 330,331 327,341 293,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="310" y="335" text-anchor="middle" font-size="11">d8</text>
+<polygon points="330,331 333,321 367,321 370,331 367,341 333,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="350" y="335" text-anchor="middle" font-size="11">d9</text>
+<polygon points="370,331 373,321 407,321 410,331 407,341 373,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="390" y="335" text-anchor="middle" font-size="11">da</text>
+<polygon points="410,331 413,321 447,321 450,331 447,341 413,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="430" y="335" text-anchor="middle" font-size="11">db</text>
+<polygon points="450,331 453,321 487,321 490,331 487,341 453,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="470" y="335" text-anchor="middle" font-size="11">dc</text>
+<polygon points="490,331 493,321 527,321 530,331 527,341 493,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="510" y="335" text-anchor="middle" font-size="11">dd</text>
+<polygon points="530,331 533,321 567,321 570,331 567,341 533,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="550" y="335" text-anchor="middle" font-size="11">de</text>
+<polygon points="570,331 573,321 607,321 610,331 607,341 573,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="590" y="335" text-anchor="middle" font-size="11">df</text>
+<polygon points="610,331 613,321 647,321 650,331 647,341 613,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="630" y="335" text-anchor="middle" font-size="11">e0</text>
+<polygon points="650,331 653,321 687,321 690,331 687,341 653,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="670" y="335" text-anchor="middle" font-size="11">e1</text>
+<polygon points="690,331 693,321 727,321 730,331 727,341 693,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="710" y="335" text-anchor="middle" font-size="11">e2</text>
+<polygon points="730,331 733,321 770,321 770,341 733,341" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="750" y="335" text-anchor="middle" font-size="11">e3</text>
+<text x="450" y="359" text-anchor="middle" font-size="12">列の番号 = me_enable を上げてからのエッジ数（me_enable=1 が続く間は cu_counter と同じ値）。バスは 16 進</text>
+</svg>

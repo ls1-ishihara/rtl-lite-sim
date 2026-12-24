@@ -1,0 +1,84 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p........."
+  },
+  {
+   "name": "in_sw_write_en",
+   "wave": "1..0......"
+  },
+  {
+   "name": "in_sw_write_addr",
+   "wave": "====......",
+   "data": [
+    "3be",
+    "3bf",
+    "3c0",
+    "3c1"
+   ]
+  },
+  {
+   "name": "in_rb_write_en",
+   "wave": "0........."
+  },
+  {
+   "name": "me_enable",
+   "wave": "0....1...."
+  },
+  {
+   "name": "cu_counter",
+   "wave": "=.....====",
+   "data": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "name": "pe_ena",
+   "wave": "=.....====",
+   "data": [
+    "0",
+    "1",
+    "3",
+    "7",
+    "f"
+   ]
+  },
+  {
+   "name": "rb_read_addr",
+   "wave": "=.....====",
+   "data": [
+    "0",
+    "10",
+    "20",
+    "30",
+    "40"
+   ]
+  },
+  {
+   "name": "sw_read_addr1",
+   "wave": "=.....====",
+   "data": [
+    "0",
+    "1f",
+    "3e",
+    "5d",
+    "7c"
+   ]
+  }
+ ],
+ "head": {
+  "text": "書き込み終了から me_enable 開始まで",
+  "tick": 959
+ },
+ "foot": {
+  "text": "列 n = エッジ n の後の 1 周期（tick 番号）。バスは 16 進"
+ },
+ "config": {
+  "hscale": 1
+ }
+}

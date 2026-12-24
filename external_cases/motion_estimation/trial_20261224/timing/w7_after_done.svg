@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="742.8" height="404" viewBox="0 0 742.8 404" font-family="Helvetica, Arial, 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif">
+<defs><pattern id="wavejson-x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#999999" stroke-width="2"/></pattern></defs>
+<rect width="742.8" height="404" fill="#ffffff"/>
+<line x1="144.4" y1="46" x2="144.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="184.4" y1="46" x2="184.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="224.4" y1="46" x2="224.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="264.4" y1="46" x2="264.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="304.4" y1="46" x2="304.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="344.4" y1="46" x2="344.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="384.4" y1="46" x2="384.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="424.4" y1="46" x2="424.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="464.4" y1="46" x2="464.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="504.4" y1="46" x2="504.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<line x1="544.4" y1="46" x2="544.4" y2="376" stroke="#b0b0b0" stroke-width="0.5" stroke-dasharray="2,2"/>
+<text x="371.4" y="21" text-anchor="middle" font-size="13" font-weight="bold">out_DONE の後も PE は止まらない（me_enable=0 のまま 17 回目の SAD 確定）</text>
+<text x="144.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4363</text>
+<text x="184.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4364</text>
+<text x="224.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4365</text>
+<text x="264.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4366</text>
+<text x="304.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4367</text>
+<text x="344.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4368</text>
+<text x="384.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4369</text>
+<text x="424.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4370</text>
+<text x="464.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4371</text>
+<text x="504.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4372</text>
+<text x="544.4" y="41" text-anchor="middle" font-size="11" fill="#808080">4373</text>
+<text x="136.4" y="65" text-anchor="end" font-size="12">clk</text>
+<polyline points="144.4,71 144.4,51 164.4,51 164.4,71 184.4,71 184.4,51 204.4,51 204.4,71 224.4,71 224.4,51 244.4,51 244.4,71 264.4,71 264.4,51 284.4,51 284.4,71 304.4,71 304.4,51 324.4,51 324.4,71 344.4,71 344.4,51 364.4,51 364.4,71 384.4,71 384.4,51 404.4,51 404.4,71 424.4,71 424.4,51 444.4,51 444.4,71 464.4,71 464.4,51 484.4,51 484.4,71 504.4,71 504.4,51 524.4,51 524.4,71 544.4,71" fill="none" stroke="#000" stroke-width="1"/>
+<text x="136.4" y="95" text-anchor="end" font-size="12">me_enable</text>
+<polyline points="144.4,101 544.4,101" fill="none" stroke="#000" stroke-width="1"/>
+<text x="136.4" y="125" text-anchor="end" font-size="12">cu_counter</text>
+<polygon points="144.4,111 544.4,111 544.4,131 144.4,131" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="344.4" y="125" text-anchor="middle" font-size="11">1012</text>
+<text x="136.4" y="155" text-anchor="end" font-size="12">pe_ena</text>
+<polygon points="144.4,141 544.4,141 544.4,161 144.4,161" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="344.4" y="155" text-anchor="middle" font-size="11">ffff</text>
+<text x="136.4" y="185" text-anchor="end" font-size="12">PE0.pe_counter</text>
+<polygon points="144.4,171 181.4,171 184.4,181 181.4,191 144.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="164.4" y="185" text-anchor="middle" font-size="11">a</text>
+<polygon points="184.4,181 187.4,171 221.4,171 224.4,181 221.4,191 187.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="204.4" y="185" text-anchor="middle" font-size="11">b</text>
+<polygon points="224.4,181 227.4,171 261.4,171 264.4,181 261.4,191 227.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="244.4" y="185" text-anchor="middle" font-size="11">c</text>
+<polygon points="264.4,181 267.4,171 301.4,171 304.4,181 301.4,191 267.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="284.4" y="185" text-anchor="middle" font-size="11">d</text>
+<polygon points="304.4,181 307.4,171 341.4,171 344.4,181 341.4,191 307.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="324.4" y="185" text-anchor="middle" font-size="11">e</text>
+<polygon points="344.4,181 347.4,171 381.4,171 384.4,181 381.4,191 347.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="364.4" y="185" text-anchor="middle" font-size="11">f</text>
+<polygon points="384.4,181 387.4,171 421.4,171 424.4,181 421.4,191 387.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="404.4" y="185" text-anchor="middle" font-size="11">10</text>
+<polygon points="424.4,181 427.4,171 461.4,171 464.4,181 461.4,191 427.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="444.4" y="185" text-anchor="middle" font-size="11">11</text>
+<polygon points="464.4,181 467.4,171 501.4,171 504.4,181 501.4,191 467.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="484.4" y="185" text-anchor="middle" font-size="11">12</text>
+<polygon points="504.4,181 507.4,171 544.4,171 544.4,191 507.4,191" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="524.4" y="185" text-anchor="middle" font-size="11">13</text>
+<text x="136.4" y="215" text-anchor="end" font-size="12">PE15.SAD_valid</text>
+<polyline points="144.4,221 344.4,221" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="344.4,221 347.4,201 384.4,201" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="384.4,201 387.4,221 544.4,221" fill="none" stroke="#000" stroke-width="1"/>
+<text x="136.4" y="245" text-anchor="end" font-size="12">inst_min_SAD</text>
+<polygon points="144.4,231 341.4,231 344.4,241 341.4,251 144.4,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="244.4" y="245" text-anchor="middle" font-size="11">6d8c</text>
+<polygon points="344.4,241 347.4,231 381.4,231 384.4,241 381.4,251 347.4,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="364.4" y="245" text-anchor="middle" font-size="11">5db2</text>
+<polygon points="384.4,241 387.4,231 544.4,231 544.4,251 387.4,251" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="464.4" y="245" text-anchor="middle" font-size="11">6d8c</text>
+<text x="136.4" y="275" text-anchor="end" font-size="12">reg_min_SAD</text>
+<polygon points="144.4,261 544.4,261 544.4,281 144.4,281" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="344.4" y="275" text-anchor="middle" font-size="11">4d38</text>
+<text x="136.4" y="305" text-anchor="end" font-size="12">SAD_valid_counter</text>
+<polygon points="144.4,291 381.4,291 384.4,301 381.4,311 144.4,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="264.4" y="305" text-anchor="middle" font-size="11">10</text>
+<polygon points="384.4,301 387.4,291 544.4,291 544.4,311 387.4,311" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="464.4" y="305" text-anchor="middle" font-size="11">11</text>
+<text x="136.4" y="335" text-anchor="end" font-size="12">out_DONE</text>
+<polyline points="144.4,321 544.4,321" fill="none" stroke="#000" stroke-width="1"/>
+<text x="136.4" y="365" text-anchor="end" font-size="12">out_min_SAD</text>
+<polygon points="144.4,351 544.4,351 544.4,371 144.4,371" fill="#ffffff" stroke="#000" stroke-width="1"/>
+<text x="344.4" y="365" text-anchor="middle" font-size="11">4d38</text>
+<text x="371.4" y="389" text-anchor="middle" font-size="12">列の番号 = me_enable を上げてからのエッジ数（me_enable=1 が続く間は cu_counter と同じ値）。バスは 16 進</text>
+</svg>

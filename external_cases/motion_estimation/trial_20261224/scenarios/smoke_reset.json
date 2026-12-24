@@ -1,0 +1,10 @@
+{
+  "description": "リセットを 2 サイクル保持してから解除し、5 サイクル進めるだけの起動確認（me_enable=0 のまま）",
+  "steps": [
+    {"set": {"in_rst": 1}},
+    {"tick": 2},
+    {"set": {"in_rst": 0}},
+    {"tick": 5},
+    {"expect": {"signal": "out_DONE", "value": 0, "message": "me_enable=0 なので完了しない"}}
+  ]
+}

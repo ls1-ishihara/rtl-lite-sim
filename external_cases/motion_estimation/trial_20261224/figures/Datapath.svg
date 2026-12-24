@@ -1,0 +1,409 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6373" height="2000" viewBox="0 0 6373 2000" font-family="Meiryo, &#x27;Yu Gothic&#x27;, &#x27;Noto Sans CJK JP&#x27;, sans-serif">
+<defs>
+<marker id="arr00897b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00897b"/></marker>
+<marker id="arr17becf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17becf"/></marker>
+<marker id="arr1f77b4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker>
+<marker id="arr2ca02c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2ca02c"/></marker>
+<marker id="arr3949ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3949ab"/></marker>
+<marker id="arr5e35b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker>
+<marker id="arr607d8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker>
+<marker id="arr6d4c41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4c41"/></marker>
+<marker id="arr8c564b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c564b"/></marker>
+<marker id="arr9467bd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9467bd"/></marker>
+<marker id="arrc0ca33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0ca33"/></marker>
+<marker id="arrd62728" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+<marker id="arre377c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e377c2"/></marker>
+<marker id="arrf4511e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f4511e"/></marker>
+<marker id="arrff7f0e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff7f0e"/></marker>
+</defs>
+<rect x="0" y="0" width="6373" height="2000" fill="#ffffff"/>
+<text x="30" y="32" font-size="19" font-weight="bold" fill="#212121">Datapath 第一階層ブロック図（RTL から自動生成）</text>
+<rect x="319.1" y="68.0" width="5734.7" height="852.0" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="329.1" y="60.0" font-size="13" font-weight="bold" fill="#546e7a">Datapath</text>
+<path d="M205.1,532.0 L345.1,532.0" fill="none" stroke="#607d8b" stroke-width="5.69" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rb_data, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,380.0 L661.1,380.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,620.0 L3505.5,620.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,274.0 L3745.8,274.0 L3745.8,468.0 L3827.8,468.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,258.0 L4068.1,258.0 L4068.1,346.0 L4150.1,346.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,242.0 L4472.4,242.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,154.0 L4794.7,154.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,210.0 L5117.1,210.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,322.0 L977.2,322.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,463.0 L1293.2,463.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,668.0 L1551.3,668.0 L1551.3,580.0 L1609.3,580.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,764.0 L1867.3,764.0 L1867.3,676.0 L1925.3,676.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,847.0 L2183.3,847.0 L2183.3,772.0 L2241.3,772.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,868.0 L2557.4,868.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,812.0 L2873.4,812.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M205.1,716.0 L3189.5,716.0" fill="none" stroke="#607d8b" stroke-width="5.53" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_pe_ena, in_rst, in_sw_data1, in_sw_data2, in_sw_mux</title></path>
+<path d="M521.1,524.0 L5439.4,524.0" fill="none" stroke="#d62728" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>PE0_out_SDA, SAD_valid</title></path>
+<path d="M837.2,402.0 L5439.4,402.0" fill="none" stroke="#2ca02c" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr2ca02c)"><title>PE1_out_SDA, SAD_valid</title></path>
+<path d="M3687.8,620.0 L5439.4,620.0" fill="none" stroke="#6d4c41" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr6d4c41)"><title>PE10_out_SDA, SAD_valid</title></path>
+<path d="M4010.1,484.0 L5439.4,484.0" fill="none" stroke="#5e35b1" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr5e35b1)"><title>PE11_out_SDA, SAD_valid</title></path>
+<path d="M4332.4,362.0 L5439.4,362.0" fill="none" stroke="#f4511e" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrf4511e)"><title>PE12_out_SDA, SAD_valid</title></path>
+<path d="M4654.7,266.0 L5439.4,266.0" fill="none" stroke="#1f77b4" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr1f77b4)"><title>PE13_out_SDA, SAD_valid</title></path>
+<path d="M4977.1,149.0 L5439.4,149.0" fill="none" stroke="#d62728" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>PE14_out_SDA, SAD_valid</title></path>
+<path d="M5299.4,210.0 L5439.4,210.0" fill="none" stroke="#2ca02c" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr2ca02c)"><title>PE15_out_SDA, SAD_valid</title></path>
+<path d="M1153.2,306.0 L5439.4,306.0" fill="none" stroke="#9467bd" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>PE2_out_SDA, SAD_valid</title></path>
+<path d="M1469.3,428.0 L5439.4,428.0" fill="none" stroke="#ff7f0e" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>PE3_out_SDA, SAD_valid</title></path>
+<path d="M1785.3,564.0 L5439.4,564.0" fill="none" stroke="#17becf" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>PE4_out_SDA, SAD_valid</title></path>
+<path d="M2101.3,668.0 L5439.4,668.0" fill="none" stroke="#8c564b" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr8c564b)"><title>PE5_out_SDA, SAD_valid</title></path>
+<path d="M2417.4,764.0 L5439.4,764.0" fill="none" stroke="#e377c2" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>PE6_out_SDA, SAD_valid</title></path>
+<path d="M2733.4,873.0 L5439.4,873.0" fill="none" stroke="#3949ab" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr3949ab)"><title>PE7_out_SDA, SAD_valid</title></path>
+<path d="M3049.5,828.0 L5439.4,828.0" fill="none" stroke="#00897b" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arr00897b)"><title>PE8_out_SDA, SAD_valid</title></path>
+<path d="M3365.5,724.0 L5439.4,724.0" fill="none" stroke="#c0ca33" stroke-width="5.05" stroke-opacity="0.85" marker-end="url(#arrc0ca33)"><title>PE9_out_SDA, SAD_valid</title></path>
+<path d="M5663.6,511.0 L5803.6,511.0" fill="none" stroke="#9467bd" stroke-width="4.37" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>out_SAD_valid_masked, out_min_SAD</title></path>
+<path d="M6027.8,498.0 L6167.8,498.0" fill="none" stroke="#ff7f0e" stroke-width="4.37" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>out_DONE, out_final_min_SAD</title></path>
+<path d="M521.1,489.0 L591.1,489.0 L591.1,396.0 L661.1,396.0" fill="none" stroke="#d62728" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>PE0_out_rb_mem</title></path>
+<path d="M837.2,348.0 L977.2,348.0" fill="none" stroke="#2ca02c" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr2ca02c)"><title>PE1_out_rb_mem</title></path>
+<path d="M3687.8,604.0 L3769.8,604.0 L3769.8,484.0 L3827.8,484.0" fill="none" stroke="#6d4c41" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr6d4c41)"><title>PE10_out_rb_mem</title></path>
+<path d="M4010.1,468.0 L4092.1,468.0 L4092.1,362.0 L4150.1,362.0" fill="none" stroke="#5e35b1" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr5e35b1)"><title>PE11_out_rb_mem</title></path>
+<path d="M4332.4,346.0 L4402.4,346.0 L4402.4,266.0 L4472.4,266.0" fill="none" stroke="#f4511e" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arrf4511e)"><title>PE12_out_rb_mem</title></path>
+<path d="M4654.7,250.0 L4724.7,250.0 L4724.7,170.0 L4794.7,170.0" fill="none" stroke="#1f77b4" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr1f77b4)"><title>PE13_out_rb_mem</title></path>
+<path d="M4977.1,175.0 L5117.1,175.0" fill="none" stroke="#d62728" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arrd62728)"><title>PE14_out_rb_mem</title></path>
+<path d="M1153.2,349.0 L1223.2,349.0 L1223.2,447.0 L1293.2,447.0" fill="none" stroke="#9467bd" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr9467bd)"><title>PE2_out_rb_mem</title></path>
+<path d="M1469.3,471.0 L1527.3,471.0 L1527.3,564.0 L1609.3,564.0" fill="none" stroke="#ff7f0e" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arrff7f0e)"><title>PE3_out_rb_mem</title></path>
+<path d="M1785.3,580.0 L1843.3,580.0 L1843.3,660.0 L1925.3,660.0" fill="none" stroke="#17becf" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr17becf)"><title>PE4_out_rb_mem</title></path>
+<path d="M2101.3,684.0 L2159.3,684.0 L2159.3,756.0 L2241.3,756.0" fill="none" stroke="#8c564b" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr8c564b)"><title>PE5_out_rb_mem</title></path>
+<path d="M2417.4,780.0 L2487.4,780.0 L2487.4,852.0 L2557.4,852.0" fill="none" stroke="#e377c2" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arre377c2)"><title>PE6_out_rb_mem</title></path>
+<path d="M2733.4,847.0 L2873.4,847.0" fill="none" stroke="#3949ab" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr3949ab)"><title>PE7_out_rb_mem</title></path>
+<path d="M3049.5,812.0 L3119.5,812.0 L3119.5,738.0 L3189.5,738.0" fill="none" stroke="#00897b" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arr00897b)"><title>PE8_out_rb_mem</title></path>
+<path d="M3365.5,708.0 L3435.5,708.0 L3435.5,642.0 L3505.5,642.0" fill="none" stroke="#c0ca33" stroke-width="3.55" stroke-opacity="0.85" marker-end="url(#arrc0ca33)"><title>PE9_out_rb_mem</title></path>
+<path d="M205.1,114.0 L5803.6,114.0" fill="none" stroke="#607d8b" stroke-width="2.05" stroke-opacity="0.85" marker-end="url(#arr607d8b)"><title>in_clk, in_rst</title></path>
+<rect x="40.0" y="102.0" width="165.1" height="778.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="122.5" y="451.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">その他ポート（入力）</text>
+<text x="122.5" y="468.0" font-size="11" text-anchor="middle" fill="#455a64">in_clk</text>
+<text x="122.5" y="483.0" font-size="11" text-anchor="middle" fill="#455a64">in_pe_ena</text>
+<text x="122.5" y="498.0" font-size="11" text-anchor="middle" fill="#455a64">in_rb_data</text>
+<text x="122.5" y="513.0" font-size="11" text-anchor="middle" fill="#455a64">in_rst</text>
+<text x="122.5" y="528.0" font-size="11" text-anchor="middle" fill="#455a64">in_sw_data[1-2]</text>
+<text x="122.5" y="543.0" font-size="11" text-anchor="middle" fill="#455a64">in_sw_mux</text>
+<rect x="6167.8" y="464.0" width="165.1" height="68.0" rx="3" fill="#eceff1" stroke="#78909c" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="6250.4" y="488.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">その他ポート（出力）</text>
+<text x="6250.4" y="505.0" font-size="11" text-anchor="middle" fill="#455a64">out_DONE</text>
+<text x="6250.4" y="520.0" font-size="11" text-anchor="middle" fill="#455a64">out_final_min_SAD</text>
+<rect x="345.1" y="477.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="433.1" y="501.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE0</text>
+<text x="433.1" y="518.0" font-size="11" text-anchor="middle" fill="#455a64">PE0 : ProcessingElements</text>
+<text x="433.1" y="533.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:28</text>
+<rect x="661.1" y="336.0" width="176.0" height="78.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="749.2" y="365.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE1</text>
+<text x="749.2" y="382.0" font-size="11" text-anchor="middle" fill="#455a64">PE1 : ProcessingElements</text>
+<text x="749.2" y="397.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:29</text>
+<rect x="977.2" y="293.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1065.2" y="317.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE2</text>
+<text x="1065.2" y="334.0" font-size="11" text-anchor="middle" fill="#455a64">PE2 : ProcessingElements</text>
+<text x="1065.2" y="349.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:30</text>
+<rect x="1293.2" y="416.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1381.2" y="440.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE3</text>
+<text x="1381.2" y="457.0" font-size="11" text-anchor="middle" fill="#455a64">PE3 : ProcessingElements</text>
+<text x="1381.2" y="472.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:31</text>
+<rect x="1609.3" y="538.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="1697.3" y="562.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE4</text>
+<text x="1697.3" y="579.0" font-size="11" text-anchor="middle" fill="#455a64">PE4 : ProcessingElements</text>
+<text x="1697.3" y="594.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:32</text>
+<rect x="1925.3" y="634.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="2013.3" y="658.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE5</text>
+<text x="2013.3" y="675.0" font-size="11" text-anchor="middle" fill="#455a64">PE5 : ProcessingElements</text>
+<text x="2013.3" y="690.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:33</text>
+<rect x="2241.3" y="730.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="2329.4" y="754.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE6</text>
+<text x="2329.4" y="771.0" font-size="11" text-anchor="middle" fill="#455a64">PE6 : ProcessingElements</text>
+<text x="2329.4" y="786.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:34</text>
+<rect x="2557.4" y="826.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="2645.4" y="850.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE7</text>
+<text x="2645.4" y="867.0" font-size="11" text-anchor="middle" fill="#455a64">PE7 : ProcessingElements</text>
+<text x="2645.4" y="882.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:35</text>
+<rect x="2873.4" y="791.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="2961.4" y="815.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE8</text>
+<text x="2961.4" y="832.0" font-size="11" text-anchor="middle" fill="#455a64">PE8 : ProcessingElements</text>
+<text x="2961.4" y="847.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:36</text>
+<rect x="3189.5" y="682.0" width="176.0" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="3277.5" y="706.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE9</text>
+<text x="3277.5" y="723.0" font-size="11" text-anchor="middle" fill="#455a64">PE9 : ProcessingElements</text>
+<text x="3277.5" y="738.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:37</text>
+<rect x="3505.5" y="586.0" width="182.3" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="3596.7" y="610.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE10</text>
+<text x="3596.7" y="627.0" font-size="11" text-anchor="middle" fill="#455a64">PE10 : ProcessingElements</text>
+<text x="3596.7" y="642.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:38</text>
+<rect x="3827.8" y="442.0" width="182.3" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="3919.0" y="466.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE11</text>
+<text x="3919.0" y="483.0" font-size="11" text-anchor="middle" fill="#455a64">PE11 : ProcessingElements</text>
+<text x="3919.0" y="498.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:39</text>
+<rect x="4150.1" y="320.0" width="182.3" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="4241.3" y="344.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE12</text>
+<text x="4241.3" y="361.0" font-size="11" text-anchor="middle" fill="#455a64">PE12 : ProcessingElements</text>
+<text x="4241.3" y="376.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:40</text>
+<rect x="4472.4" y="224.0" width="182.3" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="4563.6" y="248.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE13</text>
+<text x="4563.6" y="265.0" font-size="11" text-anchor="middle" fill="#455a64">PE13 : ProcessingElements</text>
+<text x="4563.6" y="280.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:41</text>
+<rect x="4794.7" y="128.0" width="182.3" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="4885.9" y="152.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE14</text>
+<text x="4885.9" y="169.0" font-size="11" text-anchor="middle" fill="#455a64">PE14 : ProcessingElements</text>
+<text x="4885.9" y="184.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:42</text>
+<rect x="5117.1" y="163.0" width="182.3" height="68.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="5208.2" y="187.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">PE15</text>
+<text x="5208.2" y="204.0" font-size="11" text-anchor="middle" fill="#455a64">PE15 : ProcessingElements</text>
+<text x="5208.2" y="219.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:43</text>
+<rect x="5439.4" y="137.0" width="224.2" height="748.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="5551.5" y="501.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">InstantMinComp</text>
+<text x="5551.5" y="518.0" font-size="11" text-anchor="middle" fill="#455a64">InstantMinComp : InstantMinComp</text>
+<text x="5551.5" y="533.0" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:45</text>
+<rect x="5803.6" y="102.0" width="224.2" height="421.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<text x="5915.7" y="302.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">MinTrackerComp</text>
+<text x="5915.7" y="319.5" font-size="11" text-anchor="middle" fill="#455a64">MinTrackerComp : MinTrackerComp</text>
+<text x="5915.7" y="334.5" font-size="11" text-anchor="middle" fill="#455a64">Datapath.v:52</text>
+<circle cx="275.1" cy="532.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="275.1" y="535.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<circle cx="433.1" cy="380.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="433.1" y="383.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<circle cx="1855.3" cy="620.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1855.3" y="623.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">11</text>
+<circle cx="1975.5" cy="274.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1975.5" y="277.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<circle cx="2136.6" cy="258.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2136.6" y="261.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<circle cx="2338.8" cy="242.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2338.8" y="245.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<circle cx="2499.9" cy="154.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2499.9" y="157.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<circle cx="2661.1" cy="210.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2661.1" y="213.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<circle cx="591.1" cy="322.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="591.1" y="325.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<circle cx="749.2" cy="463.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="749.2" y="466.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<circle cx="878.2" cy="668.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="878.2" y="671.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>
+<circle cx="1036.2" cy="764.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1036.2" y="767.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">14</text>
+<circle cx="1194.2" cy="847.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1194.2" y="850.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">16</text>
+<circle cx="1381.2" cy="868.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1381.2" y="871.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">17</text>
+<circle cx="1539.3" cy="812.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1539.3" y="815.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">15</text>
+<circle cx="1697.3" cy="716.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1697.3" y="719.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">13</text>
+<circle cx="2980.3" cy="524.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2980.3" y="527.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">19</text>
+<circle cx="3138.3" cy="402.0" r="9.5" fill="#2ca02c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3138.3" y="405.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">21</text>
+<circle cx="4563.6" cy="620.0" r="9.5" fill="#6d4c41" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4563.6" y="623.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">39</text>
+<circle cx="4724.7" cy="484.0" r="9.5" fill="#5e35b1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4724.7" y="487.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">41</text>
+<circle cx="4885.9" cy="362.0" r="9.5" fill="#f4511e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4885.9" y="365.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">43</text>
+<circle cx="5047.1" cy="266.0" r="9.5" fill="#1f77b4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="5047.1" y="269.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">45</text>
+<circle cx="5208.2" cy="149.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="5208.2" y="152.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">46</text>
+<circle cx="5369.4" cy="210.0" r="9.5" fill="#2ca02c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="5369.4" y="213.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">48</text>
+<circle cx="3296.3" cy="306.0" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3296.3" y="309.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">22</text>
+<circle cx="3454.3" cy="428.0" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3454.3" y="431.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">24</text>
+<circle cx="3612.3" cy="564.0" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3612.3" y="567.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">26</text>
+<circle cx="3770.4" cy="668.0" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3770.4" y="671.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">28</text>
+<circle cx="3928.4" cy="764.0" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3928.4" y="767.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">30</text>
+<circle cx="4086.4" cy="873.0" r="9.5" fill="#3949ab" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4086.4" y="876.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">33</text>
+<circle cx="4244.4" cy="828.0" r="9.5" fill="#00897b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4244.4" y="831.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">35</text>
+<circle cx="4402.4" cy="724.0" r="9.5" fill="#c0ca33" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4402.4" y="727.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">37</text>
+<circle cx="5733.6" cy="511.0" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="5733.6" y="514.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">49</text>
+<circle cx="6097.8" cy="498.0" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="6097.8" y="501.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">50</text>
+<circle cx="556.1" cy="489.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="556.1" y="492.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">18</text>
+<circle cx="907.2" cy="348.0" r="9.5" fill="#2ca02c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="907.2" y="351.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">20</text>
+<circle cx="3728.8" cy="604.0" r="9.5" fill="#6d4c41" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3728.8" y="607.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">38</text>
+<circle cx="4051.1" cy="468.0" r="9.5" fill="#5e35b1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4051.1" y="471.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">40</text>
+<circle cx="4367.4" cy="346.0" r="9.5" fill="#f4511e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4367.4" y="349.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">42</text>
+<circle cx="4689.7" cy="250.0" r="9.5" fill="#1f77b4" stroke="#ffffff" stroke-width="1.5"/>
+<text x="4689.7" y="253.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">44</text>
+<circle cx="5047.1" cy="175.0" r="9.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+<text x="5047.1" y="178.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">47</text>
+<circle cx="1258.2" cy="447.0" r="9.5" fill="#9467bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1258.2" y="450.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">23</text>
+<circle cx="1568.3" cy="564.0" r="9.5" fill="#ff7f0e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1568.3" y="567.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">25</text>
+<circle cx="1884.3" cy="660.0" r="9.5" fill="#17becf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1884.3" y="663.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">27</text>
+<circle cx="2200.3" cy="756.0" r="9.5" fill="#8c564b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2200.3" y="759.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">29</text>
+<circle cx="2452.4" cy="780.0" r="9.5" fill="#e377c2" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2452.4" y="783.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">31</text>
+<circle cx="2803.4" cy="847.0" r="9.5" fill="#3949ab" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2803.4" y="850.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">32</text>
+<circle cx="3084.5" cy="812.0" r="9.5" fill="#00897b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3084.5" y="815.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">34</text>
+<circle cx="3400.5" cy="708.0" r="9.5" fill="#c0ca33" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3400.5" y="711.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">36</text>
+<circle cx="3004.3" cy="114.0" r="9.5" fill="#607d8b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="3004.3" y="117.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<line x1="30" y1="946.0" x2="6342.9" y2="946.0" stroke="#cfd8dc"/>
+<text x="30" y="966.0" font-size="13" font-weight="bold" fill="#37474f">エッジ凡例（番号 = 図中のバッジ。実線: 左→右、破線: 右→左に戻る接続。線幅 ∝ log2(ビット幅)）</text>
+<circle cx="40" cy="984.0" r="9" fill="#607d8b"/>
+<text x="40" y="988.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="58" y="988.0" font-size="11" fill="#263238">その他ポート（入力） → MinTrackerComp（2 bit）: in_clk, in_rst</text>
+<circle cx="40" cy="1004.0" r="9" fill="#607d8b"/>
+<text x="40" y="1008.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="58" y="1008.0" font-size="11" fill="#263238">その他ポート（入力） → PE14（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1024.0" r="9" fill="#607d8b"/>
+<text x="40" y="1028.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="58" y="1028.0" font-size="11" fill="#263238">その他ポート（入力） → PE15（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1044.0" r="9" fill="#607d8b"/>
+<text x="40" y="1048.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<text x="58" y="1048.0" font-size="11" fill="#263238">その他ポート（入力） → PE13（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1064.0" r="9" fill="#607d8b"/>
+<text x="40" y="1068.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<text x="58" y="1068.0" font-size="11" fill="#263238">その他ポート（入力） → PE12（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1084.0" r="9" fill="#607d8b"/>
+<text x="40" y="1088.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<text x="58" y="1088.0" font-size="11" fill="#263238">その他ポート（入力） → PE11（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1104.0" r="9" fill="#607d8b"/>
+<text x="40" y="1108.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+<text x="58" y="1108.0" font-size="11" fill="#263238">その他ポート（入力） → PE2（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1124.0" r="9" fill="#607d8b"/>
+<text x="40" y="1128.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+<text x="58" y="1128.0" font-size="11" fill="#263238">その他ポート（入力） → PE1（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1144.0" r="9" fill="#607d8b"/>
+<text x="40" y="1148.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+<text x="58" y="1148.0" font-size="11" fill="#263238">その他ポート（入力） → PE3（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1164.0" r="9" fill="#607d8b"/>
+<text x="40" y="1168.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+<text x="58" y="1168.0" font-size="11" fill="#263238">その他ポート（入力） → PE0（58 bit）: in_clk, in_pe_ena, in_rb_data, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1184.0" r="9" fill="#607d8b"/>
+<text x="40" y="1188.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">11</text>
+<text x="58" y="1188.0" font-size="11" fill="#263238">その他ポート（入力） → PE10（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1204.0" r="9" fill="#607d8b"/>
+<text x="40" y="1208.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>
+<text x="58" y="1208.0" font-size="11" fill="#263238">その他ポート（入力） → PE4（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1224.0" r="9" fill="#607d8b"/>
+<text x="40" y="1228.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">13</text>
+<text x="58" y="1228.0" font-size="11" fill="#263238">その他ポート（入力） → PE9（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1244.0" r="9" fill="#607d8b"/>
+<text x="40" y="1248.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">14</text>
+<text x="58" y="1248.0" font-size="11" fill="#263238">その他ポート（入力） → PE5（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1264.0" r="9" fill="#607d8b"/>
+<text x="40" y="1268.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">15</text>
+<text x="58" y="1268.0" font-size="11" fill="#263238">その他ポート（入力） → PE8（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1284.0" r="9" fill="#607d8b"/>
+<text x="40" y="1288.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">16</text>
+<text x="58" y="1288.0" font-size="11" fill="#263238">その他ポート（入力） → PE6（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1304.0" r="9" fill="#607d8b"/>
+<text x="40" y="1308.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">17</text>
+<text x="58" y="1308.0" font-size="11" fill="#263238">その他ポート（入力） → PE7（50 bit）: in_clk, in_pe_ena, in_rst, in_sw_data[1-2], in_sw_mux</text>
+<circle cx="40" cy="1324.0" r="9" fill="#d62728"/>
+<text x="40" y="1328.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">18</text>
+<text x="58" y="1328.0" font-size="11" fill="#263238">PE0 → PE1（8 bit）: PE0_out_rb_mem</text>
+<circle cx="40" cy="1344.0" r="9" fill="#d62728"/>
+<text x="40" y="1348.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">19</text>
+<text x="58" y="1348.0" font-size="11" fill="#263238">PE0 → InstantMinComp（32 bit）: PE0_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1364.0" r="9" fill="#2ca02c"/>
+<text x="40" y="1368.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">20</text>
+<text x="58" y="1368.0" font-size="11" fill="#263238">PE1 → PE2（8 bit）: PE1_out_rb_mem</text>
+<circle cx="40" cy="1384.0" r="9" fill="#2ca02c"/>
+<text x="40" y="1388.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">21</text>
+<text x="58" y="1388.0" font-size="11" fill="#263238">PE1 → InstantMinComp（32 bit）: PE1_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1404.0" r="9" fill="#9467bd"/>
+<text x="40" y="1408.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">22</text>
+<text x="58" y="1408.0" font-size="11" fill="#263238">PE2 → InstantMinComp（32 bit）: PE2_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1424.0" r="9" fill="#9467bd"/>
+<text x="40" y="1428.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">23</text>
+<text x="58" y="1428.0" font-size="11" fill="#263238">PE2 → PE3（8 bit）: PE2_out_rb_mem</text>
+<circle cx="40" cy="1444.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1448.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">24</text>
+<text x="58" y="1448.0" font-size="11" fill="#263238">PE3 → InstantMinComp（32 bit）: PE3_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1464.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1468.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">25</text>
+<text x="58" y="1468.0" font-size="11" fill="#263238">PE3 → PE4（8 bit）: PE3_out_rb_mem</text>
+<circle cx="40" cy="1484.0" r="9" fill="#17becf"/>
+<text x="40" y="1488.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">26</text>
+<text x="58" y="1488.0" font-size="11" fill="#263238">PE4 → InstantMinComp（32 bit）: PE4_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1504.0" r="9" fill="#17becf"/>
+<text x="40" y="1508.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">27</text>
+<text x="58" y="1508.0" font-size="11" fill="#263238">PE4 → PE5（8 bit）: PE4_out_rb_mem</text>
+<circle cx="40" cy="1524.0" r="9" fill="#8c564b"/>
+<text x="40" y="1528.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">28</text>
+<text x="58" y="1528.0" font-size="11" fill="#263238">PE5 → InstantMinComp（32 bit）: PE5_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1544.0" r="9" fill="#8c564b"/>
+<text x="40" y="1548.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">29</text>
+<text x="58" y="1548.0" font-size="11" fill="#263238">PE5 → PE6（8 bit）: PE5_out_rb_mem</text>
+<circle cx="40" cy="1564.0" r="9" fill="#e377c2"/>
+<text x="40" y="1568.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">30</text>
+<text x="58" y="1568.0" font-size="11" fill="#263238">PE6 → InstantMinComp（32 bit）: PE6_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1584.0" r="9" fill="#e377c2"/>
+<text x="40" y="1588.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">31</text>
+<text x="58" y="1588.0" font-size="11" fill="#263238">PE6 → PE7（8 bit）: PE6_out_rb_mem</text>
+<circle cx="40" cy="1604.0" r="9" fill="#3949ab"/>
+<text x="40" y="1608.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">32</text>
+<text x="58" y="1608.0" font-size="11" fill="#263238">PE7 → PE8（8 bit）: PE7_out_rb_mem</text>
+<circle cx="40" cy="1624.0" r="9" fill="#3949ab"/>
+<text x="40" y="1628.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">33</text>
+<text x="58" y="1628.0" font-size="11" fill="#263238">PE7 → InstantMinComp（32 bit）: PE7_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1644.0" r="9" fill="#00897b"/>
+<text x="40" y="1648.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">34</text>
+<text x="58" y="1648.0" font-size="11" fill="#263238">PE8 → PE9（8 bit）: PE8_out_rb_mem</text>
+<circle cx="40" cy="1664.0" r="9" fill="#00897b"/>
+<text x="40" y="1668.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">35</text>
+<text x="58" y="1668.0" font-size="11" fill="#263238">PE8 → InstantMinComp（32 bit）: PE8_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1684.0" r="9" fill="#c0ca33"/>
+<text x="40" y="1688.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">36</text>
+<text x="58" y="1688.0" font-size="11" fill="#263238">PE9 → PE10（8 bit）: PE9_out_rb_mem</text>
+<circle cx="40" cy="1704.0" r="9" fill="#c0ca33"/>
+<text x="40" y="1708.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">37</text>
+<text x="58" y="1708.0" font-size="11" fill="#263238">PE9 → InstantMinComp（32 bit）: PE9_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1724.0" r="9" fill="#6d4c41"/>
+<text x="40" y="1728.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">38</text>
+<text x="58" y="1728.0" font-size="11" fill="#263238">PE10 → PE11（8 bit）: PE10_out_rb_mem</text>
+<circle cx="40" cy="1744.0" r="9" fill="#6d4c41"/>
+<text x="40" y="1748.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">39</text>
+<text x="58" y="1748.0" font-size="11" fill="#263238">PE10 → InstantMinComp（32 bit）: PE10_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1764.0" r="9" fill="#5e35b1"/>
+<text x="40" y="1768.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">40</text>
+<text x="58" y="1768.0" font-size="11" fill="#263238">PE11 → PE12（8 bit）: PE11_out_rb_mem</text>
+<circle cx="40" cy="1784.0" r="9" fill="#5e35b1"/>
+<text x="40" y="1788.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">41</text>
+<text x="58" y="1788.0" font-size="11" fill="#263238">PE11 → InstantMinComp（32 bit）: PE11_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1804.0" r="9" fill="#f4511e"/>
+<text x="40" y="1808.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">42</text>
+<text x="58" y="1808.0" font-size="11" fill="#263238">PE12 → PE13（8 bit）: PE12_out_rb_mem</text>
+<circle cx="40" cy="1824.0" r="9" fill="#f4511e"/>
+<text x="40" y="1828.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">43</text>
+<text x="58" y="1828.0" font-size="11" fill="#263238">PE12 → InstantMinComp（32 bit）: PE12_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1844.0" r="9" fill="#1f77b4"/>
+<text x="40" y="1848.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">44</text>
+<text x="58" y="1848.0" font-size="11" fill="#263238">PE13 → PE14（8 bit）: PE13_out_rb_mem</text>
+<circle cx="40" cy="1864.0" r="9" fill="#1f77b4"/>
+<text x="40" y="1868.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">45</text>
+<text x="58" y="1868.0" font-size="11" fill="#263238">PE13 → InstantMinComp（32 bit）: PE13_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1884.0" r="9" fill="#d62728"/>
+<text x="40" y="1888.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">46</text>
+<text x="58" y="1888.0" font-size="11" fill="#263238">PE14 → InstantMinComp（32 bit）: PE14_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1904.0" r="9" fill="#d62728"/>
+<text x="40" y="1908.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">47</text>
+<text x="58" y="1908.0" font-size="11" fill="#263238">PE14 → PE15（8 bit）: PE14_out_rb_mem</text>
+<circle cx="40" cy="1924.0" r="9" fill="#2ca02c"/>
+<text x="40" y="1928.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">48</text>
+<text x="58" y="1928.0" font-size="11" fill="#263238">PE15 → InstantMinComp（32 bit）: PE15_out_SDA, SAD_valid</text>
+<circle cx="40" cy="1944.0" r="9" fill="#9467bd"/>
+<text x="40" y="1948.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">49</text>
+<text x="58" y="1948.0" font-size="11" fill="#263238">InstantMinComp → MinTrackerComp（17 bit）: out_SAD_valid_masked, out_min_SAD</text>
+<circle cx="40" cy="1964.0" r="9" fill="#ff7f0e"/>
+<text x="40" y="1968.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">50</text>
+<text x="58" y="1968.0" font-size="11" fill="#263238">MinTrackerComp → その他ポート（出力）（17 bit）: out_DONE, out_final_min_SAD</text>
+</svg>

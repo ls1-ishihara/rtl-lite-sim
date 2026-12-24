@@ -50,6 +50,13 @@ class UnsignedCast:
 
 
 @dataclass
+class Clog2:
+    """$clog2(式): 32 ビット整数。0 と 1 は 0。"""
+
+    operand: "Expr"
+
+
+@dataclass
 class Ternary:
     cond: "Expr"
     then_expr: "Expr"
@@ -88,7 +95,7 @@ class IndexedPartSelect:
     direction: str  # "+:" | "-:"
 
 
-Expr = Number | SignalRef | BinOp | UnaryOp | ReductionOp | SignedCast | UnsignedCast | Ternary | Concat | Replication | BitSelect | PartSelect | IndexedPartSelect
+Expr = Number | SignalRef | BinOp | UnaryOp | ReductionOp | SignedCast | UnsignedCast | Clog2 | Ternary | Concat | Replication | BitSelect | PartSelect | IndexedPartSelect
 
 
 @dataclass
@@ -239,6 +246,20 @@ class Instance:
     connections: dict[str, str | int | Expr] = field(default_factory=dict)
     # #(.P(式)) の式の幅（サイズなし定数は None）。範囲・型なしのパラメータはこの幅を引き継ぐ
     param_override_widths: dict[str, int | None] = field(default_factory=dict)
+    # 位置指定接続 `m u(a, , b)` の並び（空の接続は None）。None なら名前付き接続（connections）を使う。
+    # 子モジュールのポート順への対応付けは resolve_connections で行う
+    positional: list[str | int | Expr | None] | None = None
+
+    def resolve_connections(self, child: "Module") -> dict[str, str | int | Expr]:
+        """port名 -> 接続先。位置指定接続は child のポート順に対応付け、空の接続は除く。"""
+        if self.positional is None:
+            return self.connections
+        if len(self.positional) > len(child.ports):
+            raise ValueError(
+                f"インスタンス {self.instance_name} の位置指定接続が {len(self.positional)} 個あり、"
+                f"モジュール {child.name} のポート数 {len(child.ports)} を超えています"
+            )
+        return {port.name: value for port, value in zip(child.ports, self.positional) if value is not None}
 
 
 @dataclass

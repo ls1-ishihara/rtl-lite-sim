@@ -13,6 +13,8 @@ RTLをCPU/データパス/制御系などへ分類し、仕様生成の進め方
   モジュール階層（インスタンス化・パラメータ）に対応
 - PicoSoC（`picosoc.v`ほか3ファイル）を無修正で読み込める程度のVerilog構文
   （`` `define``/`` `elsif``、接続式、部分assign、`casez`/`casex`、インスタンスごとのパラメータ特殊化）に対応
+- 位置指定のインスタンス接続（`m u(a, , y);`。空の接続も可。名前付き接続との混在は不可）、
+  `$clog2(式)`、`#(parameter A = 1, B = 2)` のような `parameter` を省いたヘッダのパラメータに対応
 - 信号値: 0/1の2値のみ（X/Z非対応）
 - 刺激シナリオ（JSON）と`Simulator` APIによるテストベンチ駆動
 - CLI一発実行（RTL＋シナリオ→チェック結果・波形JSON/VCD/ASCII波形）
@@ -43,6 +45,11 @@ python -m venv .venv
 - `--ascii`: 追加ツール不要のテキスト波形表を出力
 - `--events-json`: 分類に基づくパルス/トランザクション/レイテンシイベントをJSONで出力
 - `--wavejson`: WaveDrom 用のタイミングチャートを出力
+- `--wavesvg`: 同じタイミングチャートを静的な SVG で出力（WaveDrom・ブラウザの JavaScript 不要。
+  `--wavejson-signals`/`--wavejson-start`/`--wavejson-end`/`--wavejson-hscale` を共用）。
+  Python からは `rtlsim.wavejson_to_svg(chart)` で WaveJSON を SVG にできる。対応するのは
+  `export_wavejson()` が出す記述を含む WaveJSON の一部（クロック・0/1・データ・x・z・`|`・`head`/`foot` の
+  `text`/`tick`/`every`・`config.hscale`）で、それ以外（グループ、`node`/`edge` の矢印など）はエラーにする
 
 同梱の軽量GUIビューアで波形を開く場合:
 
@@ -258,8 +265,9 @@ print(classification.evidence)
 - 管理対象: `src/`, `tests/`, `examples/`, `scenarios/`, `docs/`, `waveform_viewer/`, `external_cases/`（スクリプト・シナリオ・HTMLレポート・WaveJSON・検証結果JSON）。
 - 管理対象外（`.gitignore`）: `.venv/`, `__pycache__/`, `*.vcd`, `*.log`, `docs/*.pdf`, 外部ケースの生成ログ・波形ダンプ。VCD は CLI の例とテストで生成します。
 - 外部 RTL は同梱しません。このフォルダと同じ階層の `third_party` に置きます。PicoRV32 を使うテストは、対応するクローンがなければスキップします。
-- PicoRV32 と Ethernet UDP の試行データは、このフォルダの `external_cases/` にあります。
+- PicoRV32、Ethernet UDP、Motion Estimation の試行データは、このフォルダの `external_cases/` にあります。
 - [Ethernet UDP の試行報告](external_cases/ethernet_udp/trial_20261223/REPORT.md) に、外部 RTL の取得と成果物の再生成手順を記載しています。Ethernet UDP の再現に PicoRV32 の試行は不要です。解析結果は [1 枚の仕様書](external_cases/ethernet_udp/trial_20261223/SPEC.html) にまとめています。
+- Motion Estimation（16×16 全探索 SAD のシストリックアレイ）の解析結果は [仕様書](external_cases/motion_estimation/trial_20261224/SPEC.md)、作業の経過は [作業記録](external_cases/motion_estimation/trial_20261224/WORKLOG.md) にあります。タイミングチャートは `--wavesvg` と同じ SVG で、Markdown のプレビューでそのまま表示できます。
 
 ```powershell
 git clone https://github.com/YosysHQ/picorv32 ..\third_party\picorv32

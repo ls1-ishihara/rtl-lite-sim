@@ -11,6 +11,7 @@ from .literals import parse_number_literal
 from .runner import run_manifest, run_scenario_file
 from .source_io import read_rtl_text
 from .waveform_events import extract_events_for_classification
+from .wavejson_svg import wavejson_to_svg
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -38,6 +39,10 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--wavejson-start", type=int, default=0, help="WaveJSONの最初の周期(既定0)")
     run_parser.add_argument("--wavejson-end", type=int, default=None, help="WaveJSONの最後の周期(既定は最終周期)")
     run_parser.add_argument("--wavejson-hscale", type=int, default=1, help="WaveJSONの横倍率(config.hscale)")
+    run_parser.add_argument(
+        "--wavesvg", default=None,
+        help="WaveJSONと同じタイミングチャートを静的SVGで出力する先（--wavejson-* の指定を共用。WaveDrom不要）",
+    )
 
     suite_parser = subparsers.add_parser("suite", help="manifest.jsonに列挙されたRTL+シナリオを一括実行する")
     suite_parser.add_argument("manifest", help="manifest.jsonのパス")
@@ -197,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.events_json).write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"events JSON written to {args.events_json}")
 
-        if args.wavejson:
+        if args.wavejson or args.wavesvg:
             signals = None
             if args.wavejson_signals:
                 signals = [
@@ -213,8 +218,14 @@ def main(argv: list[str] | None = None) -> int:
             except (KeyError, ValueError) as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 return 1
-            Path(args.wavejson).write_text(json.dumps(chart, ensure_ascii=False, indent=args.indent), encoding="utf-8")
-            print(f"WaveJSON written to {args.wavejson}")
+            if args.wavejson:
+                Path(args.wavejson).write_text(
+                    json.dumps(chart, ensure_ascii=False, indent=args.indent), encoding="utf-8"
+                )
+                print(f"WaveJSON written to {args.wavejson}")
+            if args.wavesvg:
+                Path(args.wavesvg).write_text(wavejson_to_svg(chart), encoding="utf-8")
+                print(f"timing chart SVG written to {args.wavesvg}")
 
         return 0 if result.passed else 1
 

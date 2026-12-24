@@ -1,0 +1,20 @@
+{
+  "label": "features",
+  "src": "external_cases/motion_estimation/trial_20261224/crosscheck_samples",
+  "wavedrom": "3.8.0 (external_cases/ethernet_udp/trial_20261223/wavedrom_vendor/wavedrom-3.8.0.min.js)",
+  "charts": {
+    "features": {
+      "wavedrom_status": "ok",
+      "texts_wavedrom": 27,
+      "texts_rtlsim": 27,
+      "only_in_wavedrom": [],
+      "only_in_rtlsim": [],
+      "texts_identical": true,
+      "rtlsim_svg_bytes": 9237,
+      "screenshot": "external_cases/motion_estimation/trial_20261224/work/crosscheck/features/features.png",
+      "elapsed_s": 8.0
+    }
+  },
+  "all_rendered": true,
+  "all_texts_identical": true
+}
